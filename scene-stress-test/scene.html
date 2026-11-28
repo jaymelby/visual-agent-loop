@@ -43,7 +43,7 @@
   renderer.setSize(W, H);
   renderer.setPixelRatio(1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.32;
+  renderer.toneMappingExposure = 1.44;
   document.body.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -52,8 +52,33 @@
 
   // Low Venetian canal perspective
   const camera = new THREE.PerspectiveCamera(47, W / H, 0.1, 180);
+  const lookTarget = new THREE.Vector3(0.0, 3.15, -26.0);
   camera.position.set(0.3, 2.05, 13.8);
-  camera.lookAt(0.0, 3.15, -26.0);
+  camera.lookAt(lookTarget);
+
+  // Planar Mirror Reflection Camera & HDR RenderTarget for true canal reflections
+  const reflRT = new THREE.WebGLRenderTarget(1024, 1024, {
+    type: THREE.HalfFloatType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter
+  });
+  const reflCamera = camera.clone();
+  reflCamera.position.set(camera.position.x, -camera.position.y, camera.position.z);
+  reflCamera.up.set(0, 1, 0);
+  reflCamera.lookAt(lookTarget.x, -lookTarget.y, lookTarget.z);
+  reflCamera.updateMatrixWorld();
+  reflCamera.updateProjectionMatrix();
+
+  const biasMatrix = new THREE.Matrix4().set(
+    0.5, 0.0, 0.0, 0.5,
+    0.0, 0.5, 0.0, 0.5,
+    0.0, 0.0, 0.5, 0.5,
+    0.0, 0.0, 0.0, 1.0
+  );
+  const reflMatrix = new THREE.Matrix4()
+    .multiplyMatrices(biasMatrix, reflCamera.projectionMatrix)
+    .multiply(reflCamera.matrixWorldInverse);
+  const waterClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.05);
 
   // Moody Rainy Night Sky Dome with soft misty slate-indigo horizon behind the campanile
   const skyGeo = new THREE.SphereGeometry(140, 32, 24);
@@ -61,10 +86,10 @@
     side: THREE.BackSide,
     depthWrite: false,
     uniforms: {
-      uTop: { value: new THREE.Color(0x050912) },
-      uMid: { value: new THREE.Color(0x111f38) },
-      uHorizon: { value: new THREE.Color(0x283247) },
-      uWarmGlow: { value: new THREE.Color(0x3a2a24) }
+      uTop: { value: new THREE.Color(0x070d1c) },
+      uMid: { value: new THREE.Color(0x162744) },
+      uHorizon: { value: new THREE.Color(0x2f3b54) },
+      uWarmGlow: { value: new THREE.Color(0x463128) }
     },
     vertexShader: `
       varying vec3 vDir;
@@ -85,16 +110,21 @@
         f = f*f*(3.0-2.0*f);
         return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
       }
+      float fbm(vec2 p) {
+        float v = 0.0, a = 0.5;
+        for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; }
+        return v;
+      }
       void main() {
         float h = clamp(vDir.y, 0.0, 1.0);
         vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.28, h));
         col = mix(col, uTop, smoothstep(0.22, 0.72, h));
-        // Subtle rainy cloud deck wisps
-        float c = noise(vDir.xz / (vDir.y + 0.35) * 2.6 + vec2(1.2, 3.4));
-        col += vec3(0.03, 0.045, 0.07) * c * smoothstep(0.02, 0.25, h) * (1.0 - smoothstep(0.35, 0.75, h));
-        // Subtle city mist glow down the canal axis (-Z)
-        float axisGlow = pow(max(0.0, -vDir.z), 4.0) * (1.0 - smoothstep(0.0, 0.32, h));
-        col += uWarmGlow * axisGlow * 0.55;
+        // Layered stormy rain cloud deck silhouettes so chimneys & campanile pop!
+        vec2 cloudUv = vDir.xz / (vDir.y + 0.32) * 1.9 + vec2(1.4, 3.1);
+        float c = fbm(cloudUv);
+        col += vec3(0.055, 0.08, 0.125) * smoothstep(0.35, 0.78, c) * smoothstep(0.03, 0.24, h) * (1.0 - smoothstep(0.45, 0.82, h));
+        float axisGlow = pow(max(0.0, -vDir.z), 4.0) * (1.0 - smoothstep(0.0, 0.34, h));
+        col += uWarmGlow * axisGlow * 0.65;
         gl_FragColor = vec4(col, 1.0);
       }
     `
@@ -102,10 +132,15 @@
   scene.add(new THREE.Mesh(skyGeo, skyMat));
 
   // Cool moonlight fill so silhouettes and wet stone edges read cleanly
-  scene.add(new THREE.HemisphereLight(0x4b70a8, 0x261c14, 1.05));
+  scene.add(new THREE.HemisphereLight(0x4b70a8, 0x261c14, 1.08));
   const moonLight = new THREE.DirectionalLight(0x8eb4e8, 1.05);
   moonLight.position.set(-16, 30, 12);
   scene.add(moonLight);
+
+  // Soft foreground cool rain-sky fill so wet stone steps & hero gondola ferro sculpt cleanly
+  const fgSkyFill = new THREE.PointLight(0x5a82ba, 5.2, 16, 1.5);
+  fgSkyFill.position.set(0.4, 3.6, 11.4);
+  scene.add(fgSkyFill);
 
   // Procedural Textures
   function makePlasterBrickTextures(baseHex, brickTintHex) {
@@ -262,16 +297,35 @@
     return tex;
   }
 
-  // Wet Stone Fondamenta Walkways
+  // Wet Stone Fondamenta Walkways with Puddle Specular Sheen & Stone Canal Steps (Rive)
   const stoneTex = makeWetStoneTextures();
   const walkwayMat = new THREE.MeshPhysicalMaterial({
     map: stoneTex.map,
     roughnessMap: stoneTex.roughMap,
-    roughness: 0.28,
-    metalness: 0.06,
-    clearcoat: 0.9,
-    clearcoatRoughness: 0.14
+    color: 0x767b84,
+    roughness: 0.22,
+    metalness: 0.14,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08
   });
+
+  // Procedural soft radial puddle overlay material for wet glistening flagstone sheen
+  function makeHaloTexture(innerRgba, midRgba) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(128, 128, 4, 128, 128, 126);
+    g.addColorStop(0, innerRgba);
+    g.addColorStop(0.28, midRgba);
+    g.addColorStop(1, 'rgba(255,140,40,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+  const lanternHaloTex = makeHaloTexture('rgba(255,210,130,0.68)', 'rgba(255,145,55,0.22)');
+  const puddleGlowTex = makeHaloTexture('rgba(255,168,78,0.42)', 'rgba(255,130,45,0.12)');
 
   const canalWidth = 7.4;
   [-1, 1].forEach((side) => {
@@ -281,10 +335,22 @@
 
     const curb = new THREE.Mesh(
       new THREE.BoxGeometry(0.32, 0.2, 96),
-      new THREE.MeshPhysicalMaterial({ color: 0x4b4f56, roughness: 0.24, clearcoat: 0.92 })
+      new THREE.MeshPhysicalMaterial({ color: 0x5d6168, roughness: 0.2, clearcoat: 0.95, clearcoatRoughness: 0.1 })
     );
     curb.position.set(side * (canalWidth / 2 + 0.14), 0.88, -26);
     scene.add(curb);
+
+    // Carved Venetian stone steps (rive) descending to the waterline!
+    [7.4, -6.5].forEach((sz) => {
+      for (let st = 0; st < 4; st++) {
+        const step = new THREE.Mesh(
+          new THREE.BoxGeometry(0.42 + st * 0.22, 0.19, 2.2),
+          new THREE.MeshPhysicalMaterial({ color: 0x54595e, roughness: 0.35, clearcoat: 0.75 })
+        );
+        step.position.set(side * (canalWidth / 2 + 0.15 - st * 0.12), 0.72 - st * 0.19, sz);
+        scene.add(step);
+      }
+    });
   });
 
   // Venetian Palazzi Facades + Juliet Balconies + Textured Curtain Windows
@@ -335,6 +401,9 @@
     }
   }
 
+  const terracottaMat = new THREE.MeshStandardMaterial({ color: 0x4a241b, roughness: 0.82 });
+  const limestoneMat = new THREE.MeshPhysicalMaterial({ color: 0x7e776c, roughness: 0.74, clearcoat: 0.08, clearcoatRoughness: 0.55 });
+
   function buildFacade(side, zCenter, width, height, matIdx) {
     const group = new THREE.Group();
     const depth = 6.8;
@@ -344,58 +413,129 @@
     body.position.set(xFace + side * (depth / 2), height / 2 + 0.5, zCenter);
     group.add(body);
 
-    const cornice = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.36, width), stoneTrimMat);
-    cornice.position.set(xFace - side * 0.14, height + 0.5, zCenter);
+    // Projecting Venetian eaves + terracotta roof cap
+    const cornice = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.34, width + 0.06), limestoneMat);
+    cornice.position.set(xFace - side * 0.24, height + 0.48, zCenter);
     group.add(cornice);
+
+    const roofPitch = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.5, width - 0.08), terracottaMat);
+    roofPitch.position.set(xFace + side * 1.4, height + 1.05, zCenter);
+    roofPitch.rotation.z = -side * 0.28;
+    group.add(roofPitch);
+
+    // Iconic flared Venetian funnel chimneys (camini veneziani) along the skyline!
+    if (rand() < 0.78) {
+      const chZ = zCenter + (rand() - 0.5) * (width * 0.55);
+      const chX = xFace + side * (0.85 + rand() * 0.8);
+      const chShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 1.35, 8), terracottaMat);
+      chShaft.position.set(chX, height + 1.55, chZ);
+      group.add(chShaft);
+      const chFunnel = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.19, 0.78, 10), limestoneMat);
+      chFunnel.position.set(chX, height + 2.52, chZ);
+      group.add(chFunnel);
+      const chCap = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 10), terracottaMat);
+      chCap.position.set(chX, height + 2.94, chZ);
+      group.add(chCap);
+    }
+
+    // Alternating Istrian limestone corner quoins separating adjacent palazzi
+    for (let qy = 1.6; qy < height; qy += 1.05) {
+      const qz = zCenter - width / 2 + 0.16;
+      const quoin = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.46, (Math.floor(qy) % 2 === 0) ? 0.38 : 0.24), limestoneMat);
+      quoin.position.set(xFace - side * 0.05, qy, qz);
+      group.add(quoin);
+    }
 
     const floors = Math.floor((height - 2.2) / 3.15);
     const cols = Math.max(2, Math.floor(width / 2.65));
     for (let f = 0; f < floors; f++) {
       const y = 3.2 + f * 3.15;
+
+      // Horizontal stone belt course (stringcourse) between floors
+      if (f > 0) {
+        const belt = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, width - 0.08), limestoneMat);
+        belt.position.set(xFace - side * 0.08, y - 1.48, zCenter);
+        group.add(belt);
+      }
+
       for (let c = 0; c < cols; c++) {
         const z = zCenter - width / 2 + (width / (cols + 1)) * (c + 1);
-        const isLit = rand() < 0.36;
+        const isLit = rand() < 0.38;
         const winW = 1.02, winH = 1.82;
+        const isArched = f >= 1; // Venetian piano nobile arched windows!
 
-        const sill = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, winW + 0.28), stoneTrimMat);
-        sill.position.set(xFace - side * 0.08, y - winH / 2 - 0.07, z);
+        const sill = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, winW + 0.32), limestoneMat);
+        sill.position.set(xFace - side * 0.1, y - winH / 2 - 0.07, z);
         group.add(sill);
 
-        const header = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, winW + 0.26), stoneTrimMat);
-        header.position.set(xFace - side * 0.08, y + winH / 2 + 0.09, z);
-        group.add(header);
+        if (isArched) {
+          // Carved Venetian semicircular arch hood & colonnette side jambs
+          const archHood = new THREE.Mesh(
+            new THREE.TorusGeometry(winW / 2 + 0.04, 0.095, 8, 14, Math.PI),
+            limestoneMat
+          );
+          archHood.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
+          archHood.position.set(xFace - side * 0.08, y + winH / 2 - 0.28, z);
+          group.add(archHood);
 
+          // Recessed arched glass fanlight top
+          const fanPane = new THREE.Mesh(
+            new THREE.CircleGeometry(winW / 2, 14, 0, Math.PI),
+            isLit ? (rand() > 0.5 ? warmWinMatA : warmWinMatB) : darkWinMat
+          );
+          fanPane.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
+          fanPane.position.set(xFace - side * 0.03, y + winH / 2 - 0.28, z);
+          group.add(fanPane);
+
+          // Side limestone pilasters
+          [-1, 1].forEach((ps) => {
+            const pil = new THREE.Mesh(new THREE.BoxGeometry(0.14, winH - 0.26, 0.1), limestoneMat);
+            pil.position.set(xFace - side * 0.06, y - 0.14, z + ps * (winW / 2 + 0.05));
+            group.add(pil);
+          });
+        } else {
+          const header = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, winW + 0.26), limestoneMat);
+          header.position.set(xFace - side * 0.08, y + winH / 2 + 0.09, z);
+          group.add(header);
+        }
+
+        const paneH = isArched ? winH - 0.28 : winH;
+        const paneY = isArched ? y - 0.14 : y;
         const pane = new THREE.Mesh(
-          new THREE.PlaneGeometry(winW, winH),
+          new THREE.PlaneGeometry(winW, paneH),
           isLit ? (rand() > 0.5 ? warmWinMatA : warmWinMatB) : darkWinMat
         );
         pane.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
-        pane.position.set(xFace - side * 0.03, y, z);
+        pane.position.set(xFace - side * 0.03, paneY, z);
         group.add(pane);
 
-        const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.055, winH, 0.055), darkFrameMat);
-        vBar.position.set(xFace - side * 0.05, y, z);
+        const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.055, paneH, 0.055), darkFrameMat);
+        vBar.position.set(xFace - side * 0.05, paneY, z);
         group.add(vBar);
         const hBar = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, winW), darkFrameMat);
-        hBar.position.set(xFace - side * 0.05, y + 0.14, z);
+        hBar.position.set(xFace - side * 0.05, paneY + 0.12, z);
         group.add(hBar);
 
         [-1, 1].forEach((sh) => {
-          const shutter = new THREE.Mesh(new THREE.BoxGeometry(0.08, winH, 0.36), darkFrameMat);
-          shutter.position.set(xFace - side * 0.06, y, z + sh * (winW / 2 + 0.21));
+          const shutter = new THREE.Mesh(new THREE.BoxGeometry(0.08, paneH, 0.34), darkFrameMat);
+          shutter.position.set(xFace - side * 0.06, paneY, z + sh * (winW / 2 + 0.22));
           group.add(shutter);
         });
 
-        // Add occasional wrought-iron Juliet balconies on 2nd/3rd floors
-        if (f === 1 && c === Math.floor(cols / 2) && rand() < 0.65) {
+        if (f === 1 && c === Math.floor(cols / 2) && rand() < 0.72) {
           addJulietBalcony(group, xFace, side, y, z, winW);
         }
       }
     }
 
-    const door = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.35, 1.35), darkFrameMat);
-    door.position.set(xFace - side * 0.04, 2.0, zCenter);
+    // Arched Venetian water-gate doorway (porta d'acqua)
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.25, 1.38), darkFrameMat);
+    door.position.set(xFace - side * 0.04, 1.95, zCenter);
     group.add(door);
+    const doorArch = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.11, 8, 14, Math.PI), limestoneMat);
+    doorArch.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
+    doorArch.position.set(xFace - side * 0.08, 3.05, zCenter);
+    group.add(doorArch);
 
     scene.add(group);
   }
@@ -481,12 +621,90 @@
   bridgeLight.position.set(0, 7.8, bridgeZ + bridgeDepth / 2 + 0.45);
   bridgeGroup.add(bridgeLight);
 
+  // Continuous interlocking Istrian limestone arch voussoirs & sculpted central keystone!
+  const warmStoneMat = new THREE.MeshPhysicalMaterial({ color: 0x6b6359, roughness: 0.78, clearcoat: 0.06 });
+  const voussoirCount = 21;
+  for (let i = 0; i < voussoirCount; i++) {
+    const t = (i + 0.5) / voussoirCount;
+    const ang = t * Math.PI;
+    const isKeystone = i === Math.floor(voussoirCount / 2);
+    const r = archR + (isKeystone ? 0.25 : 0.19);
+    const vx = Math.cos(ang) * r;
+    const vy = 0.40 + Math.sin(ang) * r;
+    const vBlock = new THREE.Mesh(
+      new THREE.BoxGeometry(isKeystone ? 0.68 : 0.62, isKeystone ? 0.66 : 0.48, isKeystone ? 0.3 : 0.22),
+      isKeystone ? limestoneMat : (i % 2 === 0 ? limestoneMat : warmStoneMat)
+    );
+    vBlock.position.set(vx, vy, bridgeZ + bridgeDepth / 2 + 0.04);
+    vBlock.rotation.z = ang - Math.PI / 2;
+    bridgeGroup.add(vBlock);
+  }
+
   // Subtle warm water-reflected bounce illuminating the stone arch masonry & underside
-  const vaultBounce = new THREE.PointLight(0xff9b3d, 22, 15, 1.5);
-  vaultBounce.position.set(0, 2.6, bridgeZ + 2.6);
+  const vaultBounce = new THREE.PointLight(0xff9b3d, 28, 16, 1.45);
+  vaultBounce.position.set(0, 2.7, bridgeZ + 2.8);
   bridgeGroup.add(vaultBounce);
 
+  // Layered misty canal fog hovering low over the water near and beyond the bridge arch
+  [
+    [0.0, 1.8, bridgeZ - 4.5, 12.5, 5.5, 0.20, 0x9faec9],
+    [-1.4, 1.4, bridgeZ + 5.5, 9.5, 3.6, 0.11, 0xc89a6e],
+    [1.6, 1.5, bridgeZ - 12.0, 13.0, 6.2, 0.18, 0xb89474]
+  ].forEach(([mx, my, mz, sx, sy, op, col]) => {
+    const mist = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: lanternHaloTex,
+      color: col,
+      transparent: true,
+      opacity: op,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }));
+    mist.position.set(mx, my, mz);
+    mist.scale.set(sx, sy, 1);
+    bridgeGroup.add(mist);
+  });
+
   scene.add(bridgeGroup);
+
+  // ========================================================
+  // DISTANT CURVING VENETIAN PALAZZO (Low Roofline Beneath Campanile!)
+  // ========================================================
+  const farGroup = new THREE.Group();
+  const farPalazzo = new THREE.Mesh(new THREE.BoxGeometry(11.5, 8.6, 4.2), wallMaterials[1]);
+  farPalazzo.position.set(-1.5, 4.3, -46.5);
+  farPalazzo.rotation.y = 0.24;
+  farGroup.add(farPalazzo);
+  const farRoof = new THREE.Mesh(new THREE.ConeGeometry(8.2, 2.4, 4), terracottaMat);
+  farRoof.rotation.y = Math.PI / 4 + 0.24;
+  farRoof.position.set(-1.5, 9.75, -46.5);
+  farGroup.add(farRoof);
+
+  // Soft warm glowing distant windows visible right through the main bridge arch!
+  for (let fy = 2.0; fy <= 5.4; fy += 2.6) {
+    for (let fx = -2.8; fx <= 1.8; fx += 1.55) {
+      if (rand() < 0.65) {
+        const fw = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 1.38), warmWinMatB);
+        fw.position.set(fx, fy, -44.2 + fx * 0.24);
+        fw.rotation.y = 0.24;
+        farGroup.add(fw);
+      }
+    }
+  }
+  const farBulb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd088 }));
+  farBulb.position.set(-1.4, 3.2, -41.5);
+  farGroup.add(farBulb);
+  const farHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: lanternHaloTex,
+    color: 0xffa652,
+    transparent: true,
+    opacity: 0.44,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  }));
+  farHalo.position.set(-1.4, 3.2, -41.5);
+  farHalo.scale.set(5.2, 5.2, 1);
+  farGroup.add(farHalo);
+  scene.add(farGroup);
 
   // ========================================================
   // DISTANT VENETIAN CAMPANILE SILHOUETTE (Full Spire in Frame!)
@@ -551,38 +769,46 @@
   });
 
   // ========================================================
-  // TWO CURVED MOORED VENETIAN GONDOLAS
+  // TWO CURVED MOORED VENETIAN GONDOLAS (Hero Craftsmanship + Mooring Ropes)
   // ========================================================
   const gondolaHullMat = new THREE.MeshPhysicalMaterial({
     color: 0x0b0c0e,
-    roughness: 0.16,
-    metalness: 0.15,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08
+    roughness: 0.44,
+    metalness: 0.05,
+    clearcoat: 0.0
   });
-  const velvetMat = new THREE.MeshStandardMaterial({ color: 0x6b141a, roughness: 0.85 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd8b978, metalness: 0.88, roughness: 0.22 });
+  const velvetMat = new THREE.MeshStandardMaterial({ color: 0x6e1319, roughness: 0.88 });
+  const goldTrimMat = new THREE.MeshStandardMaterial({ color: 0xc99c4a, metalness: 0.78, roughness: 0.3 });
+  const woodOarMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.58 });
+  const ropeMat = new THREE.MeshStandardMaterial({ color: 0x7c6b52, roughness: 0.92 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd8b978, metalness: 0.85, roughness: 0.26 });
+
+  function addMooringRope(p1, p2, sag) {
+    const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+    mid.y -= sag;
+    const curve = new THREE.CatmullRomCurve3([p1, mid, p2]);
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.024, 6, false), ropeMat);
+    scene.add(mesh);
+  }
 
   function buildGondola(x, z, yaw) {
     const g = new THREE.Group();
-    // Curved sleek hull built from tapered Lathe/lofted ribs along Z
-    const segs = 28;
+    const segs = 30;
     const len = 7.4;
     const positions = [];
     const indices = [];
     const ringPts = 9;
 
     for (let i = 0; i <= segs; i++) {
-      const t = i / segs; // 0 = stern, 1 = bow
+      const t = i / segs;
       const zz = (t - 0.5) * len;
       const widthProfile = Math.sin(t * Math.PI);
-      const halfW = 0.64 * Math.pow(widthProfile, 0.72);
-      // Iconic upturned Venetian bow & stern rocker curve
-      const rocker = Math.pow(Math.abs(t - 0.5) * 2.0, 2.8) * 0.82;
+      const halfW = 0.66 * Math.pow(widthProfile, 0.72);
+      const rocker = Math.pow(Math.abs(t - 0.5) * 2.0, 2.8) * 0.84;
       const depth = 0.42 * Math.pow(widthProfile, 0.45) + 0.06;
 
       for (let j = 0; j < ringPts; j++) {
-        const u = j / (ringPts - 1); // 0 = port gunwale -> 0.5 keel -> 1 = starboard gunwale
+        const u = j / (ringPts - 1);
         const ang = (u - 0.5) * Math.PI;
         const px = Math.sin(ang) * halfW;
         const py = rocker - Math.cos(ang) * depth + 0.24;
@@ -606,50 +832,101 @@
     hull.material.side = THREE.DoubleSide;
     g.add(hull);
 
-    // Interior crimson velvet passenger seat & backrest
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.22, 0.78), velvetMat);
+    // Tufted crimson velvet passenger bench + rolled bolster & gold trim rails
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.22, 0.82), velvetMat);
     seat.position.set(0, 0.28, 0.25);
     g.add(seat);
-    const back = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.58, 0.16), velvetMat);
-    back.position.set(0, 0.56, 0.62);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.58, 0.16), velvetMat);
+    back.position.set(0, 0.56, 0.64);
     back.rotation.x = -0.18;
     g.add(back);
+    const bolster = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.94, 10), velvetMat);
+    bolster.rotation.z = Math.PI / 2;
+    bolster.position.set(0, 0.82, 0.58);
+    g.add(bolster);
+    const trimTop = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.04, 0.05), goldTrimMat);
+    trimTop.position.set(0, 0.86, 0.66);
+    g.add(trimTop);
 
-    // Iconic steel/brass Venetian Ferro prow ornament at bow (z = -len/2)
-    const ferroStem = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.85, 0.22), brassMat);
-    ferroStem.position.set(0, 1.12, -len / 2 + 0.14);
-    ferroStem.rotation.x = 0.22;
-    g.add(ferroStem);
-    const ferroHead = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.05, 12), brassMat);
-    ferroHead.rotation.z = Math.PI / 2;
-    ferroHead.position.set(0, 1.54, -len / 2 + 0.06);
-    g.add(ferroHead);
-    // 6 horizontal teeth (pettini)
-    for (let k = 0; k < 5; k++) {
-      const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.035, 0.22), brassMat);
-      tooth.position.set(0, 0.92 + k * 0.09, -len / 2 - 0.02);
+    // Side footrest stools + twin ornate brass Cavallini (seahorse) mounts
+    [-0.56, 0.56].forEach((sx) => {
+      const cav = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 6, 12, Math.PI * 1.4), goldTrimMat);
+      cav.position.set(sx, 0.52, 0.25);
+      cav.rotation.y = Math.PI / 2;
+      g.add(cav);
+    });
+
+    // Resting wooden Venetian oar (remo) angled cleanly inside the hull
+    const oarShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 3.8, 8), woodOarMat);
+    oarShaft.rotation.x = Math.PI / 2 - 0.12;
+    oarShaft.rotation.z = 0.08;
+    oarShaft.position.set(0.32, 0.44, 0.85);
+    g.add(oarShaft);
+    const oarBlade = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.025, 0.85), woodOarMat);
+    oarBlade.rotation.x = -0.12;
+    oarBlade.position.set(0.36, 0.64, 2.7);
+    g.add(oarBlade);
+
+    // Sculpted curved Venetian Ferro prow blade (Extruded authentic S-profile!)
+    const ferroShape = new THREE.Shape();
+    ferroShape.moveTo(0, 0);
+    ferroShape.quadraticCurveTo(0.18, 0.35, 0.06, 0.72);
+    ferroShape.quadraticCurveTo(-0.08, 1.02, 0.26, 1.15); // Doge's cap (corno)
+    ferroShape.quadraticCurveTo(0.42, 0.96, 0.22, 0.76);
+    ferroShape.lineTo(0.12, 0.0);
+    const ferroGeo = new THREE.ExtrudeGeometry(ferroShape, { depth: 0.025, bevelEnabled: false });
+    ferroGeo.rotateY(Math.PI / 2);
+    const ferroBlade = new THREE.Mesh(ferroGeo, brassMat);
+    ferroBlade.position.set(-0.012, 0.72, -len / 2 + 0.22);
+    g.add(ferroBlade);
+    // 6 sestieri horizontal teeth
+    for (let k = 0; k < 6; k++) {
+      const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.032, 0.22), brassMat);
+      tooth.position.set(0, 0.86 + k * 0.085, -len / 2 - 0.02);
       g.add(tooth);
     }
 
-    // Classic Venetian bow feral (soft candle-like brass lantern on the prow)
+    // Classic Venetian bow feral (soft candle-like brass lantern illuminating the sculpted ferro!)
     const feralPole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 0.65, 8), brassMat);
-    feralPole.position.set(0.28, 0.72, -len / 2 + 0.95);
+    feralPole.position.set(0.26, 0.72, -len / 2 + 0.68);
     g.add(feralPole);
-    const feralGlow = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffcf7a }));
-    feralGlow.position.set(0.28, 1.05, -len / 2 + 0.95);
+    const feralGlow = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffcf7a }));
+    feralGlow.position.set(0.26, 1.05, -len / 2 + 0.68);
     g.add(feralGlow);
-    const feralLight = new THREE.PointLight(0xffa642, 1.8, 5.5, 1.9);
-    feralLight.position.set(0.28, 1.12, -len / 2 + 0.95);
+    const feralLight = new THREE.PointLight(0xffaa48, 2.4, 5.5, 1.85);
+    feralLight.position.set(0.26, 1.15, -len / 2 + 0.62);
     g.add(feralLight);
 
-    g.position.set(x, 0.02, z);
+    g.position.set(x, 0.14, z);
     g.rotation.y = yaw;
     scene.add(g);
   }
 
   // Turn foreground gondola so its gleaming brass Ferro & feral bow lantern face the camera!
   buildGondola(-1.92, 4.4, Math.PI - 0.18);
-  buildGondola(2.05, -7.8, Math.PI + 0.14);
+  buildGondola(1.75, -9.4, Math.PI + 0.12);
+
+  // Draped catenary mooring ropes tying gondolas to their striped paline!
+  addMooringRope(new THREE.Vector3(-2.55, 0.95, 7.65), new THREE.Vector3(-3.12, 1.48, 7.8), 0.28);
+  addMooringRope(new THREE.Vector3(-1.45, 0.82, 1.05), new THREE.Vector3(-3.05, 1.35, 1.0), 0.34);
+  addMooringRope(new THREE.Vector3(2.2, 0.88, -6.1), new THREE.Vector3(3.12, 1.35, -3.6), 0.42);
+
+  // Soft candlelight rim light kissing the foreground gondola's sculpted brass Ferro & crimson bench
+  const ferroRim = new THREE.PointLight(0xffcf88, 3.6, 4.2, 1.9);
+  ferroRim.position.set(-1.55, 1.42, 8.25);
+  scene.add(ferroRim);
+
+  // Subtle warm Venetian osteria/bacaro doorway spill onto the right mid-ground wet walkway
+  const osteriaPane = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.18, 2.05),
+    new THREE.MeshBasicMaterial({ map: makeWindowTexture(true) })
+  );
+  osteriaPane.rotation.y = -Math.PI / 2;
+  osteriaPane.position.set(canalWidth / 2 + 2.48, 1.92, -7.8);
+  scene.add(osteriaPane);
+  const osteriaLight = new THREE.PointLight(0xffa94f, 8.5, 9.5, 1.85);
+  osteriaLight.position.set(canalWidth / 2 + 2.05, 2.15, -7.8);
+  scene.add(osteriaLight);
 
   // ========================================================
   // WARM SODIUM-VAPOR WALL LANTERNS
@@ -684,33 +961,116 @@
     bulb.position.set(xBulb, y - 0.07, z);
     scene.add(bulb);
 
-    const pl = new THREE.PointLight(0xffa446, 30, 22, 1.72);
-    pl.position.set(xBulb - side * 0.22, y - 0.12, z);
+    const pl = new THREE.PointLight(0xffa446, 26, 22, 1.72);
+    pl.position.set(xBulb - side * 0.28, y - 0.12, z);
     scene.add(pl);
+
+    // Volumetric rain-mist halo sprite around the streetlamp
+    const haloMat = new THREE.SpriteMaterial({
+      map: lanternHaloTex,
+      color: 0xffb662,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const halo = new THREE.Sprite(haloMat);
+    halo.position.set(xBulb, y - 0.06, z);
+    halo.scale.set(3.2, 3.2, 1);
+    scene.add(halo);
+
+    // Soft Fresnel-faded volumetric misty veil descending from each lantern (zero hard edges!)
+    const coneGeo = new THREE.ConeGeometry(1.75, 3.5, 24, 1, true);
+    const coneMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      uniforms: { uColor: { value: new THREE.Color(0xffa84c) } },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormalV;
+        varying vec3 vViewPos;
+        void main() {
+          vUv = uv;
+          vNormalV = normalize(normalMatrix * normal);
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vViewPos = -mv.xyz;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        varying vec2 vUv;
+        varying vec3 vNormalV;
+        varying vec3 vViewPos;
+        void main() {
+          float edgeFade = pow(abs(dot(normalize(vNormalV), normalize(vViewPos))), 2.2);
+          float vertFade = smoothstep(0.0, 0.45, vUv.y) * smoothstep(1.0, 0.72, vUv.y);
+          float alpha = edgeFade * vertFade * 0.14;
+          gl_FragColor = vec4(uColor, alpha);
+        }
+      `
+    });
+    const cone = new THREE.Mesh(coneGeo, coneMat);
+    cone.position.set(xBulb, y - 1.78, z);
+    scene.add(cone);
+
+    // Wet puddle reflection pool on the stone fondamenta directly underneath each streetlamp!
+    const puddle = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.3, 4.4),
+      new THREE.MeshBasicMaterial({
+        map: puddleGlowTex,
+        transparent: true,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    puddle.rotation.x = -Math.PI / 2;
+    puddle.position.set(side * (canalWidth / 2 + 1.35), 0.84, z);
+    scene.add(puddle);
 
     lightPositions.push(new THREE.Vector3(xBulb, y - 0.12, z));
   });
+  // Add volumetric halo on bridge crown lantern too
+  const bridgeHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: lanternHaloTex,
+    color: 0xffb866,
+    transparent: true,
+    opacity: 0.52,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  }));
+  bridgeHalo.position.set(0, 7.92, bridgeZ + bridgeDepth / 2 - 0.16);
+  bridgeHalo.scale.set(3.4, 3.4, 1);
+  scene.add(bridgeHalo);
   // Include bridge crown lantern as light #8 in water reflection shader!
   lightPositions.push(new THREE.Vector3(0, 6.75, bridgeZ + bridgeDepth / 2));
 
   // ========================================================
-  // WATER SHADER v2: DEEP DARK OBSIDIAN CANAL + VERTICAL GOLDEN RIBBONS + RAIN SPLASH RINGS
+  // WATER SHADER v3: TRUE PLANAR REFLECTIONS + RAIN SPLASH RIPPLES + GOLDEN RIBBONS
   // ========================================================
   const waterUniforms = {
     uTime: { value: 3.1 },
     uCameraPos: { value: camera.position.clone() },
     uLights: { value: lightPositions },
-    uFogColor: { value: new THREE.Color(0x0b1424) },
-    uFogDensity: { value: 0.0175 }
+    uFogColor: { value: new THREE.Color(0x0d1729) },
+    uFogDensity: { value: 0.0155 },
+    uReflMap: { value: reflRT.texture },
+    uReflMatrix: { value: reflMatrix }
   };
 
   const waterMat = new THREE.ShaderMaterial({
     uniforms: waterUniforms,
     vertexShader: `
+      uniform mat4 uReflMatrix;
       varying vec3 vWorldPos;
+      varying vec4 vReflCoord;
       void main() {
         vec4 wp = modelMatrix * vec4(position, 1.0);
         vWorldPos = wp.xyz;
+        vReflCoord = uReflMatrix * wp;
         gl_Position = projectionMatrix * viewMatrix * wp;
       }
     `,
@@ -720,7 +1080,9 @@
       uniform vec3 uLights[8];
       uniform vec3 uFogColor;
       uniform float uFogDensity;
+      uniform sampler2D uReflMap;
       varying vec3 vWorldPos;
+      varying vec4 vReflCoord;
 
       float hash21(vec2 p) {
         p = fract(p * vec2(123.34, 456.21));
@@ -728,82 +1090,102 @@
         return fract(p.x * p.y);
       }
 
-      // Raindrop concentric splash ripples on water surface
-      float rainRipples(vec2 p, float t) {
-        vec2 cell = floor(p * 1.15);
-        vec2 gv = fract(p * 1.15) - 0.5;
+      // Two-layer raindrop concentric impact ripples (fresh tight splashes + widening rings)
+      float rainRipples(vec2 p, float t, out float impactCrest) {
         float h = 0.0;
+        impactCrest = 0.0;
+        // Layer 1: Larger expanding ripples
+        vec2 cell1 = floor(p * 1.15);
+        vec2 gv1 = fract(p * 1.15) - 0.5;
         for (int y = -1; y <= 1; y++) {
           for (int x = -1; x <= 1; x++) {
-            vec2 id = cell + vec2(float(x), float(y));
+            vec2 id = cell1 + vec2(float(x), float(y));
             float n = hash21(id);
             vec2 offset = vec2(n - 0.5, fract(n * 34.5) - 0.5) * 0.65;
             float phase = fract(t * 0.85 + n * 7.3);
-            float d = length(gv - vec2(float(x), float(y)) - offset);
-            float ring = sin((d - phase * 0.52) * 34.0) * exp(-d * 7.5) * (1.0 - phase) * smoothstep(0.0, 0.08, phase);
-            h += ring * 0.085;
+            float d = length(gv1 - vec2(float(x), float(y)) - offset);
+            float env = exp(-d * 6.8) * (1.0 - phase) * smoothstep(0.0, 0.06, phase);
+            float ring = sin((d - phase * 0.54) * 38.0) * env;
+            h += ring * 0.13;
+            impactCrest += max(0.0, ring) * smoothstep(0.45, 0.05, d) * 0.45;
+          }
+        }
+        // Layer 2: Crisp fresh high-frequency impact rings
+        vec2 cell2 = floor(p * 2.35 + vec2(17.3, 9.1));
+        vec2 gv2 = fract(p * 2.35 + vec2(17.3, 9.1)) - 0.5;
+        for (int y = -1; y <= 1; y++) {
+          for (int x = -1; x <= 1; x++) {
+            vec2 id = cell2 + vec2(float(x), float(y));
+            float n = hash21(id + 31.7);
+            if (n < 0.42) continue;
+            vec2 offset = vec2(fract(n * 19.1) - 0.5, fract(n * 53.7) - 0.5) * 0.62;
+            float phase = fract(t * 1.35 + n * 11.9);
+            float d = length(gv2 - vec2(float(x), float(y)) - offset);
+            float env = exp(-d * 9.5) * (1.0 - phase) * smoothstep(0.0, 0.05, phase);
+            float ring = sin((d - phase * 0.46) * 46.0) * env;
+            h += ring * 0.11;
+            impactCrest += max(0.0, ring) * smoothstep(0.35, 0.02, d) * 0.72;
           }
         }
         return h;
       }
 
-      float wave(vec2 p, float t) {
+      float wave(vec2 p, float t, out float impactCrest) {
         float w = 0.0;
-        w += sin(p.x * 1.9 + t * 1.1) * cos(p.y * 1.1 - t * 0.7) * 0.14;
-        w += sin(p.x * 4.8 - p.y * 2.6 + t * 1.7) * 0.08;
-        w += cos(p.x * 9.5 + p.y * 7.2 - t * 2.5) * 0.045;
-        w += rainRipples(p, t);
+        w += sin(p.x * 1.9 + t * 1.1) * cos(p.y * 1.1 - t * 0.7) * 0.12;
+        w += sin(p.x * 4.8 - p.y * 2.6 + t * 1.7) * 0.07;
+        w += cos(p.x * 9.5 + p.y * 7.2 - t * 2.5) * 0.038;
+        w += rainRipples(p, t, impactCrest);
         return w;
       }
 
       void main() {
         vec2 p = vWorldPos.xz;
-        float eps = 0.035;
-        float h0 = wave(p, uTime);
-        float hx = wave(p + vec2(eps, 0.0), uTime) - h0;
-        float hz = wave(p + vec2(0.0, eps), uTime) - h0;
-        // Stretched horizontal normal perturbation makes vertical reflection ribbons!
-        vec3 N = normalize(vec3(-hx * 1.25, 1.0, -hz * 2.4));
+        float eps = 0.028;
+        float crest0 = 0.0, dummy = 0.0;
+        float h0 = wave(p, uTime, crest0);
+        float hx = wave(p + vec2(eps, 0.0), uTime, dummy) - h0;
+        float hz = wave(p + vec2(0.0, eps), uTime, dummy) - h0;
+        vec3 N = normalize(vec3(-hx * 1.45, 1.0, -hz * 2.35));
 
         vec3 V = normalize(uCameraPos - vWorldPos);
         float NoV = max(dot(N, V), 0.0);
-        float fresnel = pow(1.0 - NoV, 4.2);
+        float fresnel = pow(1.0 - NoV, 3.2);
 
-        // Dark moody Venetian canal water (never milky!)
-        vec3 deepWater = vec3(0.007, 0.015, 0.022);
-        vec3 nightSkyRefl = vec3(0.035, 0.062, 0.105);
-        // Darken water edges near canal walls (ambient occlusion from palazzi)
-        float wallAO = smoothstep(3.8, 1.4, abs(vWorldPos.x));
-        vec3 col = mix(deepWater, nightSkyRefl, fresnel * 0.42 * (0.35 + 0.65 * wallAO));
+        // Sample true planar mirror reflection with vertical ripple distortion!
+        vec2 baseUv = vReflCoord.xy / max(vReflCoord.w, 0.0001);
+        vec2 distort = vec2(hx * 0.34, hz * 0.88);
+        vec2 uv1 = clamp(baseUv + distort, vec2(0.002), vec2(0.998));
+        vec2 uv2 = clamp(baseUv + distort * 0.55 + vec2(0.0, 0.008), vec2(0.002), vec2(0.998));
+        vec2 uv3 = clamp(baseUv + distort * 1.35 - vec2(0.0, 0.008), vec2(0.002), vec2(0.998));
+        vec3 reflCol = (texture2D(uReflMap, uv1).rgb * 0.5 + texture2D(uReflMap, uv2).rgb * 0.25 + texture2D(uReflMap, uv3).rgb * 0.25);
+        reflCol = clamp(reflCol, vec3(0.0), vec3(3.2));
 
-        // Subtle warm facade reflection tint along left & right canal sides
-        float edgeWarmth = smoothstep(1.1, 3.6, abs(vWorldPos.x));
-        col += vec3(0.045, 0.024, 0.012) * edgeWarmth * (0.4 + 0.6 * abs(hz * 6.0));
+        // Deep dark Venetian canal base water + true planar reflections weighted by Fresnel
+        vec3 deepWater = vec3(0.007, 0.017, 0.026);
+        float reflWeight = mix(0.32, 0.94, fresnel);
+        vec3 col = mix(deepWater, reflCol * 1.15, reflWeight);
 
-        // Shimmering vertical golden lantern reflection ribbons (photographic specular columns!)
+        // Specular catchlight along raindrop impact ripple crests (warm near lanterns, cool silver in moonlight)
+        float distFade = smoothstep(34.0, 4.0, length(uCameraPos - vWorldPos));
+        vec3 crestTint = mix(vec3(0.26, 0.36, 0.52), vec3(0.95, 0.64, 0.30), clamp(length(reflCol) * 1.1, 0.0, 1.0));
+        col += crestTint * crest0 * 0.42 * distFade;
+
+        // Subtle crisp sodium-vapor micro-glints on ripple crests
         for (int i = 0; i < 8; i++) {
           vec3 Lpos = uLights[i];
           vec3 Lvec = Lpos - vWorldPos;
           float dist = length(Lvec);
           vec3 L = Lvec / dist;
           vec3 H = normalize(L + V);
-
-          // Mirror-axis vertical golden column shimmer along the rippled water
-          float xAlign = exp(-pow((vWorldPos.x - Lpos.x * 0.62) * 1.15, 2.0));
-          float zBehind = smoothstep(Lpos.z - 2.5, Lpos.z + 2.0, vWorldPos.z);
-          float rippleSpark = 0.55 + 0.45 * sin(vWorldPos.z * 7.5 + h0 * 28.0);
-          float specGlint = pow(max(dot(N, H), 0.0), 115.0);
-          float specRibbon = pow(max(dot(N, H), 0.0), 18.0) * xAlign;
-          float colShimmer = xAlign * zBehind * exp(-max(0.0, vWorldPos.z - Lpos.z) * 0.14) * rippleSpark;
-          float atten = 1.0 / (1.0 + 0.028 * dist * dist);
-
-          vec3 sodium = vec3(1.0, 0.62, 0.22);
-          col += sodium * (specGlint * 5.8 + specRibbon * 2.4 + colShimmer * 0.72) * atten * (0.38 + 0.62 * fresnel);
+          float specGlint = pow(max(dot(N, H), 0.0), 140.0);
+          float atten = 1.0 / (1.0 + 0.032 * dist * dist);
+          col += vec3(1.0, 0.64, 0.24) * specGlint * 4.4 * atten * (0.35 + 0.65 * fresnel);
         }
 
-        // Subtle dark shadow under the arched bridge around z = -19.5
-        float bridgeShadow = 1.0 - 0.65 * exp(-pow((vWorldPos.z + 19.5) * 0.35, 2.0));
-        col *= bridgeShadow;
+        // Subtle canal wall occlusion along edges
+        float edgeAO = smoothstep(3.95, 2.8, abs(vWorldPos.x));
+        col *= (0.58 + 0.42 * edgeAO);
 
         float d = length(uCameraPos - vWorldPos);
         float fogFactor = 1.0 - exp(-pow(d * uFogDensity, 2.0));
@@ -822,15 +1204,15 @@
   // ========================================================
   // SLANTED HIGH-SPEED RAIN STREAKS CATCHING LANTERN LIGHT
   // ========================================================
-  const rainCount = 1900;
+  const rainCount = 2600;
   const rainPos = new Float32Array(rainCount * 6);
   const rainCols = new Float32Array(rainCount * 6);
   for (let i = 0; i < rainCount; i++) {
     const rx = (rand() - 0.5) * 14.0;
     const ry = 0.2 + rand() * 14.5;
     const rz = 12.5 - rand() * 52.0;
-    const len = 0.38 + rand() * 0.45;
-    const slant = 0.075;
+    const len = 0.42 + rand() * 0.48;
+    const slant = 0.082;
 
     rainPos[i * 6 + 0] = rx;
     rainPos[i * 6 + 1] = ry;
@@ -845,16 +1227,16 @@
       const lp = lightPositions[l];
       const dx = rx - lp.x, dy = ry - lp.y, dz = rz - lp.z;
       const d2 = dx * dx + dy * dy + dz * dz;
-      warmFactor = Math.max(warmFactor, Math.exp(-d2 * 0.095));
+      warmFactor = Math.max(warmFactor, Math.exp(-d2 * 0.085));
     }
-    const baseVis = 0.14 + warmFactor * 0.86;
-    const r = (0.38 + warmFactor * 0.62) * baseVis;
-    const g = (0.45 + warmFactor * 0.35) * baseVis;
-    const b = (0.58 - warmFactor * 0.22) * baseVis;
+    const baseVis = 0.18 + warmFactor * 0.92;
+    const r = (0.40 + warmFactor * 0.62) * baseVis;
+    const g = (0.47 + warmFactor * 0.36) * baseVis;
+    const b = (0.62 - warmFactor * 0.22) * baseVis;
 
-    rainCols[i * 6 + 0] = r * 0.2;
-    rainCols[i * 6 + 1] = g * 0.2;
-    rainCols[i * 6 + 2] = b * 0.2;
+    rainCols[i * 6 + 0] = r * 0.22;
+    rainCols[i * 6 + 1] = g * 0.22;
+    rainCols[i * 6 + 2] = b * 0.22;
     rainCols[i * 6 + 3] = r;
     rainCols[i * 6 + 4] = g;
     rainCols[i * 6 + 5] = b;
@@ -865,23 +1247,300 @@
   const rainMat = new THREE.LineBasicMaterial({
     vertexColors: true,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.48,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
-  scene.add(new THREE.LineSegments(rainGeo, rainMat));
+  const rainMesh = new THREE.LineSegments(rainGeo, rainMat);
+  scene.add(rainMesh);
 
-  // Post-Processing: RenderPass + UnrealBloomPass + Subtle Photographic Vignette
+  // ========================================================
+  // 3D RAINDROP WATER IMPACTS: FEATHERED DIRECTIONAL CRESCENT RINGS + ORGANIC WATER-BEAD SPLASHES
+  // ========================================================
+  function makeFeatheredImpactRingTexture() {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 128, 128);
+    // Physically realistic water impact rings catch bright specular crescents on front/back edges, NOT uniform chalk lines!
+    for (let a = 0; a < 180; a++) {
+      const ang = (a / 180) * Math.PI * 2;
+      // Stronger glint on top & bottom arcs facing camera/lights, faint on sides
+      const dirGlint = Math.pow(Math.abs(Math.sin(ang)), 1.6);
+      const alpha = 0.05 + dirGlint * 0.48;
+      const x1 = 64 + Math.cos(ang) * 46;
+      const y1 = 64 + Math.sin(ang) * 46;
+      const g = ctx.createRadialGradient(x1, y1, 0, x1, y1, 4.2);
+      g.addColorStop(0, `rgba(255,255,255,${alpha.toFixed(3)})`);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x1, y1, 4.2, 0, Math.PI * 2); ctx.fill();
+
+      // Subtle inner echo ring
+      if (a % 2 === 0) {
+        const x2 = 64 + Math.cos(ang) * 26;
+        const y2 = 64 + Math.sin(ang) * 26;
+        const g2 = ctx.createRadialGradient(x2, y2, 0, x2, y2, 3.0);
+        g2.addColorStop(0, `rgba(255,255,255,${(alpha * 0.55).toFixed(3)})`);
+        g2.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g2;
+        ctx.beginPath(); ctx.arc(x2, y2, 3.0, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function makeOrganicDropletSplashTexture(variantSeed) {
+    const localRand = mulberry32(variantSeed);
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 64, 64);
+
+    // Soft bright pinpoint splash base right where the drop strikes water
+    const baseG = ctx.createRadialGradient(32, 56, 0, 32, 56, 10);
+    baseG.addColorStop(0, 'rgba(255,255,255,0.88)');
+    baseG.addColorStop(0.45, 'rgba(255,255,255,0.28)');
+    baseG.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = baseG;
+    ctx.beginPath(); ctx.arc(32, 56, 10, 0, Math.PI * 2); ctx.fill();
+
+    // Soft vertical misty Worthington jet (no hard stroked lines!)
+    const jetH = 22 + localRand() * 18;
+    const jetG = ctx.createRadialGradient(32, 56 - jetH * 0.4, 0.5, 32, 56 - jetH * 0.4, jetH * 0.55);
+    jetG.addColorStop(0, 'rgba(255,255,255,0.42)');
+    jetG.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = jetG;
+    ctx.save();
+    ctx.translate(32, 56 - jetH * 0.4);
+    ctx.scale(0.28, 1.0);
+    ctx.beginPath(); ctx.arc(0, 0, jetH * 0.55, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 4-7 organic asymmetric glistening water-bead micro-droplets suspended mid-splash!
+    const dropCount = 4 + Math.floor(localRand() * 4);
+    for (let d = 0; d < dropCount; d++) {
+      const dx = 32 + (localRand() - 0.5) * 26;
+      const dy = 52 - localRand() * 34;
+      const rad = 1.6 + localRand() * 2.2;
+      const dg = ctx.createRadialGradient(dx, dy, 0, dx, dy, rad);
+      dg.addColorStop(0, 'rgba(255,255,255,0.95)');
+      dg.addColorStop(0.5, 'rgba(255,255,255,0.35)');
+      dg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = dg;
+      ctx.beginPath(); ctx.arc(dx, dy, rad, 0, Math.PI * 2); ctx.fill();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  const splashRingTex = makeFeatheredImpactRingTexture();
+  const splashCrownVariants = [
+    makeOrganicDropletSplashTexture(101),
+    makeOrganicDropletSplashTexture(207),
+    makeOrganicDropletSplashTexture(319)
+  ];
+  const splashGroup = new THREE.Group();
+
+  // 1. Water-surface raindrop impacts across the canal
+  for (let i = 0; i < 95; i++) {
+    const sx = (rand() - 0.5) * (canalWidth - 0.65);
+    const sz = 11.6 - Math.pow(rand(), 1.3) * 28.0;
+
+    // Keep clear of foreground gondola hull footprint
+    if (sx < -0.85 && sx > -2.9 && sz > 0.4 && sz < 8.2) continue;
+
+    let warm = 0.0;
+    for (let l = 0; l < lightPositions.length; l++) {
+      const lp = lightPositions[l];
+      const dx = sx - lp.x, dz = sz - lp.z;
+      warm = Math.max(warm, Math.exp(-(dx * dx + dz * dz) * 0.05));
+    }
+    const splashCol = new THREE.Color().setRGB(
+      0.48 + warm * 0.52,
+      0.58 + warm * 0.22,
+      0.78 - warm * 0.34
+    );
+
+    // Subtle feathered directional crescent ring
+    const ringScale = 0.20 + rand() * 0.44;
+    const ring = new THREE.Mesh(
+      new THREE.PlaneGeometry(ringScale, ringScale),
+      new THREE.MeshBasicMaterial({
+        map: splashRingTex,
+        color: splashCol,
+        transparent: true,
+        opacity: 0.16 + rand() * 0.22 + warm * 0.16,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(sx, 0.012, sz);
+    splashGroup.add(ring);
+
+    // Organic rising water-bead splash droplets on fresh impacts
+    if (rand() < 0.52 && sz > -8.0) {
+      const crownH = 0.08 + rand() * 0.12;
+      const vTex = splashCrownVariants[i % splashCrownVariants.length];
+      const crown = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: vTex,
+        color: splashCol,
+        transparent: true,
+        opacity: 0.28 + rand() * 0.30 + warm * 0.24,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      crown.position.set(sx, crownH * 0.42, sz);
+      crown.scale.set(crownH * 1.05, crownH, 1);
+      splashGroup.add(crown);
+    }
+  }
+
+  // 2. Subtle raindrop micro-splashes pattering onto the foreground wet stone curbs & steps!
+  for (let i = 0; i < 28; i++) {
+    const side = rand() > 0.5 ? 1 : -1;
+    const kx = side * (canalWidth / 2 + 0.15 + rand() * 1.45);
+    const kz = 11.0 - rand() * 18.0;
+    const ky = 0.96;
+    const dropSz = 0.055 + rand() * 0.06;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: splashCrownVariants[i % splashCrownVariants.length],
+      color: new THREE.Color(0xffc785),
+      transparent: true,
+      opacity: 0.22 + rand() * 0.22,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }));
+    sp.position.set(kx, ky, kz);
+    sp.scale.set(dropSz, dropSz, 1);
+    splashGroup.add(sp);
+  }
+  // 3. Hero foreground raindrop impacts: incoming slanted drop streak terminating right into a glistening splash pop!
+  const heroStrikePos = [];
+  const heroStrikeCols = [];
+  const heroCoords = [
+    [-0.25, 9.8], [0.65, 10.4], [1.45, 9.1], [2.15, 8.2],
+    [-0.85, 8.6], [0.15, 7.6], [1.10, 6.8], [1.95, 5.9],
+    [-0.45, 6.2], [0.85, 5.1], [1.55, 4.2], [-0.10, 4.5],
+    [0.55, 8.9], [2.45, 9.6], [-1.35, 9.9], [0.35, 3.2]
+  ];
+  heroCoords.forEach(([hx, hz], idx) => {
+    let warm = 0.0;
+    for (let l = 0; l < lightPositions.length; l++) {
+      const lp = lightPositions[l];
+      const dx = hx - lp.x, dz = hz - lp.z;
+      warm = Math.max(warm, Math.exp(-(dx * dx + dz * dz) * 0.055));
+    }
+    const col = new THREE.Color().setRGB(
+      0.62 + warm * 0.38,
+      0.70 + warm * 0.16,
+      0.86 - warm * 0.32
+    );
+
+    // Incoming falling rain streak ending exactly at the water impact point (y = 0.02)
+    const streakLen = 0.36 + (idx % 3) * 0.11;
+    heroStrikePos.push(hx - 0.055, streakLen, hz, hx, 0.02, hz);
+    heroStrikeCols.push(col.r * 0.15, col.g * 0.15, col.b * 0.15, col.r, col.g, col.b);
+
+    // Glistening organic droplet pop at the exact impact point
+    const popH = 0.11 + (idx % 4) * 0.028;
+    const pop = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: splashCrownVariants[idx % splashCrownVariants.length],
+      color: col,
+      transparent: true,
+      opacity: 0.48 + warm * 0.28,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }));
+    pop.position.set(hx, popH * 0.44, hz);
+    pop.scale.set(popH * 1.05, popH, 1);
+    splashGroup.add(pop);
+
+    // Tight bright freshly-struck crescent ring right under the drop
+    const rSz = 0.19 + (idx % 3) * 0.09;
+    const rMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(rSz, rSz),
+      new THREE.MeshBasicMaterial({
+        map: splashRingTex,
+        color: col,
+        transparent: true,
+        opacity: 0.32 + warm * 0.22,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    rMesh.rotation.x = -Math.PI / 2;
+    rMesh.position.set(hx, 0.016, hz);
+    splashGroup.add(rMesh);
+  });
+
+  const heroStrikeGeo = new THREE.BufferGeometry();
+  heroStrikeGeo.setAttribute('position', new THREE.Float32BufferAttribute(heroStrikePos, 3));
+  heroStrikeGeo.setAttribute('color', new THREE.Float32BufferAttribute(heroStrikeCols, 3));
+  const heroStrikeLines = new THREE.LineSegments(heroStrikeGeo, new THREE.LineBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.58,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  }));
+  splashGroup.add(heroStrikeLines);
+
+  scene.add(splashGroup);
+
+  // Subtle out-of-focus foreground raindrop bokeh glints catching lantern light (50mm f/1.8 lens feel)
+  const bokehGroup = new THREE.Group();
+  const bokehTex = makeHaloTexture('rgba(255,215,155,0.42)', 'rgba(255,175,95,0.14)');
+  for (let i = 0; i < 24; i++) {
+    const bx = (rand() - 0.5) * 8.2;
+    const by = 0.6 + rand() * 5.2;
+    const bz = 8.2 + rand() * 4.2;
+    const sz = 0.08 + rand() * 0.14;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: bokehTex,
+      transparent: true,
+      opacity: 0.18 + rand() * 0.22,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }));
+    sp.position.set(bx, by, bz);
+    sp.scale.set(sz, sz * 1.45, 1);
+    bokehGroup.add(sp);
+  }
+  scene.add(bokehGroup);
+
+  // Two iconic mid-ground Venetian funnel chimneys silhouetted cleanly against the stormy sky!
+  [[-1, -23.5, 13.8], [1, -26.5, 13.4]].forEach(([side, cz, ch]) => {
+    const cx = side * (canalWidth / 2 + 2.8);
+    const cg = new THREE.Group();
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 1.8, 8), terracottaMat);
+    s.position.set(cx, ch, cz);
+    cg.add(s);
+    const f = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.22, 0.95, 10), limestoneMat);
+    f.position.set(cx, ch + 1.25, cz);
+    cg.add(f);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.12, 10), terracottaMat);
+    cap.position.set(cx, ch + 1.76, cz);
+    cg.add(cap);
+    scene.add(cg);
+  });
+
+  // Post-Processing: RenderPass + UnrealBloomPass + CineStill 800T Photographic Film Grading
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.56, 0.48, 0.66);
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.54, 0.50, 0.64);
   composer.addPass(bloomPass);
 
-  const vignettePass = new ShaderPass({
+  const cinemaGradePass = new ShaderPass({
     uniforms: {
       tDiffuse: { value: null },
-      uDarkness: { value: 0.42 },
-      uOffset: { value: 1.05 }
+      uDarkness: { value: 0.36 },
+      uOffset: { value: 1.02 },
+      uGrain: { value: 0.024 }
     },
     vertexShader: `
       varying vec2 vUv;
@@ -894,28 +1553,79 @@
       uniform sampler2D tDiffuse;
       uniform float uDarkness;
       uniform float uOffset;
+      uniform float uGrain;
       varying vec2 vUv;
+
+      float randHash(vec2 p) {
+        return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+      }
+
       void main() {
-        // Tiny subtle lens chromatic aberration at far edges
         vec2 centered = vUv - 0.5;
         float dist = length(centered);
-        vec2 ca = centered * dist * 0.0045;
+        // Subtle 50mm lens chromatic aberration at outer frame edges
+        vec2 ca = centered * dist * 0.0038;
         float r = texture2D(tDiffuse, vUv + ca).r;
         float g = texture2D(tDiffuse, vUv).g;
         float b = texture2D(tDiffuse, vUv - ca).b;
         vec3 col = vec3(r, g, b);
-        float vig = smoothstep(0.82, 0.25, dist * uOffset);
+
+        // Safe HDR highlight shoulder rolloff & clamp BEFORE S-curve (prevents channel inversion!)
+        col = max(col, vec3(0.0));
+        col = col / (1.0 + col * 0.08);
+        col = clamp(col, 0.0, 1.0);
+
+        // CineStill 800T inspired split-tone: subtle cool teal-indigo shadow lift, creamy warm amber highlights
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        vec3 shadowTint = vec3(0.013, 0.023, 0.038) * (1.0 - smoothstep(0.0, 0.30, luma));
+        vec3 warmHighlight = vec3(1.03, 0.99, 0.93);
+        col = col * mix(vec3(1.0), warmHighlight, smoothstep(0.28, 0.88, luma)) + shadowTint;
+        col = clamp(col, 0.0, 1.0);
+
+        // Gentle film S-curve contrast on safe [0..1] range
+        col = mix(col, col * col * (3.0 - 2.0 * col), 0.14);
+
+        // Subtle photographic lens vignette
+        float vig = smoothstep(0.86, 0.28, dist * uOffset);
         col *= mix(1.0 - uDarkness, 1.0, vig);
-        gl_FragColor = vec4(col, 1.0);
+
+        // Ultra-fine ISO-1600 organic film grain
+        float grain = (randHash(vUv * vec2(1280.0, 720.0)) - 0.5) * uGrain;
+        col += vec3(grain);
+
+        gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
       }
     `
   });
-  composer.addPass(vignettePass);
+  composer.addPass(cinemaGradePass);
 
   let frames = 0;
   window.__SCENE_READY__ = false;
   function animate() {
     waterUniforms.uTime.value = 3.1 + frames * 0.03;
+
+    // Pass 1: Render planar mirror reflection into HDR reflRT (zero moonlight/fg-fill glare on hull underside!)
+    water.visible = false;
+    rainMesh.visible = false;
+    bokehGroup.visible = false;
+    splashGroup.visible = false;
+    const savedMoon = moonLight.intensity;
+    const savedFg = fgSkyFill.intensity;
+    moonLight.intensity = 0.0;
+    fgSkyFill.intensity = 0.0;
+    renderer.clippingPlanes = [waterClipPlane];
+    renderer.setRenderTarget(reflRT);
+    renderer.render(scene, reflCamera);
+    renderer.setRenderTarget(null);
+    renderer.clippingPlanes = [];
+    moonLight.intensity = savedMoon;
+    fgSkyFill.intensity = savedFg;
+    water.visible = true;
+    rainMesh.visible = true;
+    bokehGroup.visible = true;
+    splashGroup.visible = true;
+
+    // Pass 2: Main post-processed render
     composer.render();
     frames++;
     if (frames < 12) {

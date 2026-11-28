@@ -27,12 +27,13 @@ python -m venv .venv
 | :--- | :--- |
 | `AGENT_SPEC.md` | Reusable 6-turn UI render-inspect-correct specification (swap the *Current Pilot Objective* block for any new app) |
 | `PROTOTYPE_PLAYBOOK.md` | Repeatable 5-step process to promote a polished static UI into a full clickable HTML prototype |
+| `UI_TURN_LOG.md` | Turn-by-turn visual critique & polish log for the 6-turn UI pilot, storyboard canvas, and clickable prototype |
 | `render_turn.py` | Headless Edge Retina (`2×` DPR) screenshot & audit harness (`--width`, `--height`, `--dpr`, `--state`, `--crop`, `--offline`) |
 | `ui.html` | Full clickable single-file prototype (*Alder & Cove Private Client Desk*) — double-click in Edge to demo |
 | `ui_static_baseline.html` | Frozen Turn 6 static visual baseline archived before interactive promotion |
 | `canvas.html` | Figma-style pan/zoom multi-state flow board linking all 4 rendered states (`renders/storyboard_canvas.png`) |
 | `test_prototype.py` | Automated Playwright click-path & layout-overflow regression suite (9 user journeys) |
-| `scene-stress-test/` | Standalone 3D WebGL stress-test folder (`render_scene.py`, `SCENE_SPEC.md`, `scene.html`) |
+| `scene-stress-test/` | Standalone 3D WebGL stress-test folder (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`, and 16 turn renders) |
 
 ---
 
