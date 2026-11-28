@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alder &amp; Cove — Multi-State Storyboard Canvas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dot-canvas: #ECEAE3;
+      --dot-color: #CFCAC0;
+      --toolbar-bg: rgba(255, 255, 255, 0.94);
+      --border: #DDD7CB;
+      --text-primary: #1E2522;
+      --text-secondary: #535E58;
+      --text-muted: #7B857F;
+      --brand-spruce: #1B4D3E;
+      --accent-ai: #58469A;
+      --accent-amber: #B4631A;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-dot-canvas);
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      user-select: none;
+    }
+
+    /* Figma-like Top Chrome */
+    .figma-bar {
+      position: fixed;
+      top: 14px;
+      left: 18px;
+      right: 18px;
+      height: 48px;
+      background: var(--toolbar-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(20, 32, 27, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 30;
+    }
+
+    .bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .file-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--brand-spruce);
+    }
+
+    .crumb-sep { color: var(--text-muted); }
+
+    .flow-title {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .bar-center {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F6F4EE;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tool-btn:hover { background: #F6F4EE; }
+
+    .tool-btn-primary {
+      background: var(--brand-spruce);
+      color: #FFFFFF;
+      border-color: var(--brand-spruce);
+    }
+    .tool-btn-primary:hover { background: #143C30; }
+
+    /* Interactive Viewport */
+    .viewport {
+      width: 100vw;
+      height: 100vh;
+      cursor: grab;
+      overflow: hidden;
+      position: relative;
+    }
+    .viewport.dragging { cursor: grabbing; }
+
+    /* Board Container (1600x960 logical layout centered cleanly) */
+    .board {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1580px;
+      height: 1050px;
+      transform-origin: 0 0;
+    }
+
+    /* SVG Flow Connectors Layer */
+    .flow-svg {
+      position: absolute;
+      inset: 0;
+      width: 1580px;
+      height: 1050px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Artboard Frame */
+    .artboard {
+      position: absolute;
+      width: 676px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .artboard-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .artboard-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--brand-spruce);
+      color: #FFFFFF;
+    }
+    .step-num.amber { background: var(--accent-amber); }
+    .step-num.violet { background: var(--accent-ai); }
+
+    .artboard-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .artboard-dims {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .frame-shot {
+      width: 676px;
+      height: 422.5px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1.5px solid #D2CCC0;
+      box-shadow: 0 12px 32px rgba(24, 34, 29, 0.12), 0 2px 8px rgba(24, 34, 29, 0.06);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .frame-shot:hover {
+      border-color: var(--brand-spruce);
+      box-shadow: 0 16px 40px rgba(27, 77, 62, 0.18), 0 0 0 2px rgba(27, 77, 62, 0.15);
+    }
+
+    .frame-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .frame-caption {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .trigger-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent-ai);
+      background: #F1EEFA;
+      border: 1px solid #DBD3F2;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Fullscreen Lightbox when clicking an artboard */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 28, 25, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 60;
+      padding: 28px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 84vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #F6F4EE;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Figma-Style Floating Chrome -->
+  <header class="figma-bar">
+    <div class="bar-left">
+      <div class="file-pill">
+        <span class="file-dot"></span>
+        <span>Alder &amp; Cove</span>
+      </div>
+      <span class="crumb-sep">/</span>
+      <span class="flow-title">Agentic Service Desk · 4-State Interactive Flow Board</span>
+    </div>
+
+    <div class="bar-center">
+      <span class="legend-pill"><span style="color:#1B4D3E;">●</span> Happy Path</span>
+      <span class="legend-pill"><span style="color:#B4631A;">●</span> Exception / Escalation</span>
+      <span class="legend-pill"><span style="color:#58469A;">●</span> Queue Transition</span>
+    </div>
+
+    <div class="bar-right">
+      <button class="tool-btn" type="button" onclick="adjustZoom(-0.12)">−</button>
+      <span class="mono" id="zoom-label" style="font-size:11.5px;min-width:44px;text-align:center;">100%</span>
+      <button class="tool-btn" type="button" onclick="adjustZoom(0.12)">+</button>
+      <button class="tool-btn" type="button" onclick="fitBoard()">Fit</button>
+      <a class="tool-btn tool-btn-primary" href="ui.html" style="text-decoration:none;">Open Clickable UI →</a>
+    </div>
+  </header>
+
+  <!-- Pan & Zoom Canvas Viewport -->
+  <div class="viewport" id="viewport">
+    <div class="board" id="board">
+      <!-- Curved Prototype Flow Arrows (Figma-style noodles) -->
+      <svg class="flow-svg" viewBox="0 0 1580 1050" fill="none">
+        <defs>
+          <marker id="arrow-spruce" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1B4D3E" />
+          </marker>
+          <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B4631A" />
+          </marker>
+          <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#58469A" />
+          </marker>
+        </defs>
+
+        <!-- 01 -> 02 (Click Approve & Release) -->
+        <path d="M 730 242 C 786 242, 796 242, 846 242" stroke="#1B4D3E" stroke-width="2.5" marker-end="url(#arrow-spruce)" />
+        <rect x="742" y="212" width="96" height="22" rx="11" fill="#E8F2EC" stroke="#B6DAC5" />
+        <text x="790" y="226.5" text-anchor="middle" fill="#1B4D3E" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Approve Wire</text>
+
+        <!-- 01 -> 03 (Click Escalate) -->
+        <path d="M 384 506 C 384 526, 384 536, 384 552" stroke="#B4631A" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow-amber)" />
+        <rect x="400" y="518" width="94" height="22" rx="11" fill="#FCF1E3" stroke="#F0D2AC" />
+        <text x="447" y="532.5" text-anchor="middle" fill="#B4631A" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Click Escalate</text>
+
+        <!-- 02 -> 04 (Wrap Up & Open Next Client) -->
+        <path d="M 1192 506 C 1192 526, 1192 536, 1192 552" stroke="#58469A" stroke-width="2.5" marker-end="url(#arrow-violet)" />
+        <rect x="1208" y="518" width="118" height="22" rx="11" fill="#F1EEFA" stroke="#DBD3F2" />
+        <text x="1267" y="532.5" text-anchor="middle" fill="#58469A" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Next Queue Client</text>
+      </svg>
+
+      <!-- Artboard 01: Default -->
+      <div class="artboard" style="left: 48px; top: 24px;">
+        <div class="artboard-meta">
+          <div class="artboard-label">
+            <span class="step-num">01</span>
+            <span class="artboard-name">Live Call &amp; Wire Hold Review</span>
+          </div>
+          <span class="artboard-dims">1440 × 900 · ?state=default</span>
+        </div>
+        <div class="frame-shot" onclick="openLightbox('renders/states/state_default.png', '01 · Live Call & Wire Hold Review', 'ui.html?state=default')">
+          <img src="renders/states/state_default.png" alt="State 01: Live Call & Wire Hold Review" />
+        </div>
+        <div class="frame-caption">
+          <span>Elena Vance inbound voice call · Co-Pilot verifies 4 checks &amp; stages release</span>
+          <span class="trigger-tag">Entry State</span>
+        </div>
+      </div>
+
+      <!-- Artboard 02: Approved -->
+      <div class="artboard" style="left: 854px; top: 24px;">
+        <div class="artboard-meta">
+          <div class="artboard-label">
+            <span class="step-num">02</span>
+            <span class="artboard-name">Wire Released &amp; Confirmation Sent</span>
+          </div>
+          <span class="artboard-dims">1440 × 900 · ?state=approved</span>
+        </div>
+        <div class="frame-shot" onclick="openLightbox('renders/states/state_approved.png', '02 · Wire Released & Confirmation Sent', 'ui.html?state=approved')">
+          <img src="renders/states/state_approved.png" alt="State 02: Wire Released & Confirmation Sent" />
+        </div>
+        <div class="frame-caption">
+          <span>Cash KPI updates to $275,950 · SWIFT #SW-88419 logged · Email + SMS sent</span>
+          <span class="trigger-tag">HITL Approved</span>
+        </div>
+      </div>
+
+      <!-- Artboard 03: Escalate Modal -->
+      <div class="artboard" style="left: 48px; top: 562px;">
+        <div class="artboard-meta">
+          <div class="artboard-label">
+            <span class="step-num amber">03</span>
+            <span class="artboard-name">Compliance Escalation Modal</span>
+          </div>
+          <span class="artboard-dims">1440 × 900 · ?state=escalate</span>
+        </div>
+        <div class="frame-shot" onclick="openLightbox('renders/states/state_escalate.png', '03 · Compliance Escalation Modal', 'ui.html?state=escalate')">
+          <img src="renders/states/state_escalate.png" alt="State 03: Compliance Escalation Modal" />
+        </div>
+        <div class="frame-caption">
+          <span>Optional secondary sign-off · Auto-assembled evidence packet to EMEA Risk Officer</span>
+          <span class="trigger-tag">Exception Flow</span>
+        </div>
+      </div>
+
+      <!-- Artboard 04: Next Client -->
+      <div class="artboard" style="left: 854px; top: 562px;">
+        <div class="artboard-meta">
+          <div class="artboard-label">
+            <span class="step-num violet">04</span>
+            <span class="artboard-name">Next Queue Item · Patel 529 → Roth Chat</span>
+          </div>
+          <span class="artboard-dims">1440 × 900 · ?state=next-client</span>
+        </div>
+        <div class="frame-shot" onclick="openLightbox('renders/states/state_next-client.png', '04 · Next Queue Item (Patel 529 Rollover)', 'ui.html?state=next-client')">
+          <img src="renders/states/state_next-client.png" alt="State 04: Next Queue Item Patel Household" />
+        </div>
+        <div class="frame-caption">
+          <span>Channel shifts to Secure Chat · Co-Pilot checks SECURE 2.0 15-yr &amp; $7k/yr rules</span>
+          <span class="trigger-tag">Context Switch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Full-Resolution Inspection -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-bar">
+      <span id="lb-title"></span>
+      <a id="lb-link" class="tool-btn tool-btn-primary" href="#" style="text-decoration:none;">Open Interactive State →</a>
+      <button class="tool-btn" type="button" onclick="document.getElementById('lightbox').classList.remove('open')">Close (Esc)</button>
+    </div>
+    <img id="lb-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Selected Artboard Preview" />
+  </div>
+
+  <script>
+    const viewport = document.getElementById('viewport');
+    const board = document.getElementById('board');
+    const zoomLabel = document.getElementById('zoom-label');
+
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function updateTransform() {
+      board.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function fitBoard() {
+      const padTop = 74;
+      const pad = 24;
+      const availW = window.innerWidth - pad * 2;
+      const availH = window.innerHeight - padTop - pad;
+      const boardW = 1580;
+      const boardH = 1055;
+      scale = Math.min(availW / boardW, availH / boardH, 1.0);
+      panX = (window.innerWidth - boardW * scale) / 2;
+      panY = padTop + (availH - boardH * scale) / 2;
+      updateTransform();
+    }
+
+    function adjustZoom(delta) {
+      scale = Math.max(0.4, Math.min(1.8, scale + delta));
+      updateTransform();
+    }
+
+    viewport.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.frame-shot')) return;
+      isDragging = true;
+      viewport.classList.add('dragging');
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      updateTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      viewport.classList.remove('dragging');
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.08 : -0.08;
+      adjustZoom(delta);
+    }, { passive: false });
+
+    function openLightbox(src, title, href) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-link').href = href;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    });
+
+    window.addEventListener('resize', fitBoard);
+
+    window.__SCENE_READY__ = false;
+    window.addEventListener('load', () => {
+      fitBoard();
+      document.fonts.ready.then(() => {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          window.__SCENE_READY__ = true;
+        }));
+      });
+    });
+  </script>
+</body>
+</html>
