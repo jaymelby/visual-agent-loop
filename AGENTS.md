@@ -62,6 +62,7 @@ Expected result: `PROTOTYPE_TESTS_PASSED: 9 interactive journeys verified, 0 lay
 | `templates/architecture_diagram.html` | Reusable `1600×900` Executive Architecture & Agentic HITL Governance diagram template |
 | `templates/executive_slide.html` | Reusable `1920×1080` (16:9 PowerPoint-native 4K) Executive Impact & Roadmap slide template |
 | `UI_TURN_LOG.md` | Turn-by-turn UI visual critique history |
+| `desk-2028/` | Two-stage 4K HTML-on-3D-WebGL showcase (`render_desk.py`, `screen_left.html`, `screen_right.html`, `desk_scene.html`, `TURN_LOG.md`) |
 | `scene-stress-test/` | Isolated 3D WebGL stress test (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`) |
 
 ---
@@ -109,6 +110,12 @@ foreach ($s in @("default","approved","escalate","next-client")) {
 .\.venv\Scripts\python.exe test_prototype.py
 ```
 Outputs verification screenshots to `renders/proto_checks/` (git-ignored) and fails fast on any layout overflow or console error.
+
+### Early-2028 Dual-Monitor Desk Two-Stage Renderer (`desk-2028/render_desk.py`)
+```powershell
+# Re-render both 4K screens + 4K 3D dual-monitor desk scene + zoomed audit crops
+.\.venv\Scripts\python.exe desk-2028\render_desk.py all --turn 16 --crops
+```
 
 ### 3D WebGL Stress Test (`scene-stress-test/render_scene.py`)
 ```powershell

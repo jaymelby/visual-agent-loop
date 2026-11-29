@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AlderOS 28.2 — Right Monitor: Spatial Wealth Canvas & Specialist Swarm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --glass-card: rgba(255, 255, 255, 0.89);
+      --border-soft: rgba(20, 44, 35, 0.10);
+      --spruce-950: #0B2019;
+      --spruce-900: #112F25;
+      --spruce-800: #184134;
+      --spruce-700: #205746;
+      --spruce-100: #E4F0EB;
+      --spruce-50: #F1F7F4;
+      --emerald-600: #0F7652;
+      --emerald-400: #34D399;
+      --gold-600: #9E742E;
+      --gold-500: #C29648;
+      --gold-300: #E7C88B;
+      --gold-100: #FBF4E4;
+      --terra-600: #B45338;
+      --terra-100: #FCECE7;
+      --indigo-600: #4B46A8;
+      --indigo-100: #EFEFFE;
+      --ink-900: #121B17;
+      --ink-700: #314039;
+      --ink-500: #5E6E66;
+      --ink-400: #7E8D85;
+      --sans: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      font-family: var(--sans);
+      color: var(--ink-900);
+      background:
+        radial-gradient(ellipse 72% 65% at 86% 12%, rgba(208, 228, 219, 0.92), transparent 62%),
+        radial-gradient(ellipse 68% 60% at 14% 20%, rgba(244, 232, 206, 0.85), transparent 60%),
+        radial-gradient(ellipse 70% 70% at 48% 96%, rgba(212, 224, 222, 0.80), transparent 64%),
+        linear-gradient(215deg, #ECE9E0 0%, #E4E9E4 52%, #EAE6DC 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .desktop {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px 10px 14px;
+      gap: 10px;
+    }
+
+    .wall-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    /* 2028 OS Top Bar */
+    .os-bar {
+      position: relative;
+      z-index: 2;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: rgba(15, 36, 29, 0.90);
+      color: #F4F7F5;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 14px rgba(11, 32, 25, 0.14);
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .os-left, .os-center, .os-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #2B6D57, #164033);
+      border: 1px solid rgba(231, 200, 139, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .os-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #A7F3D0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+    }
+
+    .sim-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(231, 200, 139, 0.14);
+      border: 1px solid rgba(231, 200, 139, 0.32);
+      color: #F5DCA4;
+      font-family: var(--mono);
+      font-size: 10.2px;
+      font-weight: 600;
+    }
+
+    .os-sep {
+      width: 1px;
+      height: 13px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .os-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: rgba(244, 247, 245, 0.82);
+    }
+
+    /* Main 2x2 Asymmetric Spatial Workspace */
+    .workspace {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.40fr 1fr;
+      grid-template-rows: 1.28fr 1fr;
+      gap: 11px;
+    }
+
+    .panel {
+      background: var(--glass-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow:
+        0 10px 28px rgba(15, 36, 29, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 12px 15px 9px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(20, 44, 35, 0.08);
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-size: 9.8px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+    }
+
+    .panel-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+      margin-top: 1px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .chip-spruce {
+      background: var(--spruce-100);
+      color: var(--spruce-800);
+      border: 1px solid rgba(24, 65, 52, 0.16);
+    }
+
+    .chip-gold {
+      background: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid rgba(194, 150, 72, 0.30);
+    }
+
+    .chip-emerald {
+      background: #E4F7EE;
+      color: #0D6E4C;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .chip-indigo {
+      background: var(--indigo-100);
+      color: var(--indigo-600);
+      border: 1px solid rgba(75, 70, 168, 0.22);
+    }
+
+    /* TOP-LEFT: Tax-Alpha & Liquidity Impact Simulator */
+    .sim-body {
+      padding: 11px 14px 12px 14px;
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 11px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .subcard {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(250, 249, 245, 0.92);
+      border: 1px solid rgba(20, 44, 35, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .subcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .subcard-title {
+      font-size: 11.2px;
+      font-weight: 800;
+      color: var(--ink-900);
+      letter-spacing: -0.01em;
+    }
+
+    .subcard-sub {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      color: var(--ink-500);
+    }
+
+    .tax-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .tax-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tax-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--ink-700);
+    }
+
+    .bar-track {
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(20, 44, 35, 0.06);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar-fill-bad {
+      width: 88%;
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #C7684D, #A84A30);
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .bar-fill-mid {
+      width: 48%;
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #C79A4A, #A87C30);
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 9.8px;
+      font-weight: 700;
+    }
+
+    .bar-fill-good {
+      width: 34%;
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #134132, #1D6E52);
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      color: #A7F3D0;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .bar-note {
+      margin-left: 8px;
+      font-family: var(--mono);
+      font-size: 9.8px;
+      font-weight: 700;
+      color: var(--emerald-600);
+    }
+
+    .value-callout {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #123429 0%, #194738 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .value-callout span {
+      font-size: 10.2px;
+      color: rgba(232, 242, 238, 0.84);
+      font-weight: 600;
+    }
+
+    .value-callout strong {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-300);
+    }
+
+    .curve-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.8px;
+      font-weight: 700;
+      color: var(--ink-500);
+    }
+
+    .leg-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* TOP-RIGHT: Multi-Entity Map & Institutional FX Lock */
+    .entity-body {
+      padding: 11px 14px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .entity-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .entity-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.2px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(250, 249, 245, 0.90);
+      border: 1px solid rgba(20, 44, 35, 0.08);
+    }
+
+    .entity-row.source {
+      background: var(--spruce-50);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+    }
+
+    .entity-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--ink-900);
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .entity-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-700);
+    }
+
+    .fx-card {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse 80% 70% at 90% 10%, rgba(52, 211, 153, 0.16), transparent 60%),
+        linear-gradient(155deg, #113026 0%, #0B2019 100%);
+      border: 1px solid rgba(231, 200, 139, 0.26);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fx-pair {
+      font-size: 9.8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+
+    .fx-rate {
+      font-family: var(--mono);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-top: 1px;
+    }
+
+    .fx-sub {
+      font-size: 10.2px;
+      color: #86EFAC;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .fx-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .fx-timer {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.20);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: #A7F3D0;
+    }
+
+    /* BOTTOM-LEFT: Cross-Desk Specialist Huddle */
+    .huddle-body {
+      padding: 10px 14px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .spec-row {
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(250, 249, 245, 0.94);
+      border: 1px solid rgba(20, 44, 35, 0.09);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .spec-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #163F32, #0F2B22);
+      color: #F0D292;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .spec-avatar.ai {
+      background: linear-gradient(145deg, #3E398F, #2B276B);
+      color: #DDD9FF;
+    }
+
+    .spec-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 2px solid #FFFFFF;
+    }
+
+    .spec-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .spec-name {
+      font-size: 11.8px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+
+    .spec-role {
+      font-weight: 500;
+      color: var(--ink-500);
+      font-size: 11px;
+    }
+
+    .spec-status {
+      font-family: var(--mono);
+      font-size: 9.6px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #E5F6EE;
+      color: #0D6E4C;
+      white-space: nowrap;
+    }
+
+    .spec-msg {
+      font-size: 11px;
+      color: var(--ink-700);
+      line-height: 1.32;
+    }
+
+    /* BOTTOM-RIGHT: Auto-Drafted Client Brief & CPA Pack */
+    .brief-body {
+      padding: 10px 14px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .brief-preview {
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, #FFFFFF 0%, #F7F5EE 100%);
+      border: 1px solid rgba(20, 44, 35, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .brief-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(20, 44, 35, 0.08);
+      font-size: 10.5px;
+    }
+
+    .brief-meta strong { color: var(--spruce-800); font-weight: 700; }
+    .brief-meta span { font-family: var(--mono); font-size: 9.8px; color: var(--ink-500); }
+
+    .brief-quote {
+      font-size: 11.8px;
+      line-height: 1.44;
+      color: var(--ink-900);
+    }
+
+    .brief-sig {
+      font-size: 10.5px;
+      color: var(--ink-500);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .attach-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .attach-pill {
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: var(--spruce-50);
+      border: 1px solid rgba(24, 65, 52, 0.14);
+      font-size: 9.8px;
+      font-weight: 700;
+      color: var(--spruce-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    /* Floating 2028 Spatial Dock */
+    .dock-wrap {
+      position: relative;
+      z-index: 2;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dock {
+      height: 38px;
+      padding: 4px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(20, 44, 35, 0.12);
+      box-shadow: 0 8px 22px rgba(15, 36, 29, 0.10);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dock-item {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-700);
+    }
+
+    .dock-item.active {
+      background: #123429;
+      color: #FFFFFF;
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(20, 44, 35, 0.14);
+    }
+
+    .dock-prompt {
+      font-size: 11px;
+      color: var(--ink-500);
+      font-weight: 500;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kbd {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(20, 44, 35, 0.08);
+      color: var(--ink-700);
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <svg class="wall-art" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-40 440 C260 520, 520 340, 820 490 C1060 600, 1180 500, 1340 560" stroke="#184134" stroke-opacity="0.08" stroke-width="1.5"/>
+      <circle cx="140" cy="110" r="220" stroke="#C29648" stroke-opacity="0.10" stroke-width="1.2"/>
+    </svg>
+
+    <!-- Top OS Bar -->
+    <header class="os-bar">
+      <div class="os-left">
+        <div class="brand-chip">
+          <div class="brand-mark">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L4 20H8.5L12 12L15.5 20H20L12 3Z" fill="#E7C88B"/>
+            </svg>
+          </div>
+          <span>Alder &amp; Cove · Wealth Canvas</span>
+        </div>
+        <span class="os-tag">SYNCED · LEFT DESK</span>
+      </div>
+      <div class="os-center">
+        <span class="sim-pill">Vance-Sterling Family Office · $64.82M AUM</span>
+        <span class="os-meta">Simulation Latency: 38ms</span>
+      </div>
+      <div class="os-right">
+        <span class="os-meta">4 EINs Linked</span>
+        <span class="os-sep"></span>
+        <span class="os-meta">Mon, Feb 14, 2028 · 09:42 EST</span>
+      </div>
+    </header>
+
+    <!-- 2x2 Asymmetric Spatial Workspace -->
+    <main class="workspace">
+      <!-- TOP-LEFT: Tax-Alpha & Liquidity Impact Simulator -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Real-Time Portfolio &amp; Tax Engine</div>
+            <div class="panel-title">€2.40M Wire Funding &amp; Liquidity Simulator</div>
+          </div>
+          <div class="pill-row">
+            <span class="chip chip-emerald">Tax Drag: $0.00</span>
+            <span class="chip chip-spruce">Post-Wire Cash: $6.40M</span>
+          </div>
+        </div>
+
+        <div class="sim-body">
+          <!-- Funding Path Comparison -->
+          <div class="subcard">
+            <div class="subcard-head">
+              <span class="subcard-title">Funding Path Tax Impact</span>
+              <span class="subcard-sub">Solved in 0.38s</span>
+            </div>
+
+            <div class="tax-rows">
+              <div class="tax-item">
+                <div class="tax-label-row">
+                  <span>Naive Equity Sale</span>
+                  <span style="font-family:var(--mono);color:var(--terra-600);">+$312k Tax Cost</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill-bad">37% ST Cap Gains Drag</div>
+                </div>
+              </div>
+
+              <div class="tax-item">
+                <div class="tax-label-row">
+                  <span>Securities-Backed Credit Line</span>
+                  <span style="font-family:var(--mono);color:var(--gold-600);">+$84k Est. Carry</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill-mid">SOFR + 115 bps</div>
+                </div>
+              </div>
+
+              <div class="tax-item">
+                <div class="tax-label-row">
+                  <span>2028 AI T-Bill + $148k TLH</span>
+                  <span style="font-family:var(--mono);color:var(--emerald-600);">-$38k Net Alpha</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill-good">$0 Tax</div>
+                  <span class="bar-note">+ $38k Carryforward</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="value-callout">
+              <span>Net Tax Value Captured</span>
+              <strong>+$350,000</strong>
+            </div>
+          </div>
+
+          <!-- 12-Month Liquidity Runway Curve -->
+          <div class="subcard">
+            <div class="subcard-head">
+              <span class="subcard-title">12-Month Liquidity Runway</span>
+              <div class="curve-legend">
+                <span><span class="leg-dot" style="background:#94A89F;"></span>Baseline</span>
+                <span><span class="leg-dot" style="background:#134132;"></span>Post-Wire</span>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 360 206" width="100%" height="206" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="postGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#185C45" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#185C45" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Comfort floor shaded danger band below $5.0M -->
+              <rect x="36" y="150" width="310" height="24" fill="#FBF4E4" fill-opacity="0.72"/>
+
+              <!-- Grid lines -->
+              <line x1="36" y1="18" x2="346" y2="18" stroke="#184134" stroke-opacity="0.09" stroke-width="1"/>
+              <line x1="36" y1="58" x2="346" y2="58" stroke="#184134" stroke-opacity="0.09" stroke-width="1"/>
+              <line x1="36" y1="98" x2="346" y2="98" stroke="#184134" stroke-opacity="0.09" stroke-width="1"/>
+              <line x1="36" y1="138" x2="346" y2="138" stroke="#184134" stroke-opacity="0.09" stroke-width="1"/>
+              <line x1="36" y1="174" x2="346" y2="174" stroke="#184134" stroke-opacity="0.14" stroke-width="1"/>
+
+              <!-- Today Vertical Marker -->
+              <line x1="48" y1="16" x2="48" y2="174" stroke="#184134" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>
+
+              <!-- Policy Comfort Floor ($5.0M) -->
+              <line x1="36" y1="150" x2="346" y2="150" stroke="#C29648" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <rect x="218" y="138" width="124" height="17" rx="5" fill="#FBF4E4" stroke="#C29648" stroke-opacity="0.50"/>
+              <text x="280" y="149.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="#8C621B">$5.0M Policy Floor</text>
+
+              <!-- Y-Axis Labels -->
+              <text x="30" y="21" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">$11M</text>
+              <text x="30" y="61" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">$9M</text>
+              <text x="30" y="101" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">$7M</text>
+              <text x="30" y="141" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">$5.5M</text>
+              <text x="30" y="177" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">$4M</text>
+
+              <!-- Baseline Dashed Curve ($9.0M -> $10.4M) -->
+              <path d="M48 58 C114 52, 198 40, 266 33 C304 29, 326 26, 342 24" stroke="#92A89E" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+
+              <!-- Post-Wire Area & Curve ($6.4M -> $8.9M) -->
+              <path d="M48 114 C112 107, 188 92, 258 78 C298 70, 324 65, 342 61 L342 174 L48 174 Z" fill="url(#postGrad)"/>
+              <path d="M48 114 C112 107, 188 92, 258 78 C298 70, 324 65, 342 61" stroke="#134132" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+
+              <!-- Start & End Dots -->
+              <circle cx="48" cy="114" r="4.5" fill="#FFFFFF" stroke="#134132" stroke-width="2.5"/>
+              <circle cx="342" cy="61" r="4.5" fill="#134132" stroke="#FFFFFF" stroke-width="2"/>
+
+              <!-- Callout Chips -->
+              <rect x="56" y="84" width="96" height="19" rx="6" fill="#123429"/>
+              <text x="104" y="96.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#86EFAC">$6.40M Safe</text>
+
+              <rect x="254" y="37" width="84" height="18" rx="6" fill="#E4F0EB" stroke="#184134" stroke-opacity="0.22"/>
+              <text x="296" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="#123429">Jan '29: $8.9M</text>
+
+              <!-- X-Axis Labels -->
+              <text x="48" y="192" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">Feb '28</text>
+              <text x="146" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">May '28</text>
+              <text x="244" y="192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">Sep '28</text>
+              <text x="342" y="192" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E6E66">Jan '29</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOP-RIGHT: Multi-Entity Map & Institutional FX Lock -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Multi-Entity Ledger · 4 EINs</div>
+            <div class="panel-title">$64.82M Family Office Balance</div>
+          </div>
+          <span class="chip chip-emerald">+6.8% YTD</span>
+        </div>
+
+        <div class="entity-body">
+          <div class="donut-wrap">
+            <!-- SVG Donut (r=44, C=276.46) -->
+            <svg width="118" height="118" viewBox="0 0 118 118" style="flex-shrink:0;">
+              <circle cx="59" cy="59" r="44" fill="none" stroke="#EAE7DF" stroke-width="15"/>
+              <!-- 53% Spruce: 146.5 -->
+              <circle cx="59" cy="59" r="44" fill="none" stroke="#133D2F" stroke-width="15" stroke-dasharray="145 276.5" transform="rotate(-90 59 59)"/>
+              <!-- 29% Gold: 80.2 -->
+              <circle cx="59" cy="59" r="44" fill="none" stroke="#C79A4A" stroke-width="15" stroke-dasharray="79 276.5" stroke-dashoffset="-147" transform="rotate(-90 59 59)"/>
+              <!-- 14% Emerald Cash/T-Bills: 38.7 -->
+              <circle cx="59" cy="59" r="44" fill="none" stroke="#10B981" stroke-width="15" stroke-dasharray="37.5 276.5" stroke-dashoffset="-228" transform="rotate(-90 59 59)"/>
+              <!-- 4% Indigo Alts: 11 -->
+              <circle cx="59" cy="59" r="44" fill="none" stroke="#4B46A8" stroke-width="15" stroke-dasharray="10 276.5" stroke-dashoffset="-267" transform="rotate(-90 59 59)"/>
+              <text x="59" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#121B17">$64.8M</text>
+              <text x="59" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.6" font-weight="700" fill="#5E6E66">4 ENTITIES</text>
+            </svg>
+
+            <div class="entity-list">
+              <div class="entity-row">
+                <span class="entity-name"><span class="swatch" style="background:#133D2F;"></span>Revocable Trust</span>
+                <span class="entity-val">$34.2M · 53%</span>
+              </div>
+              <div class="entity-row">
+                <span class="entity-name"><span class="swatch" style="background:#C79A4A;"></span>Dynasty Trust</span>
+                <span class="entity-val">$18.9M · 29%</span>
+              </div>
+              <div class="entity-row source">
+                <span class="entity-name"><span class="swatch" style="background:#10B981;"></span>T-Bills &amp; Cash</span>
+                <span class="entity-val" style="color:#0D6E4C;">$9.0M · SRC</span>
+              </div>
+              <div class="entity-row">
+                <span class="entity-name"><span class="swatch" style="background:#4B46A8;"></span>Private Alts</span>
+                <span class="entity-val">$2.7M · 4%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fx-card">
+            <div>
+              <div class="fx-pair">Institutional FX Lock · EUR / USD</div>
+              <div class="fx-rate">1.0842</div>
+              <div class="fx-sub">0 bps UHNW Spread · Saves $14,200</div>
+            </div>
+            <div class="fx-right">
+              <span class="fx-timer">LOCKED · 11:48</span>
+              <svg width="124" height="36" viewBox="0 0 124 36" fill="none">
+                <path d="M2 27 L18 24 L32 26 L48 18 L64 21 L80 12 L96 15 L110 8 L120 10" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="120" cy="10" r="3.2" fill="#E7C88B"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM-LEFT: Cross-Desk Specialist Micro-Huddle -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Cross-Desk Specialist Swarm</div>
+            <div class="panel-title">Silent Background Co-Sign (Zero Client Hold)</div>
+          </div>
+          <span class="chip chip-emerald">3 / 3 Co-Signed</span>
+        </div>
+
+        <div class="huddle-body">
+          <div class="spec-row">
+            <div class="spec-avatar">MT<span class="spec-dot"></span></div>
+            <div class="spec-content">
+              <div class="spec-top">
+                <div class="spec-name">Marcus Thorne <span class="spec-role">· Institutional FX Desk</span></div>
+                <span class="spec-status">CO-SIGNED · 09:41</span>
+              </div>
+              <div class="spec-msg">"Held 1.0842 interbank EUR block for €2.40M UBS Zurich escrow; zero retail spread applied."</div>
+            </div>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-avatar">PN<span class="spec-dot"></span></div>
+            <div class="spec-content">
+              <div class="spec-top">
+                <div class="spec-name">Dr. Priya Nair <span class="spec-role">· Private Tax Strategist</span></div>
+                <span class="spec-status">CO-SIGNED · 09:41</span>
+              </div>
+              <div class="spec-msg">"Wash-sale verified across all 4 Vance-Sterling EINs; $148k loss harvest banked automatically."</div>
+            </div>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-avatar ai">AI<span class="spec-dot"></span></div>
+            <div class="spec-content">
+              <div class="spec-top">
+                <div class="spec-name">Compliance Engine v6.1 <span class="spec-role">· Reg BI &amp; FinCEN</span></div>
+                <span class="spec-status">VERIFIED · 09:40</span>
+              </div>
+              <div class="spec-msg">"Beneficiary CH93…8142 matched 2027 Swiss escrow fingerprint; Trust Clause 7B authority valid."</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM-RIGHT: Auto-Drafted Client & CPA Deliverables -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Auto-Dispatch on Touch ID</div>
+            <div class="panel-title">Client Brief &amp; CPA Audit Pack</div>
+          </div>
+          <span class="chip chip-indigo">Encrypted Ready</span>
+        </div>
+
+        <div class="brief-body">
+          <div class="brief-preview">
+            <div class="brief-meta">
+              <div><strong>To:</strong> Eleanor Vance-Sterling · <strong>CC:</strong> David Chen, CPA</div>
+              <span>iOS Wealth Pass</span>
+            </div>
+            <div class="brief-quote">
+              "Eleanor — Your <strong>€2.40M UBS Zurich escrow</strong> is locked at <strong>1.0842</strong> with <strong>$0 tax drag</strong> ($38k net tax alpha captured). Signed tax-lot CSV delivered to David. Safe flight to Geneva."
+            </div>
+            <div class="brief-sig">
+              <span>— Maya Lin, CFA · Dedicated Private Client Lead</span>
+              <span style="font-family:var(--mono);color:var(--emerald-600);font-weight:700;">1-Click Send</span>
+            </div>
+          </div>
+
+          <div class="attach-row">
+            <div class="attach-pill">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M6 2H14L19 7V22H6V2Z" stroke="#184134" stroke-width="2.1" stroke-linejoin="round"/></svg>
+              CPA Tax-Lot CSV
+            </div>
+            <div class="attach-pill">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="4" y="11" width="16" height="10" rx="2" stroke="#184134" stroke-width="2.1"/><path d="M8 11V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V11" stroke="#184134" stroke-width="2.1"/></svg>
+              FINRA #8F4A-28
+            </div>
+            <div class="attach-pill">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" stroke="#184134" stroke-width="2.1" stroke-linejoin="round"/></svg>
+              Flight Push Ready
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating 2028 Spatial Dock -->
+    <footer class="dock-wrap">
+      <div class="dock">
+        <div class="dock-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M5 20C5 16.5 8 14 12 14C16 14 19 16.5 19 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Client Presence
+        </div>
+        <div class="dock-item active">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="#E7C88B" stroke-width="2.1"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="#E7C88B" stroke-width="2.1"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="#E7C88B" stroke-width="2.1"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="#E7C88B" stroke-width="2.1"/></svg>
+          Wealth Canvas
+        </div>
+        <div class="dock-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 3V6M12 18V21M3 12H6M18 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Agent Swarm (4)
+        </div>
+        <div class="dock-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 6H20V16H8L4 20V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Specialist Huddle
+        </div>
+        <div class="dock-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3L5 6V11C5 16 8 20 12 21.5C16 20 19 16 19 11V6L12 3Z" stroke="currentColor" stroke-width="2"/></svg>
+          Compliance Vault
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-prompt">
+          <span>Simulate scenario or ask Co-Pilot…</span>
+          <span class="kbd">⌘K</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

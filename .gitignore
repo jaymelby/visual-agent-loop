@@ -4,3 +4,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 renders/proto_checks/
+desk-2028/renders/desk_turn_*.png
+desk-2028/renders/screen_*_t*.png
+!desk-2028/renders/desk_turn_06.png
+!desk-2028/renders/desk_turn_09.png
+!desk-2028/renders/desk_turn_16_crop_*.png

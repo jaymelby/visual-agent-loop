@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AlderOS 28.2 — Left Monitor: Client Presence & Autonomous Action Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-wall-1: #EAE6DC;
+      --bg-wall-2: #DFE7E2;
+      --bg-wall-3: #EFECE5;
+      --glass-card: rgba(255, 255, 255, 0.88);
+      --glass-strong: rgba(255, 255, 255, 0.95);
+      --border-soft: rgba(20, 44, 35, 0.10);
+      --border-med: rgba(20, 44, 35, 0.16);
+      --spruce-950: #0B2019;
+      --spruce-900: #112F25;
+      --spruce-800: #184134;
+      --spruce-700: #205746;
+      --spruce-100: #E4F0EB;
+      --spruce-50: #F1F7F4;
+      --emerald-500: #10B981;
+      --emerald-400: #34D399;
+      --gold-600: #9E742E;
+      --gold-500: #C29648;
+      --gold-300: #E7C88B;
+      --gold-100: #FBF4E4;
+      --indigo-600: #4B46A8;
+      --indigo-100: #EFEFFE;
+      --ink-900: #121B17;
+      --ink-700: #314039;
+      --ink-500: #5E6E66;
+      --ink-400: #7E8D85;
+      --sans: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      font-family: var(--sans);
+      color: var(--ink-900);
+      background:
+        radial-gradient(ellipse 75% 65% at 14% 12%, rgba(208, 228, 219, 0.92), transparent 62%),
+        radial-gradient(ellipse 68% 60% at 88% 18%, rgba(244, 232, 206, 0.85), transparent 60%),
+        radial-gradient(ellipse 70% 70% at 52% 96%, rgba(212, 224, 222, 0.80), transparent 64%),
+        linear-gradient(145deg, #ECE9E0 0%, #E4E9E4 52%, #EAE6DC 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .desktop {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px 10px 14px;
+      gap: 10px;
+    }
+
+    /* Subtle architectural wallpaper contour geometry */
+    .wall-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    /* 2028 OS Top Menu Bar */
+    .os-bar {
+      position: relative;
+      z-index: 2;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: rgba(15, 36, 29, 0.90);
+      color: #F4F7F5;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 14px rgba(11, 32, 25, 0.14);
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .os-left, .os-center, .os-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #2B6D57, #164033);
+      border: 1px solid rgba(231, 200, 139, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .os-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: rgba(231, 200, 139, 0.92);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(231, 200, 139, 0.13);
+      border: 1px solid rgba(231, 200, 139, 0.25);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #A7F3D0;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E8F2EE;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .os-sep {
+      width: 1px;
+      height: 13px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .os-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: rgba(244, 247, 245, 0.82);
+    }
+
+    /* Main Spatial 3-Column Workspace */
+    .workspace {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 298px 1fr 370px;
+      gap: 11px;
+    }
+
+    .panel {
+      background: var(--glass-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow:
+        0 10px 28px rgba(15, 36, 29, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-spruce {
+      background:
+        radial-gradient(ellipse 95% 42% at 88% 6%, rgba(44, 118, 92, 0.42), transparent 62%),
+        radial-gradient(ellipse 80% 45% at 10% 96%, rgba(194, 150, 72, 0.18), transparent 58%),
+        linear-gradient(168deg, #123429 0%, #0C231B 58%, #091B15 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F4F7F5;
+      box-shadow:
+        0 14px 34px rgba(9, 27, 21, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .panel-head {
+      padding: 13px 15px 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(20, 44, 35, 0.08);
+      flex-shrink: 0;
+    }
+
+    .panel-spruce .panel-head {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+    }
+
+    .panel-spruce .eyebrow {
+      color: var(--gold-300);
+    }
+
+    .panel-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+      margin-top: 1px;
+    }
+
+    .panel-spruce .panel-title {
+      color: #FFFFFF;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .chip-spruce {
+      background: var(--spruce-100);
+      color: var(--spruce-800);
+      border: 1px solid rgba(24, 65, 52, 0.16);
+    }
+
+    .chip-gold {
+      background: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid rgba(194, 150, 72, 0.30);
+    }
+
+    .chip-emerald-dark {
+      background: rgba(16, 185, 129, 0.18);
+      color: #86EFAC;
+      border: 1px solid rgba(52, 211, 153, 0.34);
+    }
+
+    /* LEFT PANE: Dedicated Pod & Relationship Memory */
+    .pod-body {
+      padding: 11px 12px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .client-item {
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(20, 44, 35, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .client-item.active {
+      background: linear-gradient(155deg, #163E31 0%, #0E2A21 100%);
+      border: 1px solid rgba(231, 200, 139, 0.34);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(14, 42, 33, 0.18);
+    }
+
+    .client-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .client-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .client-aum {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--spruce-700);
+    }
+
+    .client-item.active .client-aum {
+      color: var(--gold-300);
+    }
+
+    .client-sub {
+      font-size: 11px;
+      color: var(--ink-500);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .client-item.active .client-sub {
+      color: rgba(232, 242, 238, 0.80);
+    }
+
+    .status-tag {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #86EFAC;
+    }
+
+    .status-tag-light {
+      background: var(--spruce-50);
+      color: var(--spruce-800);
+      border: 1px solid rgba(24, 65, 52, 0.14);
+    }
+
+    .pod-kpi-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(241, 247, 244, 0.90);
+      border: 1px solid rgba(24, 65, 52, 0.12);
+    }
+
+    .pod-kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .pod-kpi span {
+      font-size: 9.2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-500);
+    }
+
+    .pod-kpi strong {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--spruce-800);
+    }
+
+    .memory-card {
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(247, 245, 238, 0.95) 0%, rgba(241, 246, 243, 0.92) 100%);
+      border: 1px solid rgba(20, 44, 35, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .memory-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .memory-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--spruce-800);
+      white-space: nowrap;
+    }
+
+    .stakeholder {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(20, 44, 35, 0.08);
+      font-size: 11px;
+    }
+
+    .stakeholder strong { font-weight: 700; color: var(--ink-900); }
+    .stakeholder span { color: var(--ink-500); font-size: 10.5px; }
+
+    .pref-box {
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--gold-100);
+      border: 1px solid rgba(194, 150, 72, 0.28);
+      font-size: 10.8px;
+      line-height: 1.38;
+      color: #5D4316;
+    }
+
+    .pref-box strong { color: #3D2B0D; }
+
+    /* CENTER PANE: Ambient Voice, Biometric Trust & Agent Swarm */
+    .center-body {
+      padding: 10px 13px 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .voice-hero {
+      padding: 9px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #113026 0%, #174335 100%);
+      border: 1px solid rgba(231, 200, 139, 0.24);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(15, 42, 33, 0.14);
+      flex-shrink: 0;
+    }
+
+    .avatar-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #D9B46A, #8F6824);
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #102B22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 19px;
+      color: #F4DFB0;
+    }
+
+    .voice-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 170px;
+    }
+
+    .voice-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .voice-meta {
+      font-size: 10.8px;
+      color: rgba(232, 242, 238, 0.78);
+    }
+
+    .voice-wave-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .voice-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .v-badge {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.20);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: #A7F3D0;
+    }
+
+    .v-badge-gold {
+      background: rgba(231, 200, 139, 0.16);
+      border: 1px solid rgba(231, 200, 139, 0.34);
+      color: #F5DCA4;
+    }
+
+    /* Live Transcript */
+    .transcript-box {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(250, 249, 245, 0.90);
+      border: 1px solid rgba(20, 44, 35, 0.09);
+      overflow: hidden;
+    }
+
+    .t-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .t-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+    }
+
+    .msg {
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 11.4px;
+      line-height: 1.36;
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 44, 35, 0.09);
+      color: var(--ink-900);
+    }
+
+    .msg-rep {
+      background: var(--spruce-50);
+      border: 1px solid rgba(24, 65, 52, 0.14);
+    }
+
+    .msg-who {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--spruce-700);
+    }
+
+    .msg-who .msg-time {
+      font-family: var(--mono);
+      font-weight: 500;
+      color: var(--ink-400);
+    }
+
+    .hl {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 10.9px;
+      background: #E2F2EB;
+      color: #0F3B2C;
+    }
+
+    .hl-gold {
+      background: #FBF1DA;
+      color: #7D5718;
+    }
+
+    .hl-indigo {
+      background: #ECEBFE;
+      color: #3D3896;
+    }
+
+    .whisper {
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FDF7EA 0%, #F7EFE0 100%);
+      border: 1px solid rgba(194, 150, 72, 0.36);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      line-height: 1.34;
+      color: #4D3610;
+    }
+
+    .whisper-tag {
+      font-family: var(--mono);
+      font-size: 9.2px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: #143B2E;
+      color: #F2D69A;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 2x2 Agent Swarm Telemetry */
+    .swarm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .agent-card {
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 44, 35, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .agent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.8px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+
+    .agent-ms {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #0F7652;
+      background: #E5F6EE;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .agent-desc {
+      font-size: 10.2px;
+      color: var(--ink-500);
+      font-weight: 500;
+    }
+
+    /* RIGHT PANE: Deep-Spruce Sovereign HITL Execution Bundle */
+    .bundle-body {
+      padding: 12px 14px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .bundle-hero {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .bundle-amt {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .bundle-fx {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--gold-300);
+      line-height: 1.35;
+    }
+
+    .step-card {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(231, 200, 139, 0.18);
+      border: 1px solid rgba(231, 200, 139, 0.42);
+      color: var(--gold-300);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-badge {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      font-weight: 600;
+      color: #86EFAC;
+      background: rgba(16, 185, 129, 0.16);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .step-detail {
+      font-size: 11px;
+      line-height: 1.38;
+      color: rgba(232, 242, 238, 0.80);
+      padding-left: 25px;
+    }
+
+    .step-detail strong { color: #FFFFFF; font-weight: 700; }
+
+    .msg-live {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4FBF8 100%);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.07);
+    }
+
+    .live-tag-inline {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      color: #0F7652;
+      background: #DEF7EC;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .cursor-bar {
+      display: inline-block;
+      width: 2px;
+      height: 11px;
+      background: #10B981;
+      vertical-align: -1px;
+      margin-left: 3px;
+      border-radius: 1px;
+    }
+
+    .alpha-banner {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(231, 200, 139, 0.16) 0%, rgba(16, 185, 129, 0.14) 100%);
+      border: 1px solid rgba(231, 200, 139, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alpha-label {
+      font-size: 9.8px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+
+    .alpha-sub {
+      font-size: 10.2px;
+      color: rgba(232, 242, 238, 0.78);
+      margin-top: 2px;
+    }
+
+    .alpha-val {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: #86EFAC;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .cta-stack {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .cta-primary {
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #E8CA8D 0%, #CFA250 100%);
+      color: #0D231B;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(207, 162, 80, 0.30);
+    }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cta-sec {
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #E2ECE8;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gov-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9.8px;
+      color: rgba(232, 242, 238, 0.62);
+      padding-top: 2px;
+    }
+
+    /* Floating 2028 Spatial Dock */
+    .dock-wrap {
+      position: relative;
+      z-index: 2;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dock {
+      height: 38px;
+      padding: 4px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(20, 44, 35, 0.12);
+      box-shadow: 0 8px 22px rgba(15, 36, 29, 0.10);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dock-item {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-700);
+    }
+
+    .dock-item.active {
+      background: #123429;
+      color: #FFFFFF;
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(20, 44, 35, 0.14);
+    }
+
+    .dock-prompt {
+      font-size: 11px;
+      color: var(--ink-500);
+      font-weight: 500;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .kbd {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(20, 44, 35, 0.08);
+      color: var(--ink-700);
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <!-- Subtle architectural contour lines on wallpaper -->
+    <svg class="wall-art" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-40 520 C240 420, 460 660, 760 510 C1020 380, 1140 480, 1340 420" stroke="#184134" stroke-opacity="0.08" stroke-width="1.5"/>
+      <path d="M-40 580 C260 480, 500 700, 820 550 C1060 440, 1180 540, 1340 480" stroke="#C29648" stroke-opacity="0.12" stroke-width="1.5"/>
+      <circle cx="1160" cy="120" r="240" stroke="#C29648" stroke-opacity="0.10" stroke-width="1.2"/>
+    </svg>
+
+    <!-- 2028 OS Top Bar -->
+    <header class="os-bar">
+      <div class="os-left">
+        <div class="brand-chip">
+          <div class="brand-mark">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L4 20H8.5L12 12L15.5 20H20L12 3Z" fill="#E7C88B"/>
+            </svg>
+          </div>
+          <span>Alder &amp; Cove · Private Client Desk</span>
+        </div>
+        <span class="os-tag">AlderOS 28.2</span>
+      </div>
+      <div class="os-center">
+        <span class="live-pill"><span class="pulse-dot"></span>LIVE CALL · 02:18</span>
+        <span class="trust-pill">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5V11C4 16.5 7.4 21.4 12 23C16.6 21.4 20 16.5 20 11V5L12 2Z" stroke="#34D399" stroke-width="2.2"/><path d="M9 12L11 14L15.5 9.5" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Voiceprint 99.8% · Passkey Active
+        </span>
+      </div>
+      <div class="os-right">
+        <span class="os-meta">Maya Lin, CFA</span>
+        <span class="os-sep"></span>
+        <span class="os-meta">Mon, Feb 14, 2028 · 09:42 EST</span>
+      </div>
+    </header>
+
+    <!-- Spatial 3-Column Workspace -->
+    <main class="workspace">
+      <!-- LEFT COLUMN: Dedicated Pod & Relationship Memory -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Dedicated Pod · 18 Households</div>
+            <div class="panel-title">Client Priority Queue</div>
+          </div>
+          <span class="chip chip-spruce">3 Active</span>
+        </div>
+        <div class="pod-body">
+          <div class="client-item active">
+            <div class="client-row">
+              <span class="client-name">Eleanor Vance-Sterling</span>
+              <span class="client-aum">$64.8M</span>
+            </div>
+            <div class="client-sub">
+              <span>UBS Zurich Escrow · €2.40M</span>
+              <span class="status-tag">ON CALL</span>
+            </div>
+          </div>
+
+          <div class="client-item">
+            <div class="client-row">
+              <span class="client-name">Patel Family Office</span>
+              <span class="client-aum">$31.2M</span>
+            </div>
+            <div class="client-sub">
+              <span>Q1 K-1 &amp; Muni Ladder Swap</span>
+              <span class="status-tag status-tag-light">AI PREPPED</span>
+            </div>
+          </div>
+
+          <div class="client-item">
+            <div class="client-row">
+              <span class="client-name">Sterling Foundation</span>
+              <span class="client-aum">$88.5M</span>
+            </div>
+            <div class="client-sub">
+              <span>2028 Endowment Grant Wire</span>
+              <span class="status-tag status-tag-light">READY</span>
+            </div>
+          </div>
+
+          <div class="pod-kpi-strip">
+            <div class="pod-kpi">
+              <span>Pod Avg Handle</span>
+              <strong>2.4 min</strong>
+            </div>
+            <div class="pod-kpi">
+              <span>Hold Transfers</span>
+              <strong>0 · 100% 1st</strong>
+            </div>
+          </div>
+
+          <div class="memory-card">
+            <div class="memory-head">
+              <span class="memory-title">Relationship Memory</span>
+              <span class="chip chip-gold">Tier I UHNW</span>
+            </div>
+            <div class="stakeholder">
+              <div><strong>David Chen, CPA</strong><br/><span>Deloitte Private · Auto-CC</span></div>
+              <span style="font-family:var(--mono);font-size:10px;color:#0F7652;font-weight:700;">LINKED</span>
+            </div>
+            <div class="stakeholder">
+              <div><strong>Elena Rostova, Esq.</strong><br/><span>Dynasty Trust Counsel</span></div>
+              <span style="font-family:var(--mono);font-size:10px;color:#0F7652;font-weight:700;">VERIFIED</span>
+            </div>
+            <div class="pref-box">
+              <strong>Live Context:</strong> En route to Teterboro (Geneva flight 11:15 EST). Prefers concise Wealth Brief + 1-click CPA tax-lot export.
+            </div>
+            <div style="font-size:10.5px;color:var(--ink-500);display:flex;justify-content:space-between;padding:0 2px;">
+              <span>Last milestone: Clara 529 Rollover</span>
+              <strong style="color:var(--spruce-800);font-family:var(--mono);">Feb 4 ✓</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER COLUMN: Live Ambient Voice & Sub-Second Agent Swarm -->
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Ambient Voice &amp; Intent Extraction</div>
+            <div class="panel-title">Live Dedicated Support Stream</div>
+          </div>
+          <span class="chip chip-gold">Zero Hold Time</span>
+        </div>
+
+        <div class="center-body">
+          <!-- Voice Presence Hero -->
+          <div class="voice-hero">
+            <div class="avatar-ring">
+              <div class="avatar-inner">EV</div>
+            </div>
+            <div class="voice-info">
+              <div class="voice-name">Eleanor Vance-Sterling</div>
+              <div class="voice-meta">CarPlay Encrypted HD · Geneva Bound</div>
+            </div>
+            <div class="voice-wave-wrap">
+              <div class="voice-badges">
+                <span class="v-badge">Verified 0.4s</span>
+                <span class="v-badge v-badge-gold">Calm · Decisive</span>
+              </div>
+              <svg width="218" height="28" viewBox="0 0 218 28" fill="none">
+                <rect x="4" y="12" width="3" height="4" rx="1.5" fill="#34D399" fill-opacity="0.55"/>
+                <rect x="11" y="9" width="3" height="10" rx="1.5" fill="#34D399" fill-opacity="0.72"/>
+                <rect x="18" y="6" width="3" height="16" rx="1.5" fill="#34D399"/>
+                <rect x="25" y="10" width="3" height="8" rx="1.5" fill="#34D399" fill-opacity="0.80"/>
+                <rect x="32" y="4" width="3" height="20" rx="1.5" fill="#6EE7B7"/>
+                <rect x="39" y="8" width="3" height="12" rx="1.5" fill="#34D399"/>
+                <rect x="46" y="11" width="3" height="6" rx="1.5" fill="#34D399" fill-opacity="0.7"/>
+                <rect x="53" y="5" width="3" height="18" rx="1.5" fill="#E7C88B"/>
+                <rect x="60" y="2" width="3" height="24" rx="1.5" fill="#F2D8A0"/>
+                <rect x="67" y="7" width="3" height="14" rx="1.5" fill="#E7C88B"/>
+                <rect x="74" y="10" width="3" height="8" rx="1.5" fill="#34D399"/>
+                <rect x="81" y="4" width="3" height="20" rx="1.5" fill="#6EE7B7"/>
+                <rect x="88" y="1" width="3" height="26" rx="1.5" fill="#A7F3D0"/>
+                <rect x="95" y="6" width="3" height="16" rx="1.5" fill="#34D399"/>
+                <rect x="102" y="9" width="3" height="10" rx="1.5" fill="#34D399" fill-opacity="0.85"/>
+                <rect x="109" y="3" width="3" height="22" rx="1.5" fill="#E7C88B"/>
+                <rect x="116" y="7" width="3" height="14" rx="1.5" fill="#E7C88B" fill-opacity="0.9"/>
+                <rect x="123" y="11" width="3" height="6" rx="1.5" fill="#34D399" fill-opacity="0.7"/>
+                <rect x="130" y="5" width="3" height="18" rx="1.5" fill="#6EE7B7"/>
+                <rect x="137" y="2" width="3" height="24" rx="1.5" fill="#A7F3D0"/>
+                <rect x="144" y="8" width="3" height="12" rx="1.5" fill="#34D399"/>
+                <rect x="151" y="4" width="3" height="20" rx="1.5" fill="#E7C88B"/>
+                <rect x="158" y="9" width="3" height="10" rx="1.5" fill="#34D399"/>
+                <rect x="165" y="6" width="3" height="16" rx="1.5" fill="#6EE7B7"/>
+                <rect x="172" y="10" width="3" height="8" rx="1.5" fill="#34D399" fill-opacity="0.8"/>
+                <rect x="179" y="7" width="3" height="14" rx="1.5" fill="#34D399"/>
+                <rect x="186" y="11" width="3" height="6" rx="1.5" fill="#34D399" fill-opacity="0.72"/>
+                <rect x="193" y="9" width="3" height="10" rx="1.5" fill="#E7C88B" fill-opacity="0.85"/>
+                <rect x="200" y="11" width="3" height="6" rx="1.5" fill="#34D399" fill-opacity="0.6"/>
+                <rect x="207" y="12" width="3" height="4" rx="1.5" fill="#34D399" fill-opacity="0.45"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Semantic Live Transcript -->
+          <div class="transcript-box">
+            <div class="t-head">
+              <span class="t-label">Live Semantic Extraction</span>
+              <span style="font-family:var(--mono);font-size:10px;color:#0F7652;font-weight:700;">4 Entities Parsed · 38ms</span>
+            </div>
+
+            <div class="msg">
+              <div class="msg-who"><span>Eleanor Vance-Sterling</span><span class="msg-time">09:40:52</span></div>
+              "Maya, I'm heading to Teterboro. Can we wire <span class="hl">€2.40M to UBS Zurich Escrow</span> today without triggering <span class="hl hl-gold">short-term capital gains</span>, and copy <span class="hl hl-indigo">David Chen</span> for our 2028 return?"
+            </div>
+
+            <div class="msg msg-rep">
+              <div class="msg-who"><span>Maya Lin (You)</span><span class="msg-time">09:41:18</span></div>
+              "Already staged for you, Eleanor—funded via maturing T-Bills plus a $148k loss harvest so tax drag is zero, and institutional FX locked 1.0842. Ready to release on your word."
+            </div>
+
+            <div class="msg msg-live">
+              <div class="msg-who">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <strong>Eleanor Vance-Sterling</strong>
+                  <span class="live-tag-inline">LIVE STREAM</span>
+                </div>
+                <span class="msg-time">09:42:03</span>
+              </div>
+              "Wonderful—please execute the bundle now and send David the tax-lot summary before I board."<span class="cursor-bar"></span>
+            </div>
+
+            <div class="whisper">
+              <span class="whisper-tag">2028 WHISPER</span>
+              <span><strong>FX Desk co-signed 1.0842</strong> (0 bps spread) — saves Eleanor <strong>$14,200</strong> vs retail rail. Rate lock holds 11m 48s.</span>
+            </div>
+          </div>
+
+          <!-- 2x2 Sub-Second Multi-Agent Verification Grid -->
+          <div class="swarm-grid">
+            <div class="agent-card">
+              <div class="agent-top">
+                <span>✓ Biometric &amp; Passkey</span>
+                <span class="agent-ms">0.40s</span>
+              </div>
+              <div class="agent-desc">Passive voiceprint 99.8% + iPhone enclave</div>
+            </div>
+            <div class="agent-card">
+              <div class="agent-top">
+                <span>✓ Trust Clause 7B</span>
+                <span class="agent-ms">0.21s</span>
+              </div>
+              <div class="agent-desc">Sole trustee wire authority &amp; OFAC clear</div>
+            </div>
+            <div class="agent-card">
+              <div class="agent-top">
+                <span>✓ Tax-Lot Engine</span>
+                <span class="agent-ms">0.38s</span>
+              </div>
+              <div class="agent-desc">Zero cap gain · $148k TLH banked across EINs</div>
+            </div>
+            <div class="agent-card">
+              <div class="agent-top">
+                <span>✓ SWIFT gpi &amp; FX</span>
+                <span class="agent-ms">0.49s</span>
+              </div>
+              <div class="agent-desc">UBS Zurich IBAN matched · 1.0842 locked</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Deep-Spruce Sovereign HITL Execution Bundle -->
+      <section class="panel panel-spruce">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Autonomously Staged · 0.49s</div>
+            <div class="panel-title">Sovereign Execution Bundle</div>
+          </div>
+          <span class="chip chip-emerald-dark">READY</span>
+        </div>
+
+        <div class="bundle-body">
+          <div class="bundle-hero">
+            <div>
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(232,242,238,0.68);font-weight:700;">Total Wire Settlement</div>
+              <div class="bundle-amt">€2,400,000</div>
+            </div>
+            <div class="bundle-fx">
+              <div>$2,602,080 USD</div>
+              <div style="color:#86EFAC;">FX 1.0842 · 0 bps</div>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-title"><span class="step-num">1</span>Zero-Tax Liquidity Pull</div>
+              <span class="step-badge">$0 Tax Drag</span>
+            </div>
+            <div class="step-detail">
+              Redeem <strong>$2.60M</strong> 4-wk T-Bill ladder + harvest <strong>$148k</strong> loss offset (avoids $312k equity sale tax).
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-title"><span class="step-num">2</span>SWIFT gpi Escrow Wire</div>
+              <span class="step-badge">Arrives 10:15</span>
+            </div>
+            <div class="step-detail">
+              Credit <strong>UBS Zurich Escrow CH93…8142</strong>. Prior 2027 beneficiary fingerprint matched.
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <div class="step-title"><span class="step-num">3</span>Auto-Brief Client &amp; CPA</div>
+              <span class="step-badge">Encrypted</span>
+            </div>
+            <div class="step-detail">
+              Dispatch iOS Wealth Brief to Eleanor &amp; signed tax-lot CSV to <strong>David Chen, CPA</strong>.
+            </div>
+          </div>
+
+          <div class="alpha-banner">
+            <div>
+              <div class="alpha-label">Live Call Client Alpha</div>
+              <div class="alpha-sub">$350k tax drag avoided + $14.2k FX spread</div>
+            </div>
+            <div class="alpha-val">+$364.2k</div>
+          </div>
+
+          <div class="cta-stack">
+            <div class="cta-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C7.6 2 4 5.6 4 10V13C4 17.4 7.6 21 12 21C16.4 21 20 17.4 20 13V10C20 5.6 16.4 2 12 2Z" stroke="#0D231B" stroke-width="2"/>
+                <path d="M8.5 12L11 14.5L15.8 9.5" stroke="#0D231B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Approve &amp; Execute Bundle · Touch ID
+            </div>
+            <div class="cta-row">
+              <div class="cta-sec">Adjust Funding Split</div>
+              <div class="cta-sec">Escalate to Director</div>
+            </div>
+            <div class="gov-foot">
+              <span>Policy §4.2 &amp; FINRA 4511</span>
+              <span>HITL Audit #8F4A-28</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating 2028 Spatial Dock -->
+    <footer class="dock-wrap">
+      <div class="dock">
+        <div class="dock-item active">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#E7C88B" stroke-width="2.1"/><path d="M5 20C5 16.5 8 14 12 14C16 14 19 16.5 19 20" stroke="#E7C88B" stroke-width="2.1" stroke-linecap="round"/></svg>
+          Client Presence
+        </div>
+        <div class="dock-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="2"/><rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+          Wealth Canvas
+        </div>
+        <div class="dock-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 3V6M12 18V21M3 12H6M18 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Agent Swarm (4)
+        </div>
+        <div class="dock-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 6H20V16H8L4 20V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Specialist Huddle
+        </div>
+        <div class="dock-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3L5 6V11C5 16 8 20 12 21.5C16 20 19 16 19 11V6L12 3Z" stroke="currentColor" stroke-width="2"/></svg>
+          Compliance Vault
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-prompt">
+          <span>Ask Alder Co-Pilot anything…</span>
+          <span class="kbd">⌘K</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -49,7 +49,32 @@ The same visual loop and brand tokens extend seamlessly beyond app mockups into 
 
 ---
 
-## 4. Stress Test — Photorealistic 3D WebGL Scene (16 Turns)
+## 4. Flagship Showcase — Early-2028 Dual-Monitor HNW Support Desk (16 Turns)
+
+Combining both worlds—**real 4K HTML/CSS/SVG applications** mapped at `16×` anisotropic clarity onto **dual 32" widescreen monitors inside a photorealistic Three.js WebGL2 studio desk**—[`desk-2028/`](desk-2028/) visualizes how a dedicated High-Net-Worth (HNW) financial services advisor will operate in **early 2028**.
+
+![Early-2028 Dual-Monitor HNW Private Wealth Desk — 4K Final](desk-2028/renders/desk_2028_final.png)
+
+### Zoomed Detail Inspection (100% Real Typography Inside 3D Perspective)
+
+| Left Monitor · Ambient Voice & Sovereign HITL | Right Monitor · Tax-Liquidity & Specialist Swarm | Tactile 2028 Desk Hardware |
+| :---: | :---: | :---: |
+| ![Left Monitor Crop](desk-2028/renders/desk_turn_16_crop_left_mon.png) | ![Right Monitor Crop](desk-2028/renders/desk_turn_16_crop_right_mon.png) | ![Desk Props Crop](desk-2028/renders/desk_turn_16_crop_desk_props.png) |
+| `0.40s` passive voiceprint + passkey trust, streaming intent pills, 4 sub-second agents, `+$364.2k` live call alpha & Touch ID execution | Real-time `38ms` tax-alpha simulator (`+$350k` tax drag avoided), `$64.82M` 4-EIN map, locked `1.0842` FX & silent 3/3 specialist co-sign | Oil-rubbed black walnut, saddle-stitched leather mat, matte PBT keyboard + brass AI dial, biometric Touch-ID puck & synced Wealth Pass phone |
+
+### 3D Lookdev Progression (Turns 6 → 9 → 16)
+
+| Turn 6 · Initial 3D Composite | Turn 9 · Floor-to-Ceiling Glass & Custom IBL | Turn 16 · Deep Walnut & 65mm Editorial Grade |
+| :---: | :---: | :---: |
+| ![Desk Turn 6](desk-2028/renders/desk_turn_06.png) | ![Desk Turn 9](desk-2028/renders/desk_turn_09.png) | ![Desk Turn 16 Final](desk-2028/renders/desk_2028_final.png) |
+| Caught lamp-on-screen overlap, unblurred UI desk decal & flat oak slats | Replaced `RoomEnvironment` white boxes, added skyline panorama & stitched leather | Fixed grazing rim-light Fresnel washout to reveal dark walnut, warm tungsten glow & olive sprigs |
+
+- **Standalone 4K screens:** [Left Monitor (`screen_left.png`)](desk-2028/renders/screen_left.png) · [Right Monitor (`screen_right.png`)](desk-2028/renders/screen_right.png)
+- **Full 16-turn build & lookdev breakdown:** Read [desk-2028/TURN_LOG.md](desk-2028/TURN_LOG.md).
+
+---
+
+## 5. Stress Test — Photorealistic 3D WebGL Scene (16 Turns)
 
 To push the visual render-inspect-correct loop far beyond 2D UIs, [`scene-stress-test/`](scene-stress-test/) applies the exact same loop to a single-file Three.js WebGL2 scene: *"A narrow canal in Venice on a rainy night with warm streetlights glowing."*
 
@@ -73,4 +98,5 @@ To push the visual render-inspect-correct loop far beyond 2D UIs, [`scene-stress
 | **Reuse corporate diagram & 16:9 slide templates** | [`templates/architecture_diagram.html`](templates/architecture_diagram.html) · [`templates/executive_slide.html`](templates/executive_slide.html) |
 | **Clone & let a coding agent set up / build new UIs** | Point your coding agent at [`AGENTS.md`](AGENTS.md) |
 | **Review the UI design loop & promotion workflow** | [`AGENT_SPEC.md`](AGENT_SPEC.md) · [`PROTOTYPE_PLAYBOOK.md`](PROTOTYPE_PLAYBOOK.md) · [`UI_TURN_LOG.md`](UI_TURN_LOG.md) |
-| **Explore the 16-turn 3D WebGL stress test** | [`scene-stress-test/TURN_LOG.md`](scene-stress-test/TURN_LOG.md) · [`scene-stress-test/SCENE_SPEC.md`](scene-stress-test/SCENE_SPEC.md) |
+| **Explore the Early-2028 dual-monitor HNW desk showcase** | [`desk-2028/TURN_LOG.md`](desk-2028/TURN_LOG.md) · [`desk-2028/renders/desk_2028_final.png`](desk-2028/renders/desk_2028_final.png) |
+| **Explore the 16-turn 3D WebGL Venice stress test** | [`scene-stress-test/TURN_LOG.md`](scene-stress-test/TURN_LOG.md) · [`scene-stress-test/SCENE_SPEC.md`](scene-stress-test/SCENE_SPEC.md) |
