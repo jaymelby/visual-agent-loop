@@ -39,12 +39,12 @@ Because the mockup is already real HTML/CSS, exporting consistent multi-state fl
 
 ## 3. Corporate Deck Templates — Architecture & 16:9 Executive Slides
 
-The same visual loop and brand tokens extend seamlessly beyond app mockups into **executive architecture diagrams** and **PowerPoint-native 4K (`3840×2160`) slides**—both verified offline-safe (`--offline`).
+The same visual loop and brand tokens extend seamlessly beyond app mockups into **executive architecture diagrams** and **PowerPoint-native 4K (`3840×2160`) slides**—exportable as both Retina PNGs and **pure native vector SVGs (`--svg`)** that drop straight into PowerPoint and convert to editable native shapes (zero `<foreignObject>`).
 
-### Executive Reference Architecture & HITL Governance (`templates/architecture_diagram.html`)
+### Executive Reference Architecture & HITL Governance ([HTML](templates/architecture_diagram.html) · [Native SVG](renders/templates/architecture_diagram.svg))
 ![Alder & Cove Reference Architecture](renders/templates/architecture_diagram.png)
 
-### 16:9 Steering Committee Impact Slide (`templates/executive_slide.html`)
+### 16:9 Steering Committee Impact Slide ([HTML](templates/executive_slide.html) · [Native SVG](renders/templates/executive_slide.svg))
 ![Alder & Cove 16:9 Executive Impact Slide](renders/templates/executive_slide.png)
 
 ---

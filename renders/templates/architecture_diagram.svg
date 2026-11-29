@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#18241E" flood-opacity="0.06"/>
+    </filter>
+  
+
+        <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="1.1" fill="#DDD7CA"/>
+        </pattern>
+      
+<linearGradient id="lg_0" x1="21.32%" y1="9.04%" x2="78.68%" y2="90.96%"><stop offset="0%" stop-color="#1e5746"/><stop offset="100%" stop-color="#143a2e"/></linearGradient></defs>
+<g id="background"><rect x="0" y="0" width="1600" height="900" fill="#f6f4ee"/></g>
+<g id="content"><rect x="0" y="0" width="1600" height="900" fill="url(#dot-grid)"/>
+<line x1="34" y1="87.55" x2="1566" y2="87.55" stroke="#e4dfd4" stroke-width="1"/>
+<rect x="34" y="28.52" width="42" height="42" rx="11" ry="11" fill="url(#lg_0)" filter="url(#card-shadow)"/>
+<g transform="translate(43, 37.52)" fill="none">
+            <path d="M12 3C7.5 6.5 6 11.2 6.8 15.2C8.7 14.7 10.6 13.7 12 12C13.4 13.7 15.3 14.7 17.2 15.2C18 11.2 16.5 6.5 12 3Z" fill="#E8DFC8" fill-opacity="0.92"></path>
+            <path d="M12 6.5V17.5" stroke="#1B4D3E" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M5.5 19.2C7.8 17.8 10 17.8 12 19.2C14 20.6 16.2 20.6 18.5 19.2" stroke="#D9B675" stroke-width="1.8" stroke-linecap="round"></path>
+          </g>
+<text x="90" y="36.92" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="700" letter-spacing="0.945px" fill="#1b4d3e">REFERENCE ARCHITECTURE · FINANCIAL SERVICES AI GOVERNANCE</text>
+<text x="90" y="66.18" font-family="Georgia, serif" font-size="27" font-weight="400" letter-spacing="-0.48px" fill="#1b4d3e">Alder &amp; Cove</text>
+<text x="246.41" y="65.96" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.48px" fill="#1c2420">— Agentic Private Client Desk &amp; Human-in-the-Loop Control Flow</text>
+<rect x="1071.31" y="44.05" width="174.48" height="29" rx="14.50" ry="14.50" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<rect x="1084.31" y="57.30" width="16" height="2.50" rx="1.25" ry="1.25" fill="#58469a"/>
+<text x="1107.31" y="62.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="600" fill="#4f5a54">Read-Only Agentic Flow</text>
+<rect x="1255.80" y="44.05" width="174.81" height="29" rx="14.50" ry="14.50" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<rect x="1268.80" y="57.30" width="16" height="2.50" rx="1.25" ry="1.25" fill="#1b4d3e"/>
+<text x="1291.80" y="62.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="600" fill="#4f5a54">Human-Approved Write</text>
+<rect x="1440.61" y="44.05" width="125.39" height="29" rx="14.50" ry="14.50" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<line x1="1453.61" y1="58.30" x2="1469.61" y2="58.30" stroke="#b4631a" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1476.61" y="62.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="600" fill="#4f5a54">Risk Escalation</text>
+<rect x="34" y="104.05" width="274" height="604" rx="16" ry="16" fill="#ffffff" fill-opacity="0.72" stroke="#e4dfd4" stroke-width="1"/>
+<line x1="51" y1="146.55" x2="291" y2="146.55" stroke="#1c2420" stroke-width="1" stroke-opacity="0.09"/>
+<text x="51" y="132.53" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.48px" fill="#1c2420">01 · CLIENT INGRESS</text>
+<rect x="238.42" y="119.05" width="52.58" height="18" rx="9" ry="9" fill="#eae6dc"/>
+<text x="246.42" y="131.97" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#4f5a54">Verified</text>
+<rect x="51" y="158.05" width="240" height="103.98" rx="12" ry="12" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<rect x="65" y="171.05" width="24" height="24" rx="6" ry="6" fill="#e7f2ec"/>
+<g transform="translate(70.50, 176.55) scale(0.54, 0.54)" fill="none" stroke="#1b4d3e" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></g>
+<text x="96" y="187.81" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">Voice Channel</text>
+<rect x="221.02" y="175.05" width="55.98" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="227.02" y="186.41" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">ASR Live</text>
+<text x="65" y="211.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Streaming telephony + passive voice</text>
+<text x="65" y="228.07" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">biometrics (99.4% match) feeding real-</text>
+<text x="65" y="244.40" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">time transcript events.</text>
+<rect x="51" y="273.03" width="240" height="103.98" rx="12" ry="12" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<rect x="65" y="286.03" width="24" height="24" rx="6" ry="6" fill="#efeafb"/>
+<g transform="translate(70.50, 291.53) scale(0.54, 0.54)" fill="none" stroke="#58469a" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></g>
+<text x="96" y="302.79" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">Secure Portal Chat</text>
+<rect x="226.50" y="290.03" width="50.50" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="232.50" y="301.39" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">Passkey</text>
+<text x="65" y="326.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Authenticated wealth portal messaging</text>
+<text x="65" y="343.06" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">for 529 rollovers, beneficiary updates,</text>
+<text x="65" y="359.39" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">and tax inquiries.</text>
+<rect x="51" y="388.02" width="240" height="103.98" rx="12" ry="12" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<rect x="65" y="401.02" width="24" height="24" rx="6" ry="6" fill="#efece4"/>
+<g transform="translate(70.50, 406.52) scale(0.54, 0.54)" fill="none" stroke="#4f5a54" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line></g>
+<text x="96" y="417.78" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">Scheduled Briefs</text>
+<rect x="237.50" y="405.02" width="39.50" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="243.50" y="416.38" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">T-15m</text>
+<text x="65" y="441.72" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Pre-call portfolio triggers for Q4 tax-loss</text>
+<text x="65" y="458.04" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">harvesting and maturing municipal bond</text>
+<text x="65" y="474.37" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">ladders.</text>
+<rect x="51" y="613.39" width="240" height="79.66" rx="12" ry="12" fill="#faf9f5" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="65" y="638.87" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#1c2420">PII Scrubbing Gateway</text>
+<rect x="226.50" y="626.39" width="50.50" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="232.50" y="637.75" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">TLS 1.3</text>
+<text x="65" y="659.09" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Tokenizes SSNs &amp; raw IBANs before any</text>
+<text x="65" y="675.42" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">prompt enters the orchestration tier.</text>
+<rect x="366" y="104.05" width="504" height="604" rx="16" ry="16" fill="#f7f5fc" stroke="#d5cce9" stroke-width="1"/>
+<line x1="383" y1="146.55" x2="853" y2="146.55" stroke="#1c2420" stroke-width="1" stroke-opacity="0.09"/>
+<text x="383" y="132.53" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.48px" fill="#58469a">02 · AGENTIC ORCHESTRATION CORE</text>
+<rect x="744.20" y="119.05" width="108.80" height="18" rx="9" ry="9" fill="#efeafb"/>
+<text x="752.20" y="131.97" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#58469a">Read-Only Sandbox</text>
+<rect x="383" y="158.05" width="470" height="87.66" rx="12" ry="12" fill="#ffffff" stroke="#d5cce9" stroke-width="1" filter="url(#card-shadow)"/>
+<rect x="397" y="171.05" width="24" height="24" rx="6" ry="6" fill="#efeafb"/>
+<text x="403.69" y="187.81" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#58469a">✦</text>
+<text x="428" y="187.81" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">Intent Router &amp; Context Assembler</text>
+<rect x="766.52" y="175.05" width="72.48" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="772.52" y="186.41" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">P95 · 320ms</text>
+<text x="397" y="211.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Extracts structured intent (</text>
+<text x="530.25" y="211.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" font-style="italic" fill="#4f5a54">Release Intl Wire Hold</text>
+<text x="639.66" y="211.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">,</text>
+<text x="645.31" y="211.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" font-style="italic" fill="#4f5a54">529 → Roth Rollover</text>
+<text x="745.53" y="211.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">), maps household</text>
+<text x="397" y="228.07" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">accounts, and dispatches parallel deterministic verification tools.</text>
+<text x="385" y="267.62" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7px" fill="#58469a">PARALLEL DETERMINISTIC TOOL-CALL AGENTS (ZERO WRITE PERMISSIONS)</text>
+<rect x="383" y="277.70" width="230.50" height="65.72" rx="10" ry="10" fill="#ffffff" stroke="#d5cce9" stroke-width="1"/>
+<text x="394" y="299.40" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#1c2420">KYC &amp; Biometrics</text>
+<text x="560.70" y="298.28" font-family="Consolas, monospace" font-size="9.50" font-weight="700" fill="#1b5e46">GET /kyc</text>
+<text x="394" y="315.62" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">Verifies active voiceprint score, passkey 2FA,</text>
+<text x="394" y="329.48" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">and account standing.</text>
+<rect x="622.50" y="277.70" width="230.50" height="65.72" rx="10" ry="10" fill="#ffffff" stroke="#d5cce9" stroke-width="1"/>
+<text x="633.50" y="299.40" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#1c2420">OFAC / Sanctions</text>
+<text x="800.20" y="298.28" font-family="Consolas, monospace" font-size="9.50" font-weight="700" fill="#1b5e46">GET /aml</text>
+<text x="633.50" y="315.62" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">Screens beneficiary bank, IBAN ownership,</text>
+<text x="633.50" y="329.48" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">and EU/US watchlists.</text>
+<rect x="383" y="352.42" width="230.50" height="65.72" rx="10" ry="10" fill="#ffffff" stroke="#d5cce9" stroke-width="1"/>
+<text x="394" y="374.12" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#1c2420">Geo &amp; Ledger Graph</text>
+<text x="565.94" y="373" font-family="Consolas, monospace" font-size="9.50" font-weight="700" fill="#1b5e46">GET /tx</text>
+<text x="394" y="390.34" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">Correlates card travel notices, prior notary</text>
+<text x="394" y="404.20" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">wires, and cash floor.</text>
+<rect x="622.50" y="352.42" width="230.50" height="65.72" rx="10" ry="10" fill="#ffffff" stroke="#d5cce9" stroke-width="1"/>
+<text x="633.50" y="374.12" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#1c2420">Policy Engine v4.12</text>
+<text x="794.98" y="373" font-family="Consolas, monospace" font-size="9.50" font-weight="700" fill="#1b5e46">EVAL §4.2</text>
+<text x="633.50" y="390.34" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">Checks desk authority limits ($50k), SECURE</text>
+<text x="633.50" y="404.20" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">2.0, and wash-sale rules.</text>
+<rect x="383" y="429.14" width="470" height="87.66" rx="12" ry="12" fill="#ffffff" stroke="#d5cce9" stroke-width="1" filter="url(#card-shadow)"/>
+<rect x="397" y="442.14" width="24" height="24" rx="6" ry="6" fill="#e7f2ec"/>
+<text x="404.13" y="458.90" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1b4d3e">✓</text>
+<text x="428" y="458.90" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">Action Stager &amp; Confirmation Drafter</text>
+<rect x="772.02" y="446.14" width="66.98" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="778.02" y="457.50" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">Risk: 0.08</text>
+<text x="397" y="482.84" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Packages verified evidence, calculates composite risk score, stages a reversible payload</text>
+<text x="397" y="499.17" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">(SWIFT release or $7k rollover), and pre-drafts a plain-English client reply.</text>
+<rect x="383" y="640.70" width="470" height="52.34" rx="10" ry="10" fill="#efeafb" stroke="#b8a7e2" stroke-width="1" stroke-dasharray="5 4"/>
+<g transform="translate(396, 658.88) scale(0.67, 0.67)" fill="none" stroke="#58469a" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></g>
+<text x="420" y="663.40" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#58469a">Hard Architectural Boundary: LLM &amp; tool agents hold strictly READ-ONLY OAuth</text>
+<text x="420" y="678.58" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#58469a">scopes—cannot move funds or transmit external comms.</text>
+<rect x="930" y="104.05" width="304" height="604" rx="16" ry="16" fill="#f2f8f4" stroke="#1b4d3e" stroke-width="2" filter="url(#card-shadow)"/>
+<line x1="948" y1="147.55" x2="1216" y2="147.55" stroke="#1c2420" stroke-width="1" stroke-opacity="0.09"/>
+<text x="948" y="133.53" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.48px" fill="#1b4d3e">03 · HUMAN CONTROL GATE</text>
+<rect x="1133.13" y="120.05" width="82.88" height="18" rx="9" ry="9" fill="#1b4d3e"/>
+<text x="1141.13" y="132.97" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">HITL Required</text>
+<rect x="948" y="159.05" width="268" height="96.98" rx="12" ry="12" fill="#ffffff" stroke="#b3d4c2" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="962" y="185.31" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">Service Rep Workspace</text>
+<rect x="1140.52" y="172.55" width="61.48" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="1146.52" y="183.91" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">Maya Reid</text>
+<text x="962" y="205.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Reviews client 360°, liquidity floor, 4-check</text>
+<text x="962" y="222.07" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">autonomous trace, and staged wire parameters</text>
+<text x="962" y="238.40" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">inside Alder &amp; Cove Desk.</text>
+<rect x="948" y="267.03" width="268" height="141" rx="9" ry="9" fill="#faf9f5" stroke="#e4dfd4" stroke-width="1"/>
+<text x="959" y="287.95" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.6px" fill="#78827c">PRE-FLIGHT EVIDENCE PRESENTED</text>
+<text x="959" y="310.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#4f5a54">Identity &amp; KYC Biometrics</text>
+<text x="1162.22" y="310.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" fill="#1b5e46">✓ 99.4%</text>
+<text x="959" y="331.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#4f5a54">OFAC &amp; IBAN Ownership</text>
+<text x="1167.48" y="331.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" fill="#1b5e46">✓ Clear</text>
+<text x="959" y="352.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#4f5a54">Travel &amp; Prior Wire Match</text>
+<text x="1159.92" y="352.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" fill="#1b5e46">✓ Lisbon</text>
+<text x="959" y="373.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#4f5a54">Policy §4.2 Desk Authority</text>
+<text x="1157.78" y="373.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" fill="#1b5e46">✓ &lt; $50k</text>
+<text x="959" y="394.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#4f5a54">Drafted Email + SMS Reply</text>
+<text x="1163.11" y="394.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" fill="#1b5e46">Editable</text>
+<rect x="948" y="419.03" width="268" height="89.83" rx="12" ry="12" fill="#ffffff" stroke="#b3d4c2" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="961" y="442.51" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#1c2420">Attestation &amp; Recall Guard</text>
+<rect x="1147.02" y="430.03" width="55.98" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="1153.02" y="441.39" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">30s Undo</text>
+<text x="961" y="462.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#4f5a54">Cryptographically binds Rep ID, Policy §4.2</text>
+<text x="961" y="478.34" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#4f5a54">snapshot, and timestamp before minting a single-</text>
+<text x="961" y="493.95" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#4f5a54">use execution token.</text>
+<rect x="948" y="614.05" width="268" height="33" rx="10" ry="10" fill="#1b4d3e"/>
+<text x="959" y="634.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#ffffff">✓ Approve &amp; Release Wire</text>
+<text x="1155.52" y="633.91" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" fill-opacity="0.90">RBAC Sign</text>
+<rect x="948" y="657.05" width="268" height="35" rx="10" ry="10" fill="#fcf1e3" stroke="#ebc89b" stroke-width="1"/>
+<text x="960" y="678.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#b4631a">↗ Escalate to Risk Officer</text>
+<text x="1154.52" y="677.91" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#b4631a">Hold Kept</text>
+<rect x="1294" y="104.05" width="272" height="604" rx="16" ry="16" fill="#ffffff" fill-opacity="0.76" stroke="#e4dfd4" stroke-width="1"/>
+<line x1="1311" y1="146.55" x2="1549" y2="146.55" stroke="#1c2420" stroke-width="1" stroke-opacity="0.09"/>
+<text x="1311" y="132.53" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.48px" fill="#1c2420">04 · EXECUTION TIER</text>
+<rect x="1476.09" y="119.05" width="72.91" height="18" rx="9" ry="9" fill="#eae6dc"/>
+<text x="1484.09" y="131.97" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" fill="#4f5a54">Signed Only</text>
+<rect x="1311" y="158.05" width="238" height="96.98" rx="12" ry="12" fill="#ffffff" stroke="#b3d4c2" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="1325" y="184.31" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">SWIFT &amp; Core Ledger</text>
+<rect x="1495.50" y="171.55" width="39.50" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="1501.50" y="182.91" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">MT103</text>
+<text x="1325" y="204.75" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Releases wire hold (#SW-88419) for 4 PM</text>
+<text x="1325" y="221.07" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">ET window only upon valid signed rep</text>
+<text x="1325" y="237.40" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">token.</text>
+<rect x="1311" y="266.03" width="238" height="96.98" rx="12" ry="12" fill="#ffffff" stroke="#b3d4c2" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="1325" y="292.29" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">Client Comms &amp; CRM</text>
+<rect x="1479.02" y="279.53" width="55.98" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="1485.02" y="290.89" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">Auto-Log</text>
+<text x="1325" y="312.73" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Dispatches approved confirmation (Email</text>
+<text x="1325" y="329.06" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">+ SMS) and writes structured case</text>
+<text x="1325" y="345.39" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">summary to CRM.</text>
+<rect x="1311" y="596.06" width="238" height="96.98" rx="12" ry="12" fill="#fffdf9" stroke="#ebc89b" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="1325" y="622.32" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1c2420">EMEA Wire Risk Desk</text>
+<rect x="1490" y="609.56" width="45" height="16" rx="5" ry="5" fill="#f6f4ee"/>
+<text x="1496" y="620.92" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#4f5a54">6m SLA</text>
+<text x="1325" y="642.76" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">Receives auto-assembled PDF/JSON</text>
+<text x="1325" y="659.09" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">evidence dossier + rep handoff note</text>
+<text x="1325" y="675.42" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#4f5a54">when secondary review is elected.</text>
+<rect x="34" y="760" width="1532" height="118" rx="14" ry="14" fill="#ffffff" stroke="#cfc8b8" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="53" y="784.70" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.77px" fill="#1b4d3e">05 · ENTERPRISE COMPLIANCE, AUDITABILITY &amp; MODEL GOVERNANCE SPINE</text>
+<text x="1189.06" y="784.14" font-family="Consolas, monospace" font-size="10.50" font-weight="400" fill="#78827c">SOC 2 Type II · FINRA 4511 Archival · Zero-Retention Inference</text>
+<rect x="53" y="814" width="364.50" height="51" rx="9" ry="9" fill="#faf9f5" stroke="#e4dfd4" stroke-width="1"/>
+<text x="66" y="835.70" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#1c2420">Immutable Hash-Chained Audit Log</text>
+<text x="66" y="851.92" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">Records prompt, tool outputs, policy version, &amp; rep approval ID</text>
+<rect x="429.50" y="814" width="364.50" height="51" rx="9" ry="9" fill="#faf9f5" stroke="#e4dfd4" stroke-width="1"/>
+<text x="442.50" y="835.70" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#1c2420">Deterministic Policy Engine (v4.12)</text>
+<text x="442.50" y="851.92" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">Hard rule thresholds enforced in code—never delegated to LLM</text>
+<rect x="806" y="814" width="364.50" height="51" rx="9" ry="9" fill="#faf9f5" stroke="#e4dfd4" stroke-width="1"/>
+<text x="819" y="835.70" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#1c2420">Zero-Data-Retention Model Proxy</text>
+<text x="819" y="851.92" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">Private VPC endpoint; client transcripts never used for training</text>
+<rect x="1182.50" y="814" width="364.50" height="51" rx="9" ry="9" fill="#faf9f5" stroke="#e4dfd4" stroke-width="1"/>
+<text x="1195.50" y="835.70" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" fill="#1c2420">Live Telemetry &amp; Drift Guardrails</text>
+<text x="1195.50" y="851.92" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="400" fill="#78827c">Tracks override rates, P95 latency (1.4s), &amp; escalation SLAs</text></g>
+<g id="overlays"><g transform="translate(34, 104.05)" fill="none">
+        <defs>
+          <marker id="emb2_arr-ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#58469A"></path>
+          </marker>
+          <marker id="emb2_arr-spruce" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#1B4D3E"></path>
+          </marker>
+          <marker id="emb2_arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#B4631A"></path>
+          </marker>
+          <marker id="emb2_arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="#78827C"></path>
+          </marker>
+        </defs>
+        <g id="emb2_connectors-layer"><circle cx="257" cy="105.9921875" r="3.1" fill="#58469A" opacity="1"></circle><path d="M 257 105.9921875 L 276 105.9921875 Q 285 105.9921875 285 96.9921875 L 285 88.828125 Q 285 79.828125 294 79.828125 L 347 79.828125" stroke="#58469A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" fill="none" marker-end="url(#emb2_arr-ai)"></path><circle cx="257" cy="220.9765625" r="3.1" fill="#58469A" opacity="0.8"></circle><path d="M 257 220.9765625 L 294 220.9765625 Q 303 220.9765625 303 211.9765625 L 303 106.828125 Q 303 97.828125 312 97.828125 L 347 97.828125" stroke="#58469A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8" fill="none" marker-end="url(#emb2_arr-ai)"></path><circle cx="257" cy="335.9609375" r="3.1" fill="#58469A" opacity="0.64"></circle><path d="M 257 335.9609375 L 312 335.9609375 Q 321 335.9609375 321 326.9609375 L 321 124.828125 Q 321 115.828125 330 115.828125 L 347 115.828125" stroke="#58469A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.64" fill="none" marker-end="url(#emb2_arr-ai)"></path><circle cx="819" cy="368.921875" r="3.1" fill="#58469A" opacity="1"></circle><path d="M 819 368.921875 L 857 368.921875 Q 866 368.921875 866 359.921875 L 866 112.4921875 Q 866 103.4921875 875 103.4921875 L 912 103.4921875" stroke="#58469A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" fill="none" marker-end="url(#emb2_arr-ai)"></path><rect x="843" y="226.20703125" width="46" height="20" rx="10" fill="#EFEAFB" stroke="#D5CCE9" stroke-width="1.2"></rect><text x="866" y="239.70703125" text-anchor="middle" fill="#58469A" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">1.4s</text><circle cx="1182" cy="526.5" r="3.1" fill="#1B4D3E" opacity="1"></circle><path d="M 1182 526.5 L 1214 526.5 Q 1223 526.5 1223 517.5 L 1223 111.4921875 Q 1223 102.4921875 1232 102.4921875 L 1275 102.4921875" stroke="#1B4D3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" fill="none" marker-end="url(#emb2_arr-spruce)"></path><path d="M 1182 526.5 L 1214 526.5 Q 1223 526.5 1223 517.5 L 1223 219.4765625 Q 1223 210.4765625 1232 210.4765625 L 1275 210.4765625" stroke="#1B4D3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" fill="none" marker-end="url(#emb2_arr-spruce)"></path><circle cx="1223" cy="210.4765625" r="3" fill="#1B4D3E"></circle><circle cx="1182" cy="570.5" r="3.1" fill="#B4631A" opacity="1"></circle><path d="M 1182 570.5 L 1231 570.5 Q 1240 570.5 1240 561.5 L 1240 549.5078125 Q 1240 540.5078125 1249 540.5078125 L 1275 540.5078125" stroke="#B4631A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" fill="none" marker-end="url(#emb2_arr-amber)" stroke-dasharray="5 4"></path><circle cx="137" cy="604" r="2.6" fill="#78827C"></circle><line x1="137" y1="604" x2="137" y2="653.953125" stroke="#78827C" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#emb2_arr-muted)"></line><circle cx="584" cy="604" r="2.6" fill="#58469A"></circle><line x1="584" y1="604" x2="584" y2="653.953125" stroke="#58469A" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#emb2_arr-ai)"></line><circle cx="1048" cy="604" r="2.6" fill="#1B4D3E"></circle><line x1="1048" y1="604" x2="1048" y2="653.953125" stroke="#1B4D3E" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#emb2_arr-spruce)"></line><circle cx="1396" cy="604" r="2.6" fill="#78827C"></circle><line x1="1396" y1="604" x2="1396" y2="653.953125" stroke="#78827C" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#emb2_arr-muted)"></line></g>
+      </g></g>
+</svg>

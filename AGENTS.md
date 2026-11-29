@@ -94,14 +94,15 @@ foreach ($s in @("default","approved","escalate","next-client")) {
 .\.venv\Scripts\python.exe render_turn.py 1 canvas.html --width 1600 --height 1060 --dpr 2 --out-name storyboard_canvas.png
 ```
 
-### Corporate Architecture Diagram & 16:9 Executive Slide Templates
+### Corporate Architecture Diagram & 16:9 Executive Slide Templates (PNG + Native PowerPoint SVG)
 ```powershell
-# Architecture & Agentic Governance Diagram (1600x900 @ 2x -> 3200x1800px PNG)
-.\.venv\Scripts\python.exe render_turn.py 1 templates/architecture_diagram.html --width 1600 --height 900 --dpr 2 --out-dir renders/templates --out-name architecture_diagram.png
+# Architecture & Agentic Governance Diagram (1600x900 @ 2x PNG + native PowerPoint-ready .svg)
+.\.venv\Scripts\python.exe render_turn.py 1 templates/architecture_diagram.html --width 1600 --height 900 --dpr 2 --svg --out-dir renders/templates --out-name architecture_diagram.png
 
-# 16:9 PowerPoint-Native Executive Slide (1920x1080 @ 2x -> 3840x2160px 4K PNG)
-.\.venv\Scripts\python.exe render_turn.py 1 templates/executive_slide.html --width 1920 --height 1080 --dpr 2 --out-dir renders/templates --out-name executive_slide.png
+# 16:9 PowerPoint-Native Executive Slide (1920x1080 @ 2x 4K PNG + native .svg)
+.\.venv\Scripts\python.exe render_turn.py 1 templates/executive_slide.html --width 1920 --height 1080 --dpr 2 --svg --out-dir renders/templates --out-name executive_slide.png
 ```
+*(Tip: Adding `--svg` to any `render_turn.py` call emits a standalone native vector `.svg` measured in Windows system-font metrics with zero `<foreignObject>`, so dragging it into PowerPoint and choosing **Convert to Shape** turns every card, arrow, and text label into an editable slide object.)*
 
 ### Interactive Prototype Verification (`test_prototype.py`)
 ```powershell
