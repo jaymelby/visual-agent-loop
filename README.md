@@ -1,8 +1,8 @@
 # Visual Agent Loop
 
-**A visual render-inspect-correct workflow for generating realistic, pixel-crisp application UI mockups, Figma-style multi-state flow boards, and clickable HTML prototypes—without garbled diffusion text.**
+**A visual render-inspect-correct workflow for generating realistic, pixel-crisp application UI mockups, Figma-style multi-state flow boards, clickable HTML prototypes, one-command 4K 3D Studio + PowerPoint (`.pptx`) executive kits, and headless Blender 5.3 Cycles GPU path-traced scenes—without garbled diffusion text.**
 
-Instead of asking an image model to paint fake buttons and hope the text is legible, a coding agent builds real single-file HTML/CSS/SVG, renders high-DPI screenshots in headless Microsoft Edge, **visually inspects each render**, catches real alignment/contrast/overflow defects, and refines the design turn by turn.
+Instead of asking an image model to paint fake buttons and hope the text is legible, a coding agent builds real single-file HTML/CSS/SVG (or headless Three.js WebGL2 / Blender 5.3 Cycles scenes), renders high-DPI outputs locally, **visually inspects each render**, catches real alignment/contrast/lighting/geometry defects, and refines the work turn by turn.
 
 ---
 
@@ -135,9 +135,9 @@ Applying **11 CC0 Poly Haven assets** (`vignaioli_night` 360° Italian night HDR
 
 ---
 
-## 7. Photo-to-Blender 5.3 Cycles & Venice Path-Tracing Fork
+## 7. Photo-to-Blender 5.3 Cycles Reconstructions & WebGL2→Cycles Upgrades
 
-Extending the exact same Visual Render-Inspect-Correct Loop into **headless Blender 5.3.0 Cycles GPU path tracing (`Intel Arc 140V ONEAPI` + `AgX` + `OpenImageDenoise`)**, [`photo-to-blender/`](photo-to-blender/) introduces a reusable **Photo → Blender Cycles Reconstruction Harness** (`render_blender.py`, `download_assets.py`) that ingests a reference photograph, pairs CC0 Poly Haven 2K PBR scans & photogrammetry glTF models with 2K procedural Canvas textures, and iterates side-by-side until camera geometry, lighting, and materials converge.
+Extending the exact same Visual Render-Inspect-Correct Loop into **headless Blender 5.3.0 Cycles GPU path tracing (`Intel Arc 140V ONEAPI` + `AgX` + `OpenImageDenoise`)**, [`photo-to-blender/`](photo-to-blender/) introduces a reusable **Photo → Blender Cycles Reconstruction Harness** (`render_blender.py`, `download_assets.py`) that ingests a reference photograph or WebGL2 scene, pairs CC0 Poly Haven 2K PBR scans & photogrammetry glTF models with 2K procedural Canvas textures, and iterates side-by-side until camera geometry, lighting, and materials converge.
 
 ### A. Editorial Single-Monitor Desk Reconstruction (`2400×1600 @ 224 spp`, 7 Turns)
 Reconstructed from a reference DSLR photograph (`corporate-desk-1.jpg`) with real walnut grain, legible custom book spines, Studio Display wallpaper, translucent frosted iPad App Library, glowing architect lamp mouth, anodized AirPods Max, and grounded rosette succulents ([`desk1_scene.py`](photo-to-blender/desk1_scene.py) · [Final `2400×1600` PNG](photo-to-blender/renders/desk1_blender_final.png)):
@@ -155,9 +155,11 @@ Forking the exact **11 CC0 Poly Haven Venetian assets** from [`scene-stress-test
 ![Venice Rainy-Night Canal — WebGL2 Ceiling vs. Blender 5.3 Cycles Path Tracing](photo-to-blender/renders/venice_webgl2_vs_blender.png)
 
 ### D. Early-2028 Dual-Monitor HNW Workstation — WebGL2 Ceiling vs. Blender 5.3 Cycles Upgrade (`4K 3840×2160 @ 160 spp`, 5 Turns)
-Upgrading the [`desk-2028/`](desk-2028/) flagship workstation natively in Blender 5.3 Cycles pairs both **live 4K HTML-rendered screens (`screen_left.png`, `screen_right.png`)** and all **9 CC0 Poly Haven studio assets** with a **dual-path `LightPath` display shader** (keeping 9pt UI typography 100% tack-sharp to camera rays while casting real colored GI bounce onto the oil-rubbed black walnut desk), real **3D perimeter saddle-stitching** on the obsidian calfskin mat, a 32-flute knurled brass AI dial, smoked-sapphire biometric Touch-ID puck with glowing emerald aura, `2400K` tungsten dome lamp reflections, subsurface-scattered sunlit plant foliage, translucent Belgian linen drapes, and zero-halo `f/2.8` Leica bokeh over the 42nd-floor Manhattan skyline ([`desk2028_scene.py`](photo-to-blender/desk2028_scene.py) · [Final 4K `3840×2160` PNG](photo-to-blender/renders/desk2028_blender_final.png)):
+Upgrading the [`desk-2028/`](desk-2028/) flagship workstation natively in Blender 5.3 Cycles pairs both **live 4K HTML-rendered screens (`screen_left.png`, `screen_right.png`, or any custom `--left-ui` / `--right-ui` prototype render)** and all **9 CC0 Poly Haven studio assets** with a **dual-path `LightPath` display shader** (keeping 9pt UI typography 100% tack-sharp to camera rays while casting real colored GI bounce onto the oil-rubbed black walnut desk), real **3D perimeter saddle-stitching** on the obsidian calfskin mat, a 32-flute knurled brass AI dial, jet-obsidian smoked-sapphire biometric Touch-ID puck with recessed emerald rim aura, warm `2400K` tungsten dome lamp reflections, subsurface-scattered sunlit plant foliage, translucent Belgian linen drapes, and zero-halo `f/2.8` Leica bokeh over the 42nd-floor Manhattan skyline ([`desk2028_scene.py`](photo-to-blender/desk2028_scene.py) · [`desk2028_generate_art.py`](photo-to-blender/desk2028_generate_art.py) · [Final 4K `3840×2160` PNG](photo-to-blender/renders/desk2028_blender_final.png)):
 
 ![Early-2028 Dual-Monitor Workstation — WebGL2 Ceiling vs. Blender 5.3 Cycles Path Tracing](photo-to-blender/renders/desk2028_webgl2_vs_blender.png)
+
+![Early-2028 Dual-Monitor Workstation — 4K Blender 5.3 Cycles Final](photo-to-blender/renders/desk2028_blender_final.png)
 
 - **Full turn-by-turn Blender Cycles critique & bug catches:** Read [photo-to-blender/TURN_LOG.md](photo-to-blender/TURN_LOG.md).
 
@@ -172,6 +174,6 @@ Upgrading the [`desk-2028/`](desk-2028/) flagship workstation natively in Blende
 | **Reuse corporate diagram & 16:9 slide templates** | [`templates/architecture_diagram.html`](templates/architecture_diagram.html) · [`templates/executive_slide.html`](templates/executive_slide.html) |
 | **Clone & let a coding agent set up / build new UIs** | Point your coding agent at [`AGENTS.md`](AGENTS.md) |
 | **Review the UI design loop & promotion workflow** | [`AGENT_SPEC.md`](AGENT_SPEC.md) · [`PROTOTYPE_PLAYBOOK.md`](PROTOTYPE_PLAYBOOK.md) · [`UI_TURN_LOG.md`](UI_TURN_LOG.md) |
-| **Explore the Early-2028 dual-monitor HNW desk showcase** | [`desk-2028/TURN_LOG.md`](desk-2028/TURN_LOG.md) · [`desk-2028/renders/desk_2028_final.png`](desk-2028/renders/desk_2028_final.png) |
+| **Explore the Early-2028 dual-monitor HNW desk showcase** | [`desk-2028/TURN_LOG.md`](desk-2028/TURN_LOG.md) · [WebGL2 4K](desk-2028/renders/desk_assets_final.png) · [Blender Cycles 4K](photo-to-blender/renders/desk2028_blender_final.png) |
 | **Explore the 16-turn 3D WebGL Venice stress test** | [`scene-stress-test/TURN_LOG.md`](scene-stress-test/TURN_LOG.md) · [`scene-stress-test/SCENE_SPEC.md`](scene-stress-test/SCENE_SPEC.md) |
-| **Run headless Blender 5.3 Cycles reconstructions & Venice fork** | [`photo-to-blender/render_blender.py`](photo-to-blender/render_blender.py) · [`photo-to-blender/TURN_LOG.md`](photo-to-blender/TURN_LOG.md) |
+| **Run headless Blender 5.3 Cycles reconstructions & 4K upgrades** | [`photo-to-blender/render_blender.py`](photo-to-blender/render_blender.py) · [`photo-to-blender/desk2028_scene.py`](photo-to-blender/desk2028_scene.py) · [`photo-to-blender/TURN_LOG.md`](photo-to-blender/TURN_LOG.md) |
