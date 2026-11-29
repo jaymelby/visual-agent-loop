@@ -1,69 +1,63 @@
-# Visual Agent Loop — Reusable UI & Prototype Studio
+# Visual Agent Loop
 
-A portable, work-laptop-friendly toolkit for generating **pixel-crisp application UI mockups, Figma-style multi-state flow boards, and clickable single-file HTML prototypes** using headless Microsoft Edge + Playwright.
+**A visual render-inspect-correct workflow for generating realistic, pixel-crisp application UI mockups, Figma-style multi-state flow boards, and clickable HTML prototypes—without garbled diffusion text.**
 
-Built to replace flaky diffusion UI images with real typography, exact tabular data, surgical edits, and zero-build shareable prototypes.
-
----
-
-## Quick Setup on a Windows Work Laptop (60 seconds)
-Uses pre-installed **Microsoft Edge** and `python -m pip` (safe under Windows Application Control / WDAC policies that block unsigned `pip.exe` shims):
-
-```powershell
-.\setup.ps1
-```
-
-Manual equivalent:
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
+Instead of asking an image model to paint fake buttons and hope the text is legible, a coding agent builds real single-file HTML/CSS/SVG, renders high-DPI screenshots in headless Microsoft Edge, **visually inspects each render**, catches real alignment/contrast/overflow defects, and refines the design turn by turn.
 
 ---
 
-## Repository Contents
+## 1. Enterprise UI Pilot — *Alder & Cove Private Client Desk*
 
-| File / Folder | Purpose |
+> **Goal:** A crisp, warm, anti-dystopian light-mode workspace for a financial services rep augmented by a transparent, human-in-the-loop AI Co-Pilot—built in **6 visual turns** and exported at `2880×1800` Retina resolution.
+
+![Alder & Cove Private Client Desk — Turn 6 Final](renders/turn_06.png)
+
+### How the Visual Loop Refined the UI (Turns 1 → 6)
+
+| Turn 1 · Shell & Warm Tokens | Turn 3 · Co-Pilot & Fixes | Turn 6 · Executive Polish |
+| :---: | :---: | :---: |
+| ![Turn 1](renders/turn_01.png) | ![Turn 3](renders/turn_03.png) | ![Turn 6](renders/turn_06.png) |
+| Established 3-zone grid, warm alabaster/spruce tokens & typography | Fixed Turn 2 KPI baseline & ledger clipping; added Agentic Co-Pilot | Added live voice waveform, bespoke emblem, Lisbon context & offline check |
+
+- **Why this beats diffusion mockups:** Every dollar figure, masked account (`•••• 4821`), SVG chart, and policy citation is real DOM text—so changing one KPI, swapping a brand palette, or fixing a 4px alignment issue is a surgical edit rather than a full re-roll.
+- **Works offline behind corporate proxies:** Verified with `--offline` ([turn_06_offline.png](renders/turn_06_offline.png))—gracefully falls back to Windows system fonts with zero broken icons or layout overflow.
+- **Full breakdown:** Read [UI_TURN_LOG.md](UI_TURN_LOG.md) for every turn's visual critique and fixes.
+
+---
+
+## 2. Multi-State Storyboard Canvas & Clickable Prototype
+
+Because the mockup is already real HTML/CSS, exporting consistent multi-state flows—and promoting the design into a **clickable executive demo**—takes minutes instead of a rebuild.
+
+![Figma-Style 4-State Storyboard Canvas](renders/storyboard_canvas.png)
+
+- **Interactive Figma-Style Board ([`canvas.html`](canvas.html)):** Open directly in Microsoft Edge to pan, zoom, inspect all 4 states (`Live Call & Wire Hold` → `Wire Released` / `Compliance Escalation` → `Next Queue Client`), and click any frame to jump straight into that live state.
+- **Full Clickable Prototype ([`ui.html`](ui.html)):** Double-click in Edge (no server or build step needed) to test all 4 Priority Queue clients, `Approve & Release` / `Undo`, editable Proposal & Escalation modals, `3M / 12M / ALL` SVG chart views, clickable ledger audit drawers, live Co-Pilot prompt chips & chat, `Mute`/`Hold` call controls, and `Ctrl+K` quick search.
+- **Repeatable promotion steps:** See [PROTOTYPE_PLAYBOOK.md](PROTOTYPE_PLAYBOOK.md).
+
+---
+
+## 3. Stress Test — Photorealistic 3D WebGL Scene (16 Turns)
+
+To push the visual render-inspect-correct loop far beyond 2D UIs, [`scene-stress-test/`](scene-stress-test/) applies the exact same loop to a single-file Three.js WebGL2 scene: *"A narrow canal in Venice on a rainy night with warm streetlights glowing."*
+
+| Turn 1 · Raw Baseline | Turn 5 · Planar Reflections | Turn 11 · HDR Bug Caught! | Turn 16 · Final Polish |
+| :---: | :---: | :---: | :---: |
+| ![Venice Turn 1](scene-stress-test/renders/scene_turn_01.png) | ![Venice Turn 5](scene-stress-test/renders/scene_turn_05.png) | ![Venice Turn 11](scene-stress-test/renders/scene_turn_11.png) | ![Venice Turn 16](scene-stress-test/renders/scene_turn_16.png) |
+| Blown-out silver water & flat bridge | True HDR mirror canal reflections | Visual check caught neon-green HDR S-curve inversion | Raindrop strikes, clean stern reflections & film grain |
+
+![Venice Rainy Night Canal — Turn 16 Final](scene-stress-test/renders/scene_turn_16.png)
+
+- **Every major leap came from inspecting the PNG**—catching blown-out water shaders (Turn 1), a Bézier bridge-arch cutout bug (Turn 3), hard spotlight cones (Turn 7), unclamped HDR color inversion (Turn 11), and a grazing reflection artifact next to the gondola stern (Turn 14).
+- **Full 16-turn visual gallery & notes:** Read [scene-stress-test/TURN_LOG.md](scene-stress-test/TURN_LOG.md).
+
+---
+
+## Quick Orientation
+
+| Want to… | Start here |
 | :--- | :--- |
-| `AGENT_SPEC.md` | Reusable 6-turn UI render-inspect-correct specification (swap the *Current Pilot Objective* block for any new app) |
-| `PROTOTYPE_PLAYBOOK.md` | Repeatable 5-step process to promote a polished static UI into a full clickable HTML prototype |
-| `UI_TURN_LOG.md` | Turn-by-turn visual critique & polish log for the 6-turn UI pilot, storyboard canvas, and clickable prototype |
-| `render_turn.py` | Headless Edge Retina (`2×` DPR) screenshot & audit harness (`--width`, `--height`, `--dpr`, `--state`, `--crop`, `--offline`) |
-| `ui.html` | Full clickable single-file prototype (*Alder & Cove Private Client Desk*) — double-click in Edge to demo |
-| `ui_static_baseline.html` | Frozen Turn 6 static visual baseline archived before interactive promotion |
-| `canvas.html` | Figma-style pan/zoom multi-state flow board linking all 4 rendered states (`renders/storyboard_canvas.png`) |
-| `test_prototype.py` | Automated Playwright click-path & layout-overflow regression suite (9 user journeys) |
-| `scene-stress-test/` | Standalone 3D WebGL stress-test folder (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`, and 16 turn renders) |
-
----
-
-## Common Commands
-
-```powershell
-# 1. Render a UI iteration (1440x900 @ 2x DPR -> 2880x1800px PNG + font/layout/console audit)
-.\.venv\Scripts\python.exe render_turn.py 1 ui.html
-
-# 2. Capture zoomed-in crop of a specific panel
-.\.venv\Scripts\python.exe render_turn.py 1 ui.html --crop "#copilot:copilot"
-
-# 3. Verify Offline Plan B fallback (blocks all external CDNs)
-.\.venv\Scripts\python.exe render_turn.py 1 ui.html --offline --out-name offline_check.png
-
-# 4. Render all 4 states + regenerate Figma-style storyboard PNG
-foreach ($s in @("default","approved","escalate","next-client")) {
-  .\.venv\Scripts\python.exe render_turn.py 1 ui.html --state $s --out-dir renders/states
-}
-.\.venv\Scripts\python.exe render_turn.py 1 canvas.html --width 1600 --height 1060 --dpr 2 --out-name storyboard_canvas.png
-
-# 5. Run automated click-path verification on the interactive prototype
-.\.venv\Scripts\python.exe test_prototype.py
-
-# 6. Run the separate 3D WebGL scene stress test
-.\.venv\Scripts\python.exe scene-stress-test\render_scene.py 1 scene.html
-```
-
----
-
-## Corporate Network / CDN Notes
-- **Online (Plan A):** Loads Google Fonts (`Plus Jakarta Sans`, `Instrument Serif`, `JetBrains Mono`) for editorial polish.
-- **Offline / Restricted Proxy (Plan B):** All icons, charts, layouts, and interactions are pure CSS + inline SVG + vanilla JS, with matched Windows system font fallbacks (`Segoe UI Variable`, `Georgia`, `Cascadia Code`). Zero reliance on AI model hubs, file-sharing hosts, or build servers.
+| **Try the clickable UI demo right now** | Open [`ui.html`](ui.html) or [`canvas.html`](canvas.html) in Microsoft Edge |
+| **Clone & let a coding agent set up / build new UIs** | Point your coding agent at [`AGENTS.md`](AGENTS.md) |
+| **Review the UI design loop & promotion workflow** | [`AGENT_SPEC.md`](AGENT_SPEC.md) · [`PROTOTYPE_PLAYBOOK.md`](PROTOTYPE_PLAYBOOK.md) · [`UI_TURN_LOG.md`](UI_TURN_LOG.md) |
+| **Explore the 16-turn 3D WebGL stress test** | [`scene-stress-test/TURN_LOG.md`](scene-stress-test/TURN_LOG.md) · [`scene-stress-test/SCENE_SPEC.md`](scene-stress-test/SCENE_SPEC.md) |

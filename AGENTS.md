@@ -1,0 +1,140 @@
+# AGENTS.md — Coding Agent Setup & Operating Manual
+
+This repository implements a **Visual Render-Inspect-Correct Loop** for generating high-DPI application UI mockups, Figma-style multi-state storyboards, clickable single-file HTML prototypes, and 3D WebGL stress tests using headless **Microsoft Edge** and **Playwright**.
+
+When cloned onto a new Windows laptop (including restricted corporate work laptops), follow this file verbatim to set up the environment, run renders, and execute new UI or prototype projects.
+
+---
+
+## 1. Environment Setup (Windows / Corporate Laptop Safe)
+
+### Critical Platform Rules
+1. **Windows Application Control (WDAC / AppLocker):** Never invoke `.venv\Scripts\pip.exe` directly—unsigned pip launcher shims are frequently blocked by corporate App Control policies. **Always invoke `.\.venv\Scripts\python.exe -m pip ...`** (the signed Python executable).
+2. **Use Pre-Installed Microsoft Edge:** Both `render_turn.py` and `scene-stress-test/render_scene.py` launch `channel="msedge"` (system Microsoft Edge with D3D11 hardware WebGL2). **Do NOT run `playwright install chromium`** unless Edge is unavailable—this avoids downloading ~300 MB binaries over restricted corporate networks.
+3. **Never install packages globally:** Always use the repo-local `.venv`.
+
+### One-Command Setup (PowerShell)
+```powershell
+.\setup.ps1
+```
+
+### Manual Equivalent
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### Verify Setup
+```powershell
+.\.venv\Scripts\python.exe test_prototype.py
+```
+Expected result: `PROTOTYPE_TESTS_PASSED: 9 interactive journeys verified, 0 layout overflows, 0 console errors!`
+
+---
+
+## 2. Corporate Network & Asset Policy (Plan A + Plan B)
+- **Allowed CDNs (Plan A):** Standard JS/CSS/font CDNs (`fonts.googleapis.com`, `cdn.jsdelivr.net`, `unpkg.com`, GitHub).
+- **Blocked / Forbidden:** Never depend on AI model hubs (e.g., Hugging Face) or file-sharing hosts.
+- **Mandatory Offline Plan B:** Every UI HTML file MUST render cleanly with zero broken images or layout overflows when all HTTP/HTTPS requests are blocked:
+  - Keep icons, charts, avatars, and layouts pure CSS + inline SVG.
+  - Pair CDN webfonts with matched Windows/macOS system fallback stacks (`'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif`, `Georgia, serif`, `'Cascadia Code', Consolas, monospace`).
+  - Verify Plan B before finishing any UI build using `--offline`:
+    ```powershell
+    .\.venv\Scripts\python.exe render_turn.py 1 ui.html --offline --out-name offline_check.png
+    ```
+
+---
+
+## 3. Repository Map & Script Reference
+
+| File / Folder | Role |
+| :--- | :--- |
+| `render_turn.py` | Headless Edge UI screenshot & DOM audit harness (`1440×900 @ 2× DPR` default) |
+| `test_prototype.py` | Automated Playwright click-path & layout-overflow suite (9 journeys) |
+| `setup.ps1` | Windows Application Control-safe `.venv` + Playwright bootstrapper |
+| `requirements.txt` | Pinned Python dependencies (`playwright`, `greenlet`) |
+| `AGENT_SPEC.md` | 6-turn visual UI design loop specification & aesthetic guidelines |
+| `PROTOTYPE_PLAYBOOK.md` | 5-step process to promote a polished static UI into a clickable HTML prototype |
+| `ui.html` | Current single-file interactive prototype (supports `?state=default\|approved\|escalate\|next-client`) |
+| `ui_static_baseline.html` | Frozen Turn 6 static visual baseline |
+| `canvas.html` | Figma-style interactive pan/zoom storyboard linking `renders/states/*.png` |
+| `UI_TURN_LOG.md` | Turn-by-turn UI visual critique history |
+| `scene-stress-test/` | Isolated 3D WebGL stress test (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`) |
+
+---
+
+## 4. Command Cheat Sheet
+
+### UI Rendering & Visual Inspection (`render_turn.py`)
+```powershell
+# Standard UI turn render (1440x900 @ 2x DPR -> 2880x1800px PNG + font/layout/console diagnostics)
+.\.venv\Scripts\python.exe render_turn.py <N> ui.html
+
+# Zoomed crop of a specific panel/element for fine typography inspection
+.\.venv\Scripts\python.exe render_turn.py <N> ui.html --crop "#copilot:copilot"
+
+# Custom viewport / DPR / full-page capture
+.\.venv\Scripts\python.exe render_turn.py <N> ui.html --width 1280 --height 800 --dpr 2 --full-page
+
+# Render a specific named UI state (?state=<name>)
+.\.venv\Scripts\python.exe render_turn.py 1 ui.html --state approved --out-dir renders/states
+
+# Offline corporate-firewall fallback test (aborts all http/https requests)
+.\.venv\Scripts\python.exe render_turn.py <N> ui.html --offline --out-name turn_06_offline.png
+```
+
+### Multi-State Export & Figma-Style Storyboard (`canvas.html`)
+```powershell
+foreach ($s in @("default","approved","escalate","next-client")) {
+  .\.venv\Scripts\python.exe render_turn.py 1 ui.html --state $s --out-dir renders/states
+}
+.\.venv\Scripts\python.exe render_turn.py 1 canvas.html --width 1600 --height 1060 --dpr 2 --out-name storyboard_canvas.png
+```
+
+### Interactive Prototype Verification (`test_prototype.py`)
+```powershell
+.\.venv\Scripts\python.exe test_prototype.py
+```
+Outputs verification screenshots to `renders/proto_checks/` (git-ignored) and fails fast on any layout overflow or console error.
+
+### 3D WebGL Stress Test (`scene-stress-test/render_scene.py`)
+```powershell
+.\.venv\Scripts\python.exe scene-stress-test\render_scene.py <N> scene.html
+```
+
+---
+
+## 5. Standard Agent Workflows
+
+### Workflow A — Designing a New Application UI (6 Turns)
+1. Read `AGENT_SPEC.md` and update the **Current Pilot Objective** section for the user's new app (or copy `ui.html` to a new file such as `app_ui.html`).
+2. Execute **6 sequential Render-Inspect-Correct turns**:
+   - Edit the HTML/CSS/SVG file.
+   - Run `.\.venv\Scripts\python.exe render_turn.py <N> <file>.html`.
+   - **Visually inspect** `renders/turn_<NN>.png` using your image-reading tool AND verify `FONTS_LOADED`, `LAYOUT_DIAGNOSTICS`, and `CONSOLE_DIAGNOSTICS`.
+   - Log a concise 3-bullet critique (**What I See** / **Flaws to Fix** / **Next Turn Upgrade**).
+3. Run `--offline` on Turn 6 to confirm corporate fallback cleanliness.
+
+### Workflow B — Generating a Multi-State Figma-Style Canvas
+1. Add a `?state=<name>` query-parameter dispatcher to the HTML file supporting 3–6 coherent application states.
+2. Render all states into `renders/states/` using `--state`.
+3. Update `canvas.html` artboard labels, captions, and SVG flow arrows, then export `renders/storyboard_canvas.png`.
+4. Visually inspect every state PNG and `storyboard_canvas.png` for overlaps or wrapping defects.
+
+### Workflow C — Promoting a Polished UI Image to a Clickable Prototype
+Follow `PROTOTYPE_PLAYBOOK.md` step-by-step:
+1. Archive the static baseline (`Copy-Item ui.html ui_static_baseline.html -Force`).
+2. Extract a clean single `APP_STATE` JS object without modifying `:root` CSS design tokens.
+3. Wire zero-build vanilla JS interactions (queue/tab switching, primary CTA mutations + Undo, editable modals, slide-over drawers, `Ctrl+K`, live Co-Pilot chips/input, and `?state=` compatibility).
+4. Update and run `test_prototype.py`, then visually inspect `renders/proto_checks/*.png`.
+
+---
+
+## 6. Hard-Won Visual & Technical Guardrails
+Keep these lessons from previous runs in mind:
+- **Scrollable flex columns:** Any card inside a vertical `overflow-y: auto` flex container (e.g., `.copilot-scroll > *`) **must** set `flex-shrink: 0;` and the scroll container must have `min-height: 0;`, otherwise appending dynamic items squishes sibling cards vertically instead of scrolling.
+- **KPI baseline alignment:** Keep KPI card headers `white-space: nowrap;` so multi-word titles never wrap onto 2 lines and misalign numerical baselines.
+- **Hidden `<img>` tags:** Never leave `<img src="">` in hidden modals/lightboxes—Playwright's `LAYOUT_DIAGNOSTICS` will flag it as a broken image. Use a 1×1 transparent SVG data URI placeholder until populated.
+- **Case-insensitive `inner_text` tests:** CSS `text-transform: uppercase` affects Playwright's `inner_text()`. Compare `.lower()` in assertions.
+- **3D HDR Post-Processing (if using Three.js):** Always clamp/rolloff HDR values to `[0..1]` *before* applying cubic S-curves (`x*x*(3 - 2*x)`), or values `> 1.5` invert color channels; suppress harsh directional moonlight during planar water reflection passes to prevent grazing `DoubleSide` hull specular glare.
