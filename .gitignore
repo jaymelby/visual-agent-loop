@@ -4,6 +4,9 @@ __pycache__/
 .DS_Store
 Thumbs.db
 renders/proto_checks/
+renders/starter_audit/
+renders/executive_kit/
+renders/meridian_kit/
 desk-2028/assets/
 desk-2028/renders/desk_turn_*.png
 desk-2028/renders/screen_*_t*.png

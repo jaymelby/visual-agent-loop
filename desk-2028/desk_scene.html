@@ -1949,9 +1949,13 @@
     });
   }
 
+  const _deskParams = new URLSearchParams(window.location.search);
+  const _leftTexUrl = _deskParams.get('left') || ('renders/screen_left.png?v=' + Date.now());
+  const _rightTexUrl = _deskParams.get('right') || ('renders/screen_right.png?v=' + Date.now());
+
   Promise.all([
-    loadTex('renders/screen_left.png?v=' + Date.now()),
-    loadTex('renders/screen_right.png?v=' + Date.now()),
+    loadTex(_leftTexUrl),
+    loadTex(_rightTexUrl),
   ]).then(([texLeft, texRight]) => {
     const monLeft = createMonitor(texLeft, -0.382, -0.145, 0.112, true, -1.0);
     const monRight = createMonitor(texRight, 0.382, -0.145, -0.112, false, 1.0);

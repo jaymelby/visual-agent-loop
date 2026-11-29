@@ -38,7 +38,37 @@ Because the mockup is already real HTML/CSS, exporting consistent multi-state fl
 
 ---
 
-## 3. Corporate Deck Templates — Architecture & 16:9 Executive Slides
+## 3. Reusable Builder Template & One-Command UI → 3D Studio + Native PowerPoint Pipeline
+
+Turn **any** customized prototype (`ui.html`, an exported `*-custom.html`, or a brand-new industry app cloned from [`templates/builder_starter.html`](templates/builder_starter.html)) directly into a **4K 3D Dual-Monitor Studio Render, 4-State Storyboard, 3 Boardroom 16:9 Slides (4K PNG + Native Vector `.svg`), and a Real Editable Microsoft PowerPoint `.pptx` Deck** with **one zero-dependency command**:
+
+```powershell
+.\.venv\Scripts\python.exe publish_kit.py ui.html --out-dir renders/executive_kit
+```
+
+### Live Customized UI → 4K 3D Studio Desk + Native `.pptx` Executive Deck
+
+![Slide 1 — 4K 3D Dual-Monitor Executive Vision](renders/pipeline_showcase/slide_01_vision_3d.png)
+
+| Slide 2 · Uncropped Workspace & HITL Anatomy | Slide 3 · 4-State Verified Decision Flow |
+| :---: | :---: |
+| ![Slide 2 — Workspace Anatomy](renders/pipeline_showcase/slide_02_workspace_ui.png) | ![Slide 3 — Multi-State Journey](renders/pipeline_showcase/slide_03_journey_states.png) |
+| Live DOM metrics + uncropped `16:10` Retina UI frame + governance summary | All 4 states (`default` → `approved` / `escalate` → `next-client`) + Steering Committee bar |
+
+### Reusable Enterprise AI Builder Starter (`templates/builder_starter.html`)
+Clone one file and edit a single `WORKSPACE_CONFIG` object to spin up any enterprise domain app with **inline editing, drag-and-drop widgets, 50/50 split columns, 30-step Undo/Redo (`Ctrl+Z`/`Ctrl+Y`), `Export JSON`, `Export HTML`, and 4 instant 1-click Brand Themes**—ready to feed straight into `publish_kit.py`:
+
+| Warm Spruce (Editorial Light) | Exec Navy (Institutional) | Midnight Dark (Command Studio) |
+| :---: | :---: | :---: |
+| ![Warm Spruce](renders/pipeline_showcase/starter_spruce.png) | ![Exec Navy](renders/pipeline_showcase/starter_navy.png) | ![Midnight Dark](renders/pipeline_showcase/starter_midnight.png) |
+
+![Meridian Ops Midnight Dark Rendered Live on 4K 3D Studio Desk Slide](renders/pipeline_showcase/meridian_dark_slide_01.png)
+
+- **Full authoring & publishing playbook:** Read [BUILDER_TEMPLATE_GUIDE.md](BUILDER_TEMPLATE_GUIDE.md) · Automated verification via [`test_pipeline.py`](test_pipeline.py).
+
+---
+
+## 4. Corporate Deck Templates — Architecture & 16:9 Executive Slides
 
 The same visual loop and brand tokens extend seamlessly beyond app mockups into **executive architecture diagrams** and **PowerPoint-native 4K (`3840×2160`) slides**—exportable as both Retina PNGs and **pure native vector SVGs (`--svg`)** that drop straight into PowerPoint and convert to editable native shapes (zero `<foreignObject>`).
 
@@ -50,7 +80,7 @@ The same visual loop and brand tokens extend seamlessly beyond app mockups into 
 
 ---
 
-## 4. Flagship Showcase — Early-2028 Dual-Monitor HNW Support Desk (16 Turns)
+## 5. Flagship Showcase — Early-2028 Dual-Monitor HNW Support Desk (16 Turns)
 
 Combining both worlds—**real 4K HTML/CSS/SVG applications** mapped at `16×` anisotropic clarity onto **dual 32" widescreen monitors inside a photorealistic Three.js WebGL2 studio desk**—[`desk-2028/`](desk-2028/) visualizes how a dedicated High-Net-Worth (HNW) financial services advisor will operate in **early 2028**.
 
@@ -82,7 +112,7 @@ Swapping procedural textures and primitive props for **9 CC0 Poly Haven assets**
 
 ---
 
-## 5. Stress Test — Photorealistic 3D WebGL Scene (16 Turns)
+## 6. Stress Test — Photorealistic 3D WebGL Scene (16 Turns)
 
 To push the visual render-inspect-correct loop far beyond 2D UIs, [`scene-stress-test/`](scene-stress-test/) applies the exact same loop to a single-file Three.js WebGL2 scene: *"A narrow canal in Venice on a rainy night with warm streetlights glowing."*
 
@@ -109,7 +139,8 @@ Applying **11 CC0 Poly Haven assets** (`vignaioli_night` 360° Italian night HDR
 
 | Want to… | Start here |
 | :--- | :--- |
-| **Try the clickable UI demo right now** | Open [`ui.html`](ui.html) or [`canvas.html`](canvas.html) in Microsoft Edge |
+| **Try the clickable UI demo right now** | Open [`ui.html`](ui.html), [`templates/builder_starter.html`](templates/builder_starter.html), or [`canvas.html`](canvas.html) in Microsoft Edge |
+| **Publish any customized UI to 4K 3D Desk + PowerPoint `.pptx`** | Run `.\.venv\Scripts\python.exe publish_kit.py ui.html` (see [`BUILDER_TEMPLATE_GUIDE.md`](BUILDER_TEMPLATE_GUIDE.md)) |
 | **Reuse corporate diagram & 16:9 slide templates** | [`templates/architecture_diagram.html`](templates/architecture_diagram.html) · [`templates/executive_slide.html`](templates/executive_slide.html) |
 | **Clone & let a coding agent set up / build new UIs** | Point your coding agent at [`AGENTS.md`](AGENTS.md) |
 | **Review the UI design loop & promotion workflow** | [`AGENT_SPEC.md`](AGENT_SPEC.md) · [`PROTOTYPE_PLAYBOOK.md`](PROTOTYPE_PLAYBOOK.md) · [`UI_TURN_LOG.md`](UI_TURN_LOG.md) |

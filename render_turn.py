@@ -1,5 +1,8 @@
 import argparse
+import base64
+import re
 import sys
+import urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -392,6 +395,37 @@ DOM_TO_SVG_JS = r"""
     targetArr.push(`<g transform="${transform}"${extra}>${inner}</g>`);
   }
 
+  function emitImageEl(imgEl, style, targetArr) {
+    if (!imgEl.complete || imgEl.naturalWidth === 0) return;
+    const rect = imgEl.getBoundingClientRect();
+    if (rect.width <= 0.2 || rect.height <= 0.2) return;
+    const srcAttr = imgEl.getAttribute('src') || imgEl.src || '';
+    if (!srcAttr) return;
+
+    const x = rect.left, y = rect.top, w = rect.width, h = rect.height;
+    const rxRaw = parseFloat(style.borderTopLeftRadius) || 0;
+    const rx = Math.min(rxRaw, w / 2, h / 2);
+    const objFit = style.objectFit || 'fill';
+    const par = objFit === 'cover' ? 'xMidYMid slice' : (objFit === 'contain' ? 'xMidYMid meet' : 'none');
+
+    let clipAttr = '';
+    if (rx > 0.2) {
+      const cpId = `cp_${defCounter++}`;
+      defs.push(`<clipPath id="${cpId}"><rect x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" rx="${fmt(rx)}" ry="${fmt(rx)}"/></clipPath>`);
+      clipAttr = ` clip-path="url(#${cpId})"`;
+    }
+
+    const hrefVal = srcAttr.startsWith('data:image/')
+      ? srcAttr
+      : `__EMBED_IMG__${encodeURIComponent(srcAttr)}__`;
+
+    // Emit box shadow/frame first, then clipped raster image
+    emitRectBox(rect, style, targetArr, false);
+    targetArr.push(
+      `<image x="${fmt(x)}" y="${fmt(y)}" width="${fmt(w)}" height="${fmt(h)}" href="${hrefVal}" preserveAspectRatio="${par}"${clipAttr}/>`
+    );
+  }
+
   // Root backdrop
   const bodyBg = parseRgba(window.getComputedStyle(document.body).backgroundColor).color || '#F6F4EE';
   bgLayer.push(`<rect x="0" y="0" width="${vw}" height="${vh}" fill="${bodyBg}"/>`);
@@ -414,6 +448,11 @@ DOM_TO_SVG_JS = r"""
 
     if (tag === 'svg') {
       emitInlineSvg(node, target);
+      return;
+    }
+
+    if (tag === 'img') {
+      emitImageEl(node, style, target);
       return;
     }
 
@@ -571,6 +610,21 @@ def capture_turn(
             page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
             page.evaluate("() => { if (typeof drawConnectors === 'function') drawConnectors(); }")
             svg_markup = page.evaluate(DOM_TO_SVG_JS)
+
+            def _embed_img_match(m):
+                raw_ref = urllib.parse.unquote(m.group(1)).split("?", 1)[0]
+                if raw_ref.startswith("file://"):
+                    img_file = Path(urllib.parse.urlparse(raw_ref).path.lstrip("/"))
+                else:
+                    img_file = (html_path.parent / raw_ref).resolve()
+                if not img_file.exists():
+                    return raw_ref
+                ext = img_file.suffix.lower()
+                mime = "image/jpeg" if ext in (".jpg", ".jpeg") else ("image/svg+xml" if ext == ".svg" else "image/png")
+                b64 = base64.b64encode(img_file.read_bytes()).decode("ascii")
+                return f"data:{mime};base64,{b64}"
+
+            svg_markup = re.sub(r"__EMBED_IMG__([^\"]+)__", _embed_img_match, svg_markup)
             svg_path = out_path.with_suffix(".svg")
             svg_path.write_text(svg_markup, encoding="utf-8")
 

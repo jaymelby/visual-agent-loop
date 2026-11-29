@@ -50,15 +50,19 @@ Expected result: `PROTOTYPE_TESTS_PASSED: 12 interactive journeys verified, 0 la
 
 | File / Folder | Role |
 | :--- | :--- |
-| `render_turn.py` | Headless Edge UI screenshot & DOM audit harness (`1440×900 @ 2× DPR` default) |
+| `render_turn.py` | Headless Edge UI screenshot, DOM audit & native PowerPoint `.svg` exporter (including embedded `<img>` support) |
+| `publish_kit.py` | One-command `Customized UI -> 4K 3D Dual-Monitor Studio Desk + Storyboard + 3 Slides (PNG+SVG) + Native .pptx` publisher (zero extra pip dependencies) |
 | `test_prototype.py` | Automated Playwright click-path, inline-edit, drag-and-drop & layout-overflow suite (12 journeys) |
+| `test_pipeline.py` | Automated Playwright + OOXML verification suite for `templates/builder_starter.html` and `publish_kit.py` outputs (`.pptx`, `.svg`, 4K renders) |
 | `setup.ps1` | Windows Application Control-safe `.venv` + Playwright bootstrapper |
 | `requirements.txt` | Pinned Python dependencies (`playwright`, `greenlet`) |
 | `AGENT_SPEC.md` | 6-turn visual UI design loop specification & aesthetic guidelines |
 | `PROTOTYPE_PLAYBOOK.md` | 5-step process to promote a polished static UI into a clickable HTML prototype |
+| `BUILDER_TEMPLATE_GUIDE.md` | Authoring guide for cloning `templates/builder_starter.html` and running `publish_kit.py` |
 | `ui.html` | Current single-file interactive prototype + Customize Mode (inline editing, drag-and-drop widget builder, 8-widget palette, 50/50 grid, `Export HTML`; supports `?state=default\|approved\|escalate\|next-client`, `?edit=1`, `?palette=1`) |
 | `ui_static_baseline.html` | Frozen Turn 6 static visual baseline |
 | `canvas.html` | Figma-style interactive pan/zoom storyboard linking `renders/states/*.png` |
+| `templates/builder_starter.html` | Reusable single-config (`WORKSPACE_CONFIG`) Enterprise AI Builder Starter with 4 instant themes (`spruce\|navy\|slate\|midnight`), 30-step Undo/Redo, 8 widgets, 50/50 split, `Export JSON/HTML`, and `window.__PUBLISH_META__()` |
 | `templates/architecture_diagram.html` | Reusable `1600×900` Executive Architecture & Agentic HITL Governance diagram template |
 | `templates/executive_slide.html` | Reusable `1920×1080` (16:9 PowerPoint-native 4K) Executive Impact & Roadmap slide template |
 | `UI_TURN_LOG.md` | Turn-by-turn UI visual critique history |
@@ -105,11 +109,21 @@ foreach ($s in @("default","approved","escalate","next-client")) {
 ```
 *(Tip: Adding `--svg` to any `render_turn.py` call emits a standalone native vector `.svg` measured in Windows system-font metrics with zero `<foreignObject>`, so dragging it into PowerPoint and choosing **Convert to Shape** turns every card, arrow, and text label into an editable slide object.)*
 
-### Interactive Prototype Verification (`test_prototype.py`)
+### Interactive Prototype & Publishing Pipeline Verification (`test_prototype.py`, `test_pipeline.py`)
 ```powershell
 .\.venv\Scripts\python.exe test_prototype.py
+.\.venv\Scripts\python.exe test_pipeline.py
 ```
-Outputs verification screenshots to `renders/proto_checks/` (git-ignored) and fails fast on any layout overflow or console error.
+Outputs verification screenshots to `renders/proto_checks/` (git-ignored) and fails fast on any layout overflow, OOXML `.pptx` error, or console error.
+
+### One-Command Customized UI -> 4K 3D Studio Desk + Native PowerPoint Kit (`publish_kit.py`)
+```powershell
+# Publish ui.html (or any Export HTML snapshot) -> 4 states + 4K 3D desk + storyboard + 3 slides (PNG+SVG) + executive_deck.pptx
+.\.venv\Scripts\python.exe publish_kit.py ui.html --out-dir renders/executive_kit --crops
+
+# Publish the reusable builder starter in Midnight Dark theme with secondary case on right 4K monitor
+.\.venv\Scripts\python.exe publish_kit.py templates/builder_starter.html --theme midnight --right-state next-client --out-dir renders/meridian_kit
+```
 
 ### Early-2028 Dual-Monitor Desk Two-Stage Renderer (`desk-2028/render_desk.py`)
 ```powershell
