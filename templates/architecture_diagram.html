@@ -698,27 +698,43 @@
         };
       }
 
-      // Draw a crisp orthogonal-rounded bus connector with guaranteed 0-degree horizontal arrowhead entry!
+      // Track all drawn orthogonal segments per link for automated collision detection
+      const drawnLinks = [];
+
+      function buildOrthogonalSegments(x1, y1, x2, y2, busX) {
+        if (Math.abs(y2 - y1) < 1.5) {
+          return [[x1, y1, x2, y2]];
+        }
+        return [
+          [x1, y1, busX, y1],
+          [busX, y1, busX, y2],
+          [busX, y2, x2, y2]
+        ];
+      }
+
+      // Draw a crisp orthogonal-rounded bus connector with guaranteed 0-degree horizontal arrowhead entry
       function drawLink(x1, y1, x2, y2, busX, opts) {
-        const { color, marker, width = 2.2, opacity = 1, dash = '' } = opts;
-        const r = Math.min(10, Math.abs(y2 - y1) / 2, Math.abs(busX - x1), Math.abs(x2 - busX));
+        const { color, marker, width = 2.2, opacity = 1, dash = '', groupKey = '', drawDot = true } = opts;
+        const r = Math.min(9, Math.abs(y2 - y1) / 2, Math.abs(busX - x1) - 1, Math.abs(x2 - busX) - 1);
         let d;
         if (Math.abs(y2 - y1) < 1.5) {
           d = `M ${x1} ${y1} L ${x2} ${y2}`;
         } else {
           const dir = y2 > y1 ? 1 : -1;
+          const cr = Math.max(0, r);
           d = [
             `M ${x1} ${y1}`,
-            `L ${busX - r} ${y1}`,
-            `Q ${busX} ${y1} ${busX} ${y1 + dir * r}`,
-            `L ${busX} ${y2 - dir * r}`,
-            `Q ${busX} ${y2} ${busX + r} ${y2}`,
+            `L ${busX - cr} ${y1}`,
+            `Q ${busX} ${y1} ${busX} ${y1 + dir * cr}`,
+            `L ${busX} ${y2 - dir * cr}`,
+            `Q ${busX} ${y2} ${busX + cr} ${y2}`,
             `L ${x2} ${y2}`
           ].join(' ');
         }
 
-        // Source anchor dot cleanly seated on the card border
-        layer.appendChild(elSvg('circle', { cx: x1, cy: y1, r: 3.2, fill: color, opacity }));
+        if (drawDot) {
+          layer.appendChild(elSvg('circle', { cx: x1, cy: y1, r: 3.1, fill: color, opacity }));
+        }
 
         const pathAttrs = {
           d,
@@ -732,6 +748,69 @@
         };
         if (dash) pathAttrs['stroke-dasharray'] = dash;
         layer.appendChild(elSvg('path', pathAttrs));
+
+        drawnLinks.push({
+          groupKey,
+          segments: buildOrthogonalSegments(x1, y1, x2, y2, busX)
+        });
+      }
+
+      // Planar non-crossing lane allocator for any bundle sharing a vertical gutter:
+      // - Upward-going links (y2 < y1): higher y1 takes inner-left lane, lower y1 takes outer-right lane -> 0 crossings!
+      // - Downward-going links (y2 > y1): lower y1 takes inner-left lane, higher y1 takes outer-right lane -> 0 crossings!
+      function routeGutterBundle(links, gutterLeft, gutterRight) {
+        const pad = 11;
+        const minX = gutterLeft + pad;
+        const maxX = gutterRight - pad;
+        const ordered = [...links].sort((a, b) => {
+          const aUp = a.y2 < a.y1;
+          const bUp = b.y2 < b.y1;
+          if (aUp && bUp) return a.y1 - b.y1;   // top-most upward link -> leftmost lane
+          if (!aUp && !bUp) return b.y1 - a.y1; // bottom-most downward link -> leftmost lane
+          return aUp ? -1 : 1;
+        });
+        const n = ordered.length;
+        ordered.forEach((lnk, idx) => {
+          const busX = n === 1
+            ? (minX + maxX) / 2
+            : minX + ((maxX - minX) * idx) / (n - 1);
+          drawLink(lnk.x1, lnk.y1, lnk.x2, lnk.y2, busX, lnk.opts);
+        });
+      }
+
+      // Automated orthogonal segment-intersection detector (warns render_turn.py if any two distinct arrows cross!)
+      function detectArrowCrossings() {
+        let crossings = 0;
+        const eps = 1.5;
+        for (let i = 0; i < drawnLinks.length; i++) {
+          for (let j = i + 1; j < drawnLinks.length; j++) {
+            const a = drawnLinks[i];
+            const b = drawnLinks[j];
+            if (a.groupKey && a.groupKey === b.groupKey) continue; // intentional shared fan-out trunk
+            for (const s1 of a.segments) {
+              for (const s2 of b.segments) {
+                const s1Horiz = Math.abs(s1[1] - s1[3]) < 0.5;
+                const s2Horiz = Math.abs(s2[1] - s2[3]) < 0.5;
+                if (s1Horiz === s2Horiz) continue;
+                const h = s1Horiz ? s1 : s2;
+                const v = s1Horiz ? s2 : s1;
+                const hxMin = Math.min(h[0], h[2]) + eps;
+                const hxMax = Math.max(h[0], h[2]) - eps;
+                const hy = h[1];
+                const vx = v[0];
+                const vyMin = Math.min(v[1], v[3]) + eps;
+                const vyMax = Math.max(v[1], v[3]) - eps;
+                if (vx >= hxMin && vx <= hxMax && hy >= vyMin && hy <= vyMax) {
+                  crossings++;
+                }
+              }
+            }
+          }
+        }
+        window.__ARROW_CROSSINGS__ = crossings;
+        if (crossings > 0) {
+          console.warn(`[architecture_diagram] Detected ${crossings} arrow crossing(s)!`);
+        }
       }
 
       const z1 = box('zone-ingress');
@@ -751,11 +830,12 @@
       const comms = box('node-comms');
       const risk = box('node-risk');
 
-      // 1. Zone 1 -> Zone 2 (all 3 ingress channels route cleanly into Intent Router on staggered lanes)
-      const bus12 = (z1.right + z2.left) / 2;
-      drawLink(voice.right, voice.cy, router.left - 2, router.cy - 14, bus12, { color: '#58469A', marker: 'arr-ai', width: 2.3 });
-      drawLink(chat.right, chat.cy, router.left - 2, router.cy, bus12 - 6, { color: '#58469A', marker: 'arr-ai', width: 2.0, opacity: 0.78 });
-      drawLink(sched.right, sched.cy, router.left - 2, router.cy + 14, bus12 - 12, { color: '#58469A', marker: 'arr-ai', width: 1.9, opacity: 0.62 });
+      // 1. Zone 1 -> Zone 2: Automatic planar non-crossing lanes (Voice -> leftmost, Chat -> middle, Scheduled -> rightmost!)
+      routeGutterBundle([
+        { x1: voice.right, y1: voice.cy, x2: router.left - 2, y2: router.cy - 18, opts: { color: '#58469A', marker: 'arr-ai', width: 2.3 } },
+        { x1: chat.right,  y1: chat.cy,  x2: router.left - 2, y2: router.cy,      opts: { color: '#58469A', marker: 'arr-ai', width: 2.0, opacity: 0.80 } },
+        { x1: sched.right, y1: sched.cy, x2: router.left - 2, y2: router.cy + 18, opts: { color: '#58469A', marker: 'arr-ai', width: 1.9, opacity: 0.64 } }
+      ], z1.right, z2.left);
 
       // 2. Zone 2 -> Zone 3 (Action Stager -> Service Rep Workspace + centered 1.4s latency pill)
       const bus23 = (z2.right + z3.left) / 2;
@@ -773,13 +853,19 @@
       t.textContent = '1.4s';
       layer.appendChild(t);
 
-      // 3. Zone 3 -> Zone 4: Approve & Release -> SWIFT & Client Comms (clean branching trunk!)
-      const bus34Green = (z3.right + z4.left) / 2 - 5;
-      drawLink(approve.right, approve.cy, swift.left - 2, swift.cy, bus34Green, { color: '#1B4D3E', marker: 'arr-spruce', width: 2.5 });
-      drawLink(approve.right, approve.cy, comms.left - 2, comms.cy, bus34Green, { color: '#1B4D3E', marker: 'arr-spruce', width: 2.2 });
+      // 3. Zone 3 -> Zone 4: Approve & Release shared trunk -> cleanly forks to SWIFT & Client Comms (zero crossing with Escalate!)
+      const bus34Green = (z3.right + z4.left) / 2 - 7;
+      drawLink(approve.right, approve.cy, swift.left - 2, swift.cy, bus34Green, {
+        color: '#1B4D3E', marker: 'arr-spruce', width: 2.5, groupKey: 'approve-fanout'
+      });
+      drawLink(approve.right, approve.cy, comms.left - 2, comms.cy, bus34Green, {
+        color: '#1B4D3E', marker: 'arr-spruce', width: 2.2, groupKey: 'approve-fanout', drawDot: false
+      });
+      // Crisp junction dot at the Comms branch fork
+      layer.appendChild(elSvg('circle', { cx: bus34Green, cy: comms.cy, r: 3.0, fill: '#1B4D3E' }));
 
-      // 4. Zone 3 -> Zone 4: Escalate -> EMEA Wire Risk Desk (clean dashed amber)
-      const bus34Amber = (z3.right + z4.left) / 2 + 8;
+      // 4. Zone 3 -> Zone 4: Escalate -> EMEA Wire Risk Desk on outer-right lane (completely clear of green trunk!)
+      const bus34Amber = (z3.right + z4.left) / 2 + 10;
       drawLink(escalate.right, escalate.cy, risk.left - 2, risk.cy, bus34Amber, {
         color: '#B4631A', marker: 'arr-amber', width: 2.3, dash: '5 4'
       });
@@ -799,6 +885,8 @@
           'marker-end': `url(#${marker})`
         }));
       });
+
+      detectArrowCrossings();
     }
 
     window.__SCENE_READY__ = false;
