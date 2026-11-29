@@ -103,6 +103,39 @@ def run_tests():
         page.screenshot(path=str(out_dir / "check_04_cmd_palette.png"))
         page.keyboard.press("Escape")
 
+        # 10. Test Inline Text Editing Mode, Two-Way State Sync, Persistence & Reset
+        page.click('.queue-card[data-client="vance"]')
+        page.click("#btn-edit-mode")
+        assert "edit-text-mode" in (page.get_attribute("body", "class") or "")
+        assert_clean_layout(page, "edit-mode-on")
+
+        # Edit client name inline and verify sidebar queue + live call pill sync!
+        name_el = page.locator('[data-edit-path="client.name"]')
+        name_el.click()
+        page.keyboard.press("Control+A")
+        page.keyboard.type("Eleanor Vance-Sterling")
+        page.keyboard.press("Enter")
+        assert "Eleanor Vance-Sterling" in page.inner_text(".client-hero")
+        assert "Eleanor Vance-Sterling" in page.inner_text('.queue-card[data-client="vance"]')
+        assert "Eleanor Vance-Sterling" in page.inner_text("#live-pill-host")
+
+        # Edit a KPI value inline and verify it persists & causes zero layout overflow
+        kpi_val = page.locator('[data-edit-path="client.kpisApproved.0.val"], [data-edit-path="client.kpisPending.0.val"]').first
+        kpi_val.click()
+        page.keyboard.press("Control+A")
+        page.keyboard.type("$3,150,000")
+        page.keyboard.press("Enter")
+        assert "$3,150,000" in page.inner_text(".kpi-grid")
+        assert_clean_layout(page, "edit-mode-after-edits")
+        page.screenshot(path=str(out_dir / "check_05_edit_mode.png"))
+
+        # Verify Reset restores default factory copy & Done exits edit mode cleanly
+        page.click("#btn-reset-edits")
+        assert "Elena Vance" in page.inner_text(".client-hero")
+        page.click("#btn-done-edit")
+        assert "edit-text-mode" not in (page.get_attribute("body", "class") or "")
+        assert_clean_layout(page, "edit-mode-off")
+
         browser.close()
 
     if console_errors:
@@ -111,8 +144,8 @@ def run_tests():
             print("  -", e)
         sys.exit(1)
 
-    print("PROTOTYPE_TESTS_PASSED: 9 interactive journeys verified, 0 layout overflows, 0 console errors!")
-    print("CHECK_SCREENSHOTS: renders/proto_checks/check_01_tx_drawer.png .. check_04_cmd_palette.png")
+    print("PROTOTYPE_TESTS_PASSED: 10 interactive journeys verified, 0 layout overflows, 0 console errors!")
+    print("CHECK_SCREENSHOTS: renders/proto_checks/check_01_tx_drawer.png .. check_05_edit_mode.png")
 
 
 if __name__ == "__main__":
