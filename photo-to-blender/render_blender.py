@@ -8,6 +8,7 @@ the original reference photo against the Blender Cycles reconstruction using hea
 
 import argparse
 import html
+import struct
 import subprocess
 import sys
 import time
@@ -19,6 +20,13 @@ REPO_ROOT = BASE_DIR.parent
 DEFAULT_BLENDER = REPO_ROOT / "tools" / "blender" / "blender.exe"
 
 
+def _png_size(p: Path) -> tuple[int, int]:
+    d = p.read_bytes()
+    if d[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", d[16:24])
+    return (1200, 800)
+
+
 def build_comparison_board(
     ref_photo: Path,
     render_png: Path,
@@ -26,8 +34,18 @@ def build_comparison_board(
     title: str,
     subtitle: str,
     render_meta: str,
+    left_badge: str = "Original Reference Photo",
+    right_badge: str = "Blender 5.3 Cycles Reconstruction",
 ):
-    """Generates a side-by-side [Original Photo | Blender Cycles Render] board via headless Edge."""
+    """Generates an aspect-matched side-by-side comparison board via headless Edge."""
+    rw, rh = _png_size(render_png)
+    aspect = rw / max(rh, 1)
+    board_w = 2400
+    # Compute exact panel image height so panels fill edge-to-edge with zero wasted letterbox bars!
+    panel_img_w = (board_w - 68 - 24 - 56) / 2.0  # ~1126px
+    panel_img_h = int(round(panel_img_w / max(aspect, 0.5)))
+    board_h = max(780, min(1400, panel_img_h + 188))
+
     board_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,13 +53,13 @@ def build_comparison_board(
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     html, body {{
-      width: 2400px; height: 960px; overflow: hidden;
+      width: {board_w}px; height: {board_h}px; overflow: hidden;
       background: #141716; color: #F4F2EC;
       font-family: 'Segoe UI Variable', 'Segoe UI', Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }}
     .wrap {{
-      width: 2400px; height: 960px; padding: 28px 34px 26px;
+      width: {board_w}px; height: {board_h}px; padding: 28px 34px 26px;
       display: flex; flex-direction: column; gap: 18px;
     }}
     .head {{
@@ -80,11 +98,11 @@ def build_comparison_board(
     </div>
     <div class="grid">
       <div class="panel">
-        <div class="bar"><span class="pill">Original Reference Photo</span><span class="cap">{html.escape(ref_photo.name)}</span></div>
-        <div class="img-box"><img src="{ref_photo.resolve().as_uri()}" alt="Original Photo"/></div>
+        <div class="bar"><span class="pill">{html.escape(left_badge)}</span><span class="cap">{html.escape(ref_photo.name)}</span></div>
+        <div class="img-box"><img src="{ref_photo.resolve().as_uri()}" alt="Reference"/></div>
       </div>
       <div class="panel">
-        <div class="bar"><span class="pill blender">Blender 5.3 Cycles Reconstruction</span><span class="cap">{html.escape(render_png.name)}</span></div>
+        <div class="bar"><span class="pill blender">{html.escape(right_badge)}</span><span class="cap">{html.escape(render_png.name)}</span></div>
         <div class="img-box"><img src="{render_png.resolve().as_uri()}" alt="Blender Render"/></div>
       </div>
     </div>
@@ -96,14 +114,14 @@ def build_comparison_board(
     tmp_html.write_text(board_html, encoding="utf-8")
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="msedge", headless=True)
-        ctx = browser.new_context(viewport={"width": 2400, "height": 960}, device_scale_factor=1.0)
+        ctx = browser.new_context(viewport={"width": board_w, "height": board_h}, device_scale_factor=1.0)
         page = ctx.new_page()
         page.goto(tmp_html.as_uri(), wait_until="networkidle")
         page.wait_for_timeout(200)
         page.screenshot(path=str(out_compare))
         browser.close()
     tmp_html.unlink(missing_ok=True)
-    print(f"COMPARE_BOARD_SAVED: {out_compare.relative_to(REPO_ROOT).as_posix()} (2400x960)")
+    print(f"COMPARE_BOARD_SAVED: {out_compare.relative_to(REPO_ROOT).as_posix()} ({board_w}x{board_h})")
 
 
 def main():
@@ -118,6 +136,9 @@ def main():
     parser.add_argument("--out-name", default=None, help="Optional custom PNG filename inside renders/")
     parser.add_argument("--compare-name", default=None, help="Optional custom comparison board filename")
     parser.add_argument("--save-blend", action="store_true", help="Also save the reconstructed .blend scene file")
+    parser.add_argument("--left-badge", default="Original Reference Photo", help="Left comparison badge label")
+    parser.add_argument("--right-badge", default="Blender 5.3 Cycles Reconstruction", help="Right comparison badge label")
+    parser.add_argument("--title", default=None, help="Optional comparison board title")
     parser.add_argument("--blender", default=str(DEFAULT_BLENDER), help="Path to blender.exe")
     args = parser.parse_args()
 
@@ -131,7 +152,7 @@ def main():
 
     out_png = renders_dir / (args.out_name or f"turn_{args.turn:02d}.png")
     out_compare = renders_dir / (args.compare_name or f"compare_turn_{args.turn:02d}.png")
-    blend_arg = str(renders_dir / f"desk1_turn_{args.turn:02d}.blend") if args.save_blend else ""
+    blend_arg = str(out_png.with_suffix(".blend")) if args.save_blend else ""
 
     cmd = [
         str(blender_exe),
@@ -174,9 +195,11 @@ def main():
             ref_photo=ref_photo,
             render_png=out_png,
             out_compare=out_compare,
-            title=f"Photo-to-Blender Reconstruction — Turn {args.turn:02d}",
+            title=args.title or f"Photo-to-Blender Reconstruction — Turn {args.turn:02d}",
             subtitle="Apples-to-Apples Visual Render-Inspect-Correct Loop (Blender 5.3 Cycles + Poly Haven CC0)",
             render_meta=f"{args.width}x{args.height} · {args.samples} spp · Cycles {args.device} + AgX + OIDN · {dt:.1f}s",
+            left_badge=args.left_badge,
+            right_badge=args.right_badge,
         )
 
 

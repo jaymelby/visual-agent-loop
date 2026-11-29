@@ -68,6 +68,7 @@ Expected result: `PROTOTYPE_TESTS_PASSED: 12 interactive journeys verified, 0 la
 | `UI_TURN_LOG.md` | Turn-by-turn UI visual critique history |
 | `desk-2028/` | Two-stage 4K HTML-on-3D-WebGL showcase (`render_desk.py`, `screen_left.html`, `screen_right.html`, `desk_scene.html`, `TURN_LOG.md`) |
 | `scene-stress-test/` | Isolated 3D WebGL Venice canal stress test (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`, `scene_assets.html`, `download_venice_assets.py`, `comparison.html`) |
+| `photo-to-blender/` | Headless Blender 5.3 Cycles Photo Reconstruction & Venice Path-Tracing Fork (`render_blender.py`, `download_assets.py`, `desk1_scene.py`, `desk1_generate_art.py`, `desk3_scene.py`, `desk3_generate_art.py`, `venice_blender_scene.py`, `TURN_LOG.md`) |
 
 ---
 
@@ -145,6 +146,24 @@ Outputs verification screenshots to `renders/proto_checks/` (git-ignored) and fa
 .\.venv\Scripts\python.exe scene-stress-test\render_scene.py 24 scene_assets.html --width 1280 --height 720 --dpr 2 --out-name scene_assets_final.png --crops
 ```
 
+### Headless Blender 5.3 Cycles Photo Reconstructions & Venice Fork (`photo-to-blender/`)
+*(Requires portable Blender unpacked at `tools\blender\blender.exe` — git-ignored.)*
+```powershell
+# Download CC0 Poly Haven HDRIs, 2K PBR scans & glTF models for desk reconstructions
+.\.venv\Scripts\python.exe photo-to-blender\download_assets.py
+
+# Desk-1 (3:2 Editorial Desk): regenerate 2K art + render 2400x1600 @ 224 spp Cycles Hero + comparison board
+.\.venv\Scripts\python.exe photo-to-blender\desk1_generate_art.py
+.\.venv\Scripts\python.exe photo-to-blender\render_blender.py 7 --scene photo-to-blender\desk1_scene.py --ref assets\corporate-desk-1.jpg --width 2400 --height 1600 --samples 224 --out-name desk1_blender_final.png --compare-name desk1_photo_vs_blender.png --save-blend
+
+# Desk-3 (1:1 Dual-Monitor Standing Desk): regenerate 2K art + render 2048x2048 @ 224 spp Cycles Hero
+.\.venv\Scripts\python.exe photo-to-blender\desk3_generate_art.py
+.\.venv\Scripts\python.exe photo-to-blender\render_blender.py 8 --scene photo-to-blender\desk3_scene.py --ref assets\corporate-desk-3.png --width 2048 --height 2048 --samples 224 --out-name desk3_blender_final.png --compare-name desk3_photo_vs_blender.png --save-blend
+
+# Venice Rainy-Night Canal Cycles Fork (reuses scene-stress-test/assets/): render 2560x1440 QHD + WebGL2-vs-Cycles board
+.\.venv\Scripts\python.exe photo-to-blender\render_blender.py 5 --scene photo-to-blender\venice_blender_scene.py --ref scene-stress-test\renders\scene_assets_final.png --width 2560 --height 1440 --samples 112 --out-name venice_blender_final.png --compare-name venice_webgl2_vs_blender.png --save-blend --left-badge "THREE.JS WEBGL2 (7-PASS CEILING)" --right-badge "BLENDER 5.3 CYCLES PATH TRACING"
+```
+
 ---
 
 ## 5. Standard Agent Workflows
@@ -184,3 +203,8 @@ Keep these lessons from previous runs in mind:
   - When using `GTAOPass`, always hide transparent `THREE.Sprite` quads, additive light cones, rain lines, splash rings, and sky domes during `gtaoPass.render` (wrap `gtaoPass.render` to toggle visibility), otherwise `GTAOPass`'s depth/normal override material stamps solid black AO boxes over every transparent FX quad.
   - In `MeshPhysicalMaterial.onBeforeCompile` (r170), the unperturbed surface normal inside `#include <normal_fragment_maps>` is `nonPerturbedNormal` (not `geometryNormal`), and clearcoat overrides (`material.clearcoat`, `material.clearcoatRoughness`) belong inside `#include <lights_physical_fragment>`.
   - When compositing live 4K HTML UI screens inside an HDR `EffectComposer` (with `GTAOPass`, `UnrealBloomPass`, and depth bokeh), render the display quads separately into a 4× MSAA `uiRawRT` + binary Z-tested `screenMaskRT`, keep `ShaderPass` RT texture uniforms `null` in the constructor descriptor (assigning them afterward to avoid `UniformsUtils` warnings), and composite exact sRGB UI pixels over the ACES-mapped studio pass—guaranteeing 0% GTAO darkening, 0% bloom bleed, and 0% bokeh blur on monitor typography.
+- **Blender 5.3 Cycles (`ONEAPI` + `AgX`) Guardrails:**
+  - **AgX Display & Lantern Saturation:** Under `AgX`, emissive luminance `> 1.0` intentionally desaturates toward white/pastel. For vivid P3 monitors, run `ShaderNodeGamma (~1.38–1.48)` + `ShaderNodeHueSaturation (Saturation ~1.25–1.38)` into a pure `ShaderNodeEmission` (`Strength ~0.88–0.94`) mixed with `0.003–0.015` glossy (zero diffuse!). For warm night street lanterns, use `ShaderNodeLayerWeight` (`Facing`) fading from molten amber core to deep orange edges (`Strength ~3.0`) rather than high-luminance emission.
+  - **Never trap `POINT` lights inside solid emissive lantern cages:** Always set `glass_obj.visible_shadow = False` on lantern glass cones/flames enclosing a Cycles `POINT` light, and set `light_obj.visible_glossy = False` on large-radius fill lights (`radius > 0.2m`) so mirror water surfaces don't reflect floating white spheres.
+  - **Zero coplanar wall overlaps:** Overlapping wall box segments on the same plane produce dark Z-fighting artifacts in Cycles—always terminate spandrels/headers cleanly against corner jambs.
+  - **Split camera sky from HDRI IBL when needed:** Use `ShaderNodeLightPath -> Is Camera Ray` into a `ShaderNodeMixShader` so real night HDRIs power physically accurate wet reflections without exposing baked-in HDRI streetlamps in the camera sky.

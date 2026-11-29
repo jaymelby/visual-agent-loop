@@ -79,11 +79,16 @@ def main():
     # 1. Soft studio indoor HDRI
     fetch_hdri("brown_photostudio_02", "2k")
 
-    # 2. Scanned 2K PBR Materials (walnut shelf/pen cup, leather desk mat, matte plaster wall, dark acoustic fabric)
+    # 2. Scanned 2K PBR Materials (walnut, leather, plaster, acoustic felt + Desk-3 oak, oak floor, wool rug, linen curtain, concrete)
     fetch_texture("natural_walnut_veneer", "2k", ("Diffuse", "nor_gl", "Rough"))
     fetch_texture("leather_white", "2k", ("nor_gl", "Rough"))
     fetch_texture("painted_plaster_wall", "2k", ("Diffuse", "nor_gl", "Rough"))
     fetch_texture("fabric_pattern_07", "2k", ("nor_gl", "Rough"))
+    fetch_texture("oak_veneer_01", "2k", ("Diffuse", "nor_gl", "Rough"))
+    fetch_texture("laminate_floor_02", "2k", ("Diffuse", "nor_gl", "Rough"))
+    fetch_texture("wool_boucle", "2k", ("Diffuse", "nor_gl", "Rough"))
+    fetch_texture("rough_linen", "2k", ("Diffuse", "nor_gl", "Rough"))
+    fetch_texture("brushed_concrete", "2k", ("Diffuse", "nor_gl", "Rough"))
 
     # 3. Photogrammetry 3D glTF Props (tropical leaf plant, succulents, stationery pens)
     fetch_gltf_model("calathea_orbifolia_01", "1k")

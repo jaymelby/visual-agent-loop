@@ -135,6 +135,29 @@ Applying **11 CC0 Poly Haven assets** (`vignaioli_night` 360° Italian night HDR
 
 ---
 
+## 7. Photo-to-Blender 5.3 Cycles & Venice Path-Tracing Fork
+
+Extending the exact same Visual Render-Inspect-Correct Loop into **headless Blender 5.3.0 Cycles GPU path tracing (`Intel Arc 140V ONEAPI` + `AgX` + `OpenImageDenoise`)**, [`photo-to-blender/`](photo-to-blender/) introduces a reusable **Photo → Blender Cycles Reconstruction Harness** (`render_blender.py`, `download_assets.py`) that ingests a reference photograph, pairs CC0 Poly Haven 2K PBR scans & photogrammetry glTF models with 2K procedural Canvas textures, and iterates side-by-side until camera geometry, lighting, and materials converge.
+
+### A. Editorial Single-Monitor Desk Reconstruction (`2400×1600 @ 224 spp`, 7 Turns)
+Reconstructed from a reference DSLR photograph (`corporate-desk-1.jpg`) with real walnut grain, legible custom book spines, Studio Display wallpaper, translucent frosted iPad App Library, glowing architect lamp mouth, anodized AirPods Max, and grounded rosette succulents ([`desk1_scene.py`](photo-to-blender/desk1_scene.py) · [Final `2400×1600` PNG](photo-to-blender/renders/desk1_blender_final.png)):
+
+![Editorial Single-Monitor Desk — Photo vs. Blender 5.3 Cycles](photo-to-blender/renders/desk1_photo_vs_blender.png)
+
+### B. Sunlit Dual-Monitor Standing Desk Reconstruction (`2048×2048 @ 224 spp`, 8 Turns)
+Reconstructed from a square architectural photo (`corporate-desk-3.png`) featuring a **parametric translucent woven-Pellicle Herman Miller Aeron chair**, floor-to-ceiling apartment window with clear glass & micro-dappled brownstone cityscape, pleated sheer linen curtain, braided oatmeal rug, corner bookshelf + leaning Bauhaus print, AgX-calibrated S-curve macOS Big Sur dual displays on a pneumatic V-arm, bead-blasted silver Mac Studio + SSD, 75% mechanical keyboard with orange Esc key, and concrete snake plant ([`desk3_scene.py`](photo-to-blender/desk3_scene.py) · [Final `2048×2048` PNG](photo-to-blender/renders/desk3_blender_final.png)):
+
+![Dual-Monitor Standing Desk — Photo vs. Blender 5.3 Cycles](photo-to-blender/renders/desk3_photo_vs_blender.png)
+
+### C. Venice Rainy-Night Canal — WebGL2 Ceiling vs. Blender 5.3 Cycles Fork (`2560×1440 @ 112 spp`, 5 Turns)
+Forking the exact **11 CC0 Poly Haven Venetian assets** from [`scene-stress-test/`](scene-stress-test/) straight into Cycles path tracing unlocks true **3D mirror canal reflections with concentric Voronoi raindrop splash rings**, specular rainwater puddle masking across cobblestones & wet Istrian stone steps, **single-scatter volumetric rain mist** casting golden halos under the stone bridge, sculpted louvered Venetian shutters, arched candlelit palazzo windows, scrolled wrought-iron hexagonal lanterns, and a glossy-black Venetian gondola with a hammered 6-prong steel *Ferro da Prua* ([`venice_blender_scene.py`](photo-to-blender/venice_blender_scene.py) · [Final QHD `2560×1440` PNG](photo-to-blender/renders/venice_blender_final.png)):
+
+![Venice Rainy-Night Canal — WebGL2 Ceiling vs. Blender 5.3 Cycles Path Tracing](photo-to-blender/renders/venice_webgl2_vs_blender.png)
+
+- **Full turn-by-turn Blender Cycles critique & bug catches:** Read [photo-to-blender/TURN_LOG.md](photo-to-blender/TURN_LOG.md).
+
+---
+
 ## Quick Orientation
 
 | Want to… | Start here |
@@ -146,3 +169,4 @@ Applying **11 CC0 Poly Haven assets** (`vignaioli_night` 360° Italian night HDR
 | **Review the UI design loop & promotion workflow** | [`AGENT_SPEC.md`](AGENT_SPEC.md) · [`PROTOTYPE_PLAYBOOK.md`](PROTOTYPE_PLAYBOOK.md) · [`UI_TURN_LOG.md`](UI_TURN_LOG.md) |
 | **Explore the Early-2028 dual-monitor HNW desk showcase** | [`desk-2028/TURN_LOG.md`](desk-2028/TURN_LOG.md) · [`desk-2028/renders/desk_2028_final.png`](desk-2028/renders/desk_2028_final.png) |
 | **Explore the 16-turn 3D WebGL Venice stress test** | [`scene-stress-test/TURN_LOG.md`](scene-stress-test/TURN_LOG.md) · [`scene-stress-test/SCENE_SPEC.md`](scene-stress-test/SCENE_SPEC.md) |
+| **Run headless Blender 5.3 Cycles reconstructions & Venice fork** | [`photo-to-blender/render_blender.py`](photo-to-blender/render_blender.py) · [`photo-to-blender/TURN_LOG.md`](photo-to-blender/TURN_LOG.md) |
