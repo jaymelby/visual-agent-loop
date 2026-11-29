@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alder &amp; Cove — Agentic Reference Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-canvas: #F6F4EE;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #FAF9F5;
+      --bg-zone-ai: #F7F5FC;
+      --bg-zone-hitl: #F2F8F4;
+      --bg-zone-gov: #EFECE4;
+
+      --border-subtle: #E4DFD4;
+      --border-strong: #CFC8B8;
+      --border-ai: #D5CCE9;
+      --border-spruce: #B3D4C2;
+      --border-amber: #EBC89B;
+
+      --text-primary: #1C2420;
+      --text-secondary: #4F5A54;
+      --text-muted: #78827C;
+
+      --brand-spruce: #1B4D3E;
+      --brand-sage-bg: #E7F2EC;
+      --brand-sage-text: #1B5E46;
+      --accent-ai: #58469A;
+      --accent-ai-bg: #EFEAFB;
+      --accent-amber: #B4631A;
+      --accent-amber-bg: #FCF1E3;
+
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+      --shadow-card: 0 2px 6px rgba(24, 36, 30, 0.05), 0 8px 20px rgba(24, 36, 30, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .canvas {
+      width: 1600px;
+      height: 900px;
+      padding: 26px 34px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background-image: radial-gradient(#DDD7CA 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--border-subtle);
+    }
+
+    .header-left { display: flex; align-items: center; gap: 14px; }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #1E5746 0%, #143A2E 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(27, 77, 62, 0.22);
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brand-spruce);
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+
+    .title-serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 27px;
+      color: var(--brand-spruce);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .leg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .leg-line { width: 16px; height: 2.5px; border-radius: 2px; }
+
+    /* Main Diagram Stage (absolute SVG connector overlay + positioned architectural zones) */
+    .stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+    }
+
+    .connectors-svg {
+      position: absolute;
+      inset: 0;
+      width: 1532px;
+      height: 644px;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+
+    /* Trust Zones */
+    .zone {
+      position: absolute;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      z-index: 2;
+    }
+
+    .zone-ingress {
+      left: 0; top: 0; width: 282px; height: 604px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .zone-agentic {
+      left: 334px; top: 0; width: 518px; height: 604px;
+      background: var(--bg-zone-ai);
+      border: 1.5px solid var(--border-ai);
+    }
+
+    .zone-hitl {
+      left: 904px; top: 0; width: 306px; height: 604px;
+      background: var(--bg-zone-hitl);
+      border: 2px solid var(--brand-spruce);
+      box-shadow: 0 8px 26px rgba(27, 77, 62, 0.09);
+    }
+
+    .zone-exec {
+      left: 1262px; top: 0; width: 270px; height: 604px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .zone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(28, 36, 32, 0.09);
+    }
+
+    .zone-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+    }
+
+    .zone-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .zone-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .zb-ai { background: var(--accent-ai-bg); color: var(--accent-ai); }
+    .zb-spruce { background: var(--brand-spruce); color: #FFFFFF; }
+    .zb-stone { background: #EAE6DC; color: var(--text-secondary); }
+
+    /* Architecture Node Cards */
+    .node {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .node-ai { border-color: var(--border-ai); }
+    .node-spruce { border-color: var(--border-spruce); border-left: 3.5px solid var(--brand-spruce); }
+    .node-amber { border-color: var(--border-amber); border-left: 3.5px solid var(--accent-amber); background: #FFFDF9; }
+
+    .node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .node-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .node-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ni-spruce { background: var(--brand-sage-bg); color: var(--brand-spruce); }
+    .ni-ai { background: var(--accent-ai-bg); color: var(--accent-ai); }
+    .ni-amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+    .ni-stone { background: #EFECE4; color: var(--text-secondary); }
+
+    .node-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .node-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .tool-chip-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-ai);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tool-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tool-sub { font-size: 10.5px; color: var(--text-muted); line-height: 1.32; }
+
+    .guard-banner {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #EFEAFB;
+      border: 1px dashed #B8A7E2;
+      font-size: 11px;
+      color: var(--accent-ai);
+      font-weight: 600;
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hitl-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .hitl-row { display: flex; align-items: center; justify-content: space-between; }
+    .hitl-ok { color: var(--brand-sage-text); font-weight: 700; }
+
+    .decision-split {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .gate-pill {
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .gate-approve { background: var(--brand-spruce); color: #FFFFFF; }
+    .gate-escalate { background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid var(--border-amber); }
+
+    /* Bottom Compliance & Telemetry Spine */
+    .gov-spine {
+      height: 118px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .gov-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gov-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .gov-item {
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gov-title { font-size: 11.5px; font-weight: 700; color: var(--text-primary); }
+    .gov-sub { font-size: 10.5px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <!-- Executive Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.5 6.5 6 11.2 6.8 15.2C8.7 14.7 10.6 13.7 12 12C13.4 13.7 15.3 14.7 17.2 15.2C18 11.2 16.5 6.5 12 3Z" fill="#E8DFC8" fill-opacity="0.92"/>
+            <path d="M12 6.5V17.5" stroke="#1B4D3E" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M5.5 19.2C7.8 17.8 10 17.8 12 19.2C14 20.6 16.2 20.6 18.5 19.2" stroke="#D9B675" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="kicker">Reference Architecture · Financial Services AI Governance</div>
+          <div class="title"><span class="title-serif">Alder &amp; Cove</span> — Agentic Private Client Desk &amp; Human-in-the-Loop Control Flow</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="leg-pill"><span class="leg-line" style="background:#58469A;"></span>Read-Only Agentic Flow</span>
+        <span class="leg-pill"><span class="leg-line" style="background:#1B4D3E;"></span>Human-Approved Write</span>
+        <span class="leg-pill"><span class="leg-line" style="border-top:2.5px dashed #B4631A;background:none;"></span>Risk Escalation</span>
+      </div>
+    </header>
+
+    <!-- 4-Zone Architecture Stage -->
+    <main class="stage">
+      <!-- SVG Connectors Overlay -->
+      <svg class="connectors-svg" viewBox="0 0 1532 644" fill="none">
+        <defs>
+          <marker id="arr-ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#58469A" />
+          </marker>
+          <marker id="arr-spruce" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1B4D3E" />
+          </marker>
+          <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B4631A" />
+          </marker>
+          <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#78827C" />
+          </marker>
+        </defs>
+
+        <!-- Zone 1 -> Zone 2 (Aligned to Voice y=112, Chat y=236, Scheduled y=360 -> Context Router) -->
+        <path d="M 282 112 L 332 112" stroke="#58469A" stroke-width="2.4" marker-end="url(#arr-ai)" />
+        <path d="M 282 236 C 308 236, 306 132, 332 132" stroke="#58469A" stroke-width="2" stroke-opacity="0.72" marker-end="url(#arr-ai)" />
+        <path d="M 282 360 C 314 360, 308 152, 332 152" stroke="#58469A" stroke-width="2" stroke-opacity="0.55" marker-end="url(#arr-ai)" />
+
+        <!-- Zone 2 -> Zone 3 (Action Stager y=432 -> Service Rep Workspace y=128) -->
+        <path d="M 852 432 C 880 432, 876 128, 902 128" stroke="#58469A" stroke-width="2.6" marker-end="url(#arr-ai)" />
+        <rect x="854" y="266" width="46" height="20" rx="10" fill="#EFEAFB" stroke="#D5CCE9" />
+        <text x="877" y="279.5" text-anchor="middle" fill="#58469A" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">1.4s</text>
+
+        <!-- Zone 3 -> Zone 4: Approve & Release (y=520) -> SWIFT (y=124) & Client Comms (y=252) -->
+        <path d="M 1210 518 C 1238 518, 1236 124, 1260 124" stroke="#1B4D3E" stroke-width="2.6" marker-end="url(#arr-spruce)" />
+        <path d="M 1210 526 C 1238 526, 1236 254, 1260 254" stroke="#1B4D3E" stroke-width="2.2" marker-end="url(#arr-spruce)" />
+
+        <!-- Zone 3 -> Zone 4: Escalate (y=568) -> EMEA Risk Desk (y=536) -->
+        <path d="M 1210 568 C 1236 568, 1236 536, 1260 536" stroke="#B4631A" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-amber)" />
+
+        <!-- Vertical Telemetry Drops cleanly connecting into Zone 05 Compliance Spine (y=638) -->
+        <line x1="141" y1="604" x2="141" y2="635" stroke="#78827C" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arr-muted)" />
+        <line x1="592" y1="604" x2="592" y2="635" stroke="#58469A" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#arr-ai)" />
+        <line x1="1057" y1="604" x2="1057" y2="635" stroke="#1B4D3E" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#arr-spruce)" />
+        <line x1="1397" y1="604" x2="1397" y2="635" stroke="#78827C" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arr-muted)" />
+      </svg>
+
+      <!-- ZONE 1: Omnichannel Client Ingress -->
+      <section class="zone zone-ingress">
+        <div class="zone-head">
+          <span class="zone-title">01 · Client Ingress</span>
+          <span class="zone-badge zb-stone">Verified</span>
+        </div>
+
+        <div class="node">
+          <div class="node-top">
+            <span class="node-name">
+              <span class="node-icon ni-spruce">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              </span>
+              Voice Channel
+            </span>
+            <span class="node-tag">ASR Live</span>
+          </div>
+          <div class="node-desc">Streaming telephony + passive voice biometrics (99.4% match) feeding real-time transcript events.</div>
+        </div>
+
+        <div class="node">
+          <div class="node-top">
+            <span class="node-name">
+              <span class="node-icon ni-ai">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              Secure Portal Chat
+            </span>
+            <span class="node-tag">Passkey</span>
+          </div>
+          <div class="node-desc">Authenticated wealth portal messaging for 529 rollovers, beneficiary updates, and tax inquiries.</div>
+        </div>
+
+        <div class="node">
+          <div class="node-top">
+            <span class="node-name">
+              <span class="node-icon ni-stone">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+              </span>
+              Scheduled Briefs
+            </span>
+            <span class="node-tag">T-15m</span>
+          </div>
+          <div class="node-desc">Pre-call portfolio triggers for Q4 tax-loss harvesting and maturing municipal bond ladders.</div>
+        </div>
+
+        <div class="node" style="margin-top:auto;background:var(--bg-surface-soft);">
+          <div class="node-top">
+            <span class="node-name" style="font-size:12px;">PII Scrubbing Gateway</span>
+            <span class="node-tag">TLS 1.3</span>
+          </div>
+          <div class="node-desc">Tokenizes SSNs &amp; raw IBANs before any prompt enters the orchestration tier.</div>
+        </div>
+      </section>
+
+      <!-- ZONE 2: Agentic Orchestration & Guardrail Core -->
+      <section class="zone zone-agentic">
+        <div class="zone-head">
+          <span class="zone-title" style="color:var(--accent-ai);">02 · Agentic Orchestration Core</span>
+          <span class="zone-badge zb-ai">Read-Only Sandbox</span>
+        </div>
+
+        <div class="node node-ai">
+          <div class="node-top">
+            <span class="node-name">
+              <span class="node-icon ni-ai">✦</span>
+              Intent Router &amp; Context Assembler
+            </span>
+            <span class="node-tag">P95 · 320ms</span>
+          </div>
+          <div class="node-desc">Extracts structured intent (<em>Release Intl Wire Hold</em>, <em>529 → Roth Rollover</em>), maps household accounts, and dispatches parallel deterministic verification tools.</div>
+        </div>
+
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent-ai);margin-bottom:7px;padding-left:2px;">Parallel Deterministic Tool-Call Agents (Zero Write Permissions)</div>
+          <div class="tool-grid">
+            <div class="tool-chip-card">
+              <div class="tool-title"><span>KYC &amp; Biometrics</span><span class="mono" style="font-size:9.5px;color:var(--brand-sage-text);">GET /kyc</span></div>
+              <div class="tool-sub">Verifies active voiceprint score, passkey 2FA, and account standing.</div>
+            </div>
+            <div class="tool-chip-card">
+              <div class="tool-title"><span>OFAC / Sanctions</span><span class="mono" style="font-size:9.5px;color:var(--brand-sage-text);">GET /aml</span></div>
+              <div class="tool-sub">Screens beneficiary bank, IBAN ownership, and EU/US watchlists.</div>
+            </div>
+            <div class="tool-chip-card">
+              <div class="tool-title"><span>Geo &amp; Ledger Graph</span><span class="mono" style="font-size:9.5px;color:var(--brand-sage-text);">GET /tx</span></div>
+              <div class="tool-sub">Correlates card travel notices, prior notary wires, and cash floor.</div>
+            </div>
+            <div class="tool-chip-card">
+              <div class="tool-title"><span>Policy Engine v4.12</span><span class="mono" style="font-size:9.5px;color:var(--brand-sage-text);">EVAL §4.2</span></div>
+              <div class="tool-sub">Checks desk authority limits ($50k), SECURE 2.0, and wash-sale rules.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="node node-ai">
+          <div class="node-top">
+            <span class="node-name">
+              <span class="node-icon ni-spruce">✓</span>
+              Action Stager &amp; Confirmation Drafter
+            </span>
+            <span class="node-tag">Risk: 0.08</span>
+          </div>
+          <div class="node-desc">Packages verified evidence, calculates composite risk score, stages a reversible payload (SWIFT release or $7k rollover), and pre-drafts a plain-English client reply.</div>
+        </div>
+
+        <div class="guard-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Hard Architectural Boundary: LLM &amp; tool agents hold strictly READ-ONLY OAuth scopes—cannot move funds or transmit external comms.</span>
+        </div>
+      </section>
+
+      <!-- ZONE 3: Human-in-the-Loop Control Gate -->
+      <section class="zone zone-hitl">
+        <div class="zone-head">
+          <span class="zone-title" style="color:var(--brand-spruce);">03 · Human Control Gate</span>
+          <span class="zone-badge zb-spruce">HITL Required</span>
+        </div>
+
+        <div class="node node-spruce">
+          <div class="node-top">
+            <span class="node-name">Service Rep Workspace</span>
+            <span class="node-tag">Maya Reid</span>
+          </div>
+          <div class="node-desc">Reviews client 360°, liquidity floor, 4-check autonomous trace, and staged wire parameters inside Alder &amp; Cove Desk.</div>
+        </div>
+
+        <div class="hitl-checklist">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;">Pre-Flight Evidence Presented</div>
+          <div class="hitl-row"><span>Identity &amp; KYC Biometrics</span><span class="hitl-ok">✓ 99.4%</span></div>
+          <div class="hitl-row"><span>OFAC &amp; IBAN Ownership</span><span class="hitl-ok">✓ Clear</span></div>
+          <div class="hitl-row"><span>Travel &amp; Prior Wire Match</span><span class="hitl-ok">✓ Lisbon</span></div>
+          <div class="hitl-row"><span>Policy §4.2 Desk Authority</span><span class="hitl-ok">✓ &lt; $50k</span></div>
+          <div class="hitl-row"><span>Drafted Email + SMS Reply</span><span class="hitl-ok">Editable</span></div>
+        </div>
+
+        <div class="node" style="padding:10px 12px;background:#FFFFFF;border-color:var(--border-spruce);">
+          <div class="node-top">
+            <span class="node-name" style="font-size:12px;">Attestation &amp; Recall Guard</span>
+            <span class="node-tag">30s Undo</span>
+          </div>
+          <div class="node-desc" style="font-size:11px;">Cryptographically binds Rep ID, Policy §4.2 snapshot, and timestamp before minting a single-use execution token.</div>
+        </div>
+
+        <div class="decision-split">
+          <div class="gate-pill gate-approve">
+            <span>✓ Approve &amp; Release Wire</span>
+            <span class="mono" style="font-size:10px;opacity:0.9;">RBAC Sign</span>
+          </div>
+          <div class="gate-pill gate-escalate">
+            <span>↗ Escalate to Risk Officer</span>
+            <span class="mono" style="font-size:10px;">Hold Kept</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONE 4: Controlled Execution Systems -->
+      <section class="zone zone-exec">
+        <div class="zone-head">
+          <span class="zone-title">04 · Execution Tier</span>
+          <span class="zone-badge zb-stone">Signed Only</span>
+        </div>
+
+        <div class="node node-spruce">
+          <div class="node-top">
+            <span class="node-name">SWIFT &amp; Core Ledger</span>
+            <span class="node-tag">MT103</span>
+          </div>
+          <div class="node-desc">Releases wire hold (#SW-88419) for 4 PM ET window only upon valid signed rep token.</div>
+        </div>
+
+        <div class="node node-spruce">
+          <div class="node-top">
+            <span class="node-name">Client Comms &amp; CRM</span>
+            <span class="node-tag">Auto-Log</span>
+          </div>
+          <div class="node-desc">Dispatches approved confirmation (Email + SMS) and writes structured case summary to CRM.</div>
+        </div>
+
+        <div class="node node-amber" style="margin-top:auto;">
+          <div class="node-top">
+            <span class="node-name">EMEA Wire Risk Desk</span>
+            <span class="node-tag">6m SLA</span>
+          </div>
+          <div class="node-desc">Receives auto-assembled PDF/JSON evidence dossier + rep handoff note when secondary review is elected.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Governance & Observability Spine -->
+    <footer class="gov-spine">
+      <div class="gov-head">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--brand-spruce);">05 · Enterprise Compliance, Auditability &amp; Model Governance Spine</span>
+        <span class="mono" style="font-size:10.5px;color:var(--text-muted);">SOC 2 Type II · FINRA 4511 Archival · Zero-Retention Inference</span>
+      </div>
+      <div class="gov-grid">
+        <div class="gov-item">
+          <span class="gov-title">Immutable Hash-Chained Audit Log</span>
+          <span class="gov-sub">Records prompt, tool outputs, policy version, &amp; rep approval ID</span>
+        </div>
+        <div class="gov-item">
+          <span class="gov-title">Deterministic Policy Engine (v4.12)</span>
+          <span class="gov-sub">Hard rule thresholds enforced in code—never delegated to LLM</span>
+        </div>
+        <div class="gov-item">
+          <span class="gov-title">Zero-Data-Retention Model Proxy</span>
+          <span class="gov-sub">Private VPC endpoint; client transcripts never used for training</span>
+        </div>
+        <div class="gov-item">
+          <span class="gov-title">Live Telemetry &amp; Drift Guardrails</span>
+          <span class="gov-sub">Tracks override rates, P95 latency (1.4s), &amp; escalation SLAs</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    window.__SCENE_READY__ = false;
+    document.fonts.ready.then(() => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.__SCENE_READY__ = true;
+      }));
+    });
+  </script>
+</body>
+</html>

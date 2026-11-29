@@ -37,7 +37,19 @@ Because the mockup is already real HTML/CSS, exporting consistent multi-state fl
 
 ---
 
-## 3. Stress Test — Photorealistic 3D WebGL Scene (16 Turns)
+## 3. Corporate Deck Templates — Architecture & 16:9 Executive Slides
+
+The same visual loop and brand tokens extend seamlessly beyond app mockups into **executive architecture diagrams** and **PowerPoint-native 4K (`3840×2160`) slides**—both verified offline-safe (`--offline`).
+
+### Executive Reference Architecture & HITL Governance (`templates/architecture_diagram.html`)
+![Alder & Cove Reference Architecture](renders/templates/architecture_diagram.png)
+
+### 16:9 Steering Committee Impact Slide (`templates/executive_slide.html`)
+![Alder & Cove 16:9 Executive Impact Slide](renders/templates/executive_slide.png)
+
+---
+
+## 4. Stress Test — Photorealistic 3D WebGL Scene (16 Turns)
 
 To push the visual render-inspect-correct loop far beyond 2D UIs, [`scene-stress-test/`](scene-stress-test/) applies the exact same loop to a single-file Three.js WebGL2 scene: *"A narrow canal in Venice on a rainy night with warm streetlights glowing."*
 
@@ -58,6 +70,7 @@ To push the visual render-inspect-correct loop far beyond 2D UIs, [`scene-stress
 | Want to… | Start here |
 | :--- | :--- |
 | **Try the clickable UI demo right now** | Open [`ui.html`](ui.html) or [`canvas.html`](canvas.html) in Microsoft Edge |
+| **Reuse corporate diagram & 16:9 slide templates** | [`templates/architecture_diagram.html`](templates/architecture_diagram.html) · [`templates/executive_slide.html`](templates/executive_slide.html) |
 | **Clone & let a coding agent set up / build new UIs** | Point your coding agent at [`AGENTS.md`](AGENTS.md) |
 | **Review the UI design loop & promotion workflow** | [`AGENT_SPEC.md`](AGENT_SPEC.md) · [`PROTOTYPE_PLAYBOOK.md`](PROTOTYPE_PLAYBOOK.md) · [`UI_TURN_LOG.md`](UI_TURN_LOG.md) |
 | **Explore the 16-turn 3D WebGL stress test** | [`scene-stress-test/TURN_LOG.md`](scene-stress-test/TURN_LOG.md) · [`scene-stress-test/SCENE_SPEC.md`](scene-stress-test/SCENE_SPEC.md) |

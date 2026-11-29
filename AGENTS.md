@@ -59,6 +59,8 @@ Expected result: `PROTOTYPE_TESTS_PASSED: 9 interactive journeys verified, 0 lay
 | `ui.html` | Current single-file interactive prototype (supports `?state=default\|approved\|escalate\|next-client`) |
 | `ui_static_baseline.html` | Frozen Turn 6 static visual baseline |
 | `canvas.html` | Figma-style interactive pan/zoom storyboard linking `renders/states/*.png` |
+| `templates/architecture_diagram.html` | Reusable `1600×900` Executive Architecture & Agentic HITL Governance diagram template |
+| `templates/executive_slide.html` | Reusable `1920×1080` (16:9 PowerPoint-native 4K) Executive Impact & Roadmap slide template |
 | `UI_TURN_LOG.md` | Turn-by-turn UI visual critique history |
 | `scene-stress-test/` | Isolated 3D WebGL stress test (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`) |
 
@@ -90,6 +92,15 @@ foreach ($s in @("default","approved","escalate","next-client")) {
   .\.venv\Scripts\python.exe render_turn.py 1 ui.html --state $s --out-dir renders/states
 }
 .\.venv\Scripts\python.exe render_turn.py 1 canvas.html --width 1600 --height 1060 --dpr 2 --out-name storyboard_canvas.png
+```
+
+### Corporate Architecture Diagram & 16:9 Executive Slide Templates
+```powershell
+# Architecture & Agentic Governance Diagram (1600x900 @ 2x -> 3200x1800px PNG)
+.\.venv\Scripts\python.exe render_turn.py 1 templates/architecture_diagram.html --width 1600 --height 900 --dpr 2 --out-dir renders/templates --out-name architecture_diagram.png
+
+# 16:9 PowerPoint-Native Executive Slide (1920x1080 @ 2x -> 3840x2160px 4K PNG)
+.\.venv\Scripts\python.exe render_turn.py 1 templates/executive_slide.html --width 1920 --height 1080 --dpr 2 --out-dir renders/templates --out-name executive_slide.png
 ```
 
 ### Interactive Prototype Verification (`test_prototype.py`)
