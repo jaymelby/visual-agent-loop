@@ -98,6 +98,7 @@ def main():
     parser.add_argument("--dpr", type=int, default=2, help="Desk DPR (default 2 -> 3840x2160)")
     parser.add_argument("--screen-dpr", type=int, default=3, help="Screen DPR (default 3 -> 3840x2160)")
     parser.add_argument("--out-name", default=None, help="Optional custom output filename inside renders/")
+    parser.add_argument("--scene-file", default="desk_scene.html", help="3D scene HTML file inside desk-2028/ (default: desk_scene.html)")
     parser.add_argument("--crops", action="store_true", help="Also emit zoomed crops of left monitor, right monitor, and desk props")
     args = parser.parse_args()
 
@@ -156,12 +157,12 @@ def main():
                 page.on("console", lambda m: errors.append(f"[{m.type}] {m.text}") if m.type in ("error", "warning") else None)
                 page.on("pageerror", lambda e: errors.append(f"[uncaught] {e}"))
 
-                url = f"http://127.0.0.1:{port}/desk_scene.html?t={args.turn}"
+                url = f"http://127.0.0.1:{port}/{args.scene_file}?t={args.turn}"
                 page.goto(url, wait_until="networkidle")
                 try:
-                    page.wait_for_function("window.__SCENE_READY__ === true", timeout=20000)
+                    page.wait_for_function("window.__SCENE_READY__ === true", timeout=30000)
                 except Exception:
-                    errors.append("[timeout] window.__SCENE_READY__ was not set within 20s")
+                    errors.append("[timeout] window.__SCENE_READY__ was not set within 30s")
                 page.wait_for_timeout(500)
 
                 out_desk = renders_dir / (args.out_name or f"desk_turn_{args.turn:02d}.png")

@@ -69,6 +69,13 @@ Combining both worlds—**real 4K HTML/CSS/SVG applications** mapped at `16×` a
 | ![Desk Turn 6](desk-2028/renders/desk_turn_06.png) | ![Desk Turn 9](desk-2028/renders/desk_turn_09.png) | ![Desk Turn 16 Final](desk-2028/renders/desk_2028_final.png) |
 | Caught lamp-on-screen overlap, unblurred UI desk decal & flat oak slats | Replaced `RoomEnvironment` white boxes, added skyline panorama & stitched leather | Fixed grazing rim-light Fresnel washout to reveal dark walnut, warm tungsten glow & olive sprigs |
 
+### Procedural Code vs. External CC0 3D Assets + HDRI
+
+Swapping procedural textures and primitive props for **CC0 Poly Haven assets** (`photo_studio_loft_hall` 360° HDRI, 2K scanned walnut/oak/calfskin/stoneware PBR maps, and photogrammetry glTF plants & executive pen) while keeping the **exact same 4K HTML monitors** shows how far the pipeline scales toward agency-grade studio photography:
+
+![Procedural vs. External CC0 3D Assets Comparison](desk-2028/renders/procedural_vs_assets_comparison.png)
+
+- **Upgraded 4K render:** [desk_assets_final.png](desk-2028/renders/desk_assets_final.png) ([`desk_scene_assets.html`](desk-2028/desk_scene_assets.html) · [`download_assets.py`](desk-2028/download_assets.py))
 - **Standalone 4K screens:** [Left Monitor (`screen_left.png`)](desk-2028/renders/screen_left.png) · [Right Monitor (`screen_right.png`)](desk-2028/renders/screen_right.png)
 - **Full 16-turn build & lookdev breakdown:** Read [desk-2028/TURN_LOG.md](desk-2028/TURN_LOG.md).
 

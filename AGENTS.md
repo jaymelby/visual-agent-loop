@@ -113,8 +113,12 @@ Outputs verification screenshots to `renders/proto_checks/` (git-ignored) and fa
 
 ### Early-2028 Dual-Monitor Desk Two-Stage Renderer (`desk-2028/render_desk.py`)
 ```powershell
-# Re-render both 4K screens + 4K 3D dual-monitor desk scene + zoomed audit crops
+# Re-render both 4K screens + 4K 3D dual-monitor desk scene + zoomed audit crops (100% procedural)
 .\.venv\Scripts\python.exe desk-2028\render_desk.py all --turn 16 --crops
+
+# Download CC0 Poly Haven HDRI / PBR scans / glTF props and render external-asset upgrade
+.\.venv\Scripts\python.exe desk-2028\download_assets.py
+.\.venv\Scripts\python.exe desk-2028\render_desk.py desk --scene-file desk_scene_assets.html --turn 22 --out-name desk_assets_final.png --crops
 ```
 
 ### 3D WebGL Stress Test (`scene-stress-test/render_scene.py`)

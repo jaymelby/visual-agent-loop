@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Procedural 3D vs. External CC0 Assets — Side-by-Side Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      background: #F4F2EC;
+      color: #141C18;
+    }
+    .page {
+      width: 1920px;
+      height: 1080px;
+      padding: 36px 46px 32px 46px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #184436;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #121B17;
+    }
+    h1 span { color: #195440; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #123429;
+      color: #E7C88B;
+    }
+    .grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+    .col {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 44, 35, 0.11);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(15, 36, 29, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+    .col.pro {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAF8 100%);
+      border: 1px solid rgba(24, 68, 54, 0.24);
+    }
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .col-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #EFECE5;
+      color: #4A5952;
+    }
+    .badge-pro {
+      background: #133B2E;
+      color: #86EFAC;
+    }
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 44, 35, 0.12);
+      background: #141715;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .crop-img {
+      width: 100%;
+      height: 222px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 44, 35, 0.12);
+      background: #141715;
+    }
+    .crop-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .notes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .note {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #F7F5EE;
+      border: 1px solid rgba(20, 44, 35, 0.08);
+      font-size: 13px;
+      line-height: 1.4;
+      color: #314039;
+    }
+    .col.pro .note {
+      background: #EEF6F2;
+      border-color: rgba(24, 68, 54, 0.15);
+    }
+    .note strong {
+      display: block;
+      font-size: 12.5px;
+      color: #121B17;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <div class="eyebrow">Visual Agent Loop · 3D Asset Capability Benchmark</div>
+        <h1>100% Procedural Code vs. <span>External CC0 3D Assets + HDRI</span></h1>
+      </div>
+      <div class="pill">Identical Camera · Identical 4K HTML Monitors · 0 Diffusion Text</div>
+    </header>
+
+    <main class="grid">
+      <section class="col">
+        <div class="col-head">
+          <div class="col-title">Baseline · 100% Procedural WebGL</div>
+          <span class="badge">42,638 tris · Zero External Files</span>
+        </div>
+        <div class="hero-img">
+          <img src="renders/desk_2028_final.png" alt="Procedural 3D Desk" />
+        </div>
+        <div class="crop-img">
+          <img src="renders/desk_turn_16_crop_desk_props.png" alt="Procedural Desk Crop" />
+        </div>
+        <div class="notes">
+          <div class="note">
+            <strong>Lighting &amp; Materials</strong>
+            Synthetic 6-wall IBL cube + procedural Canvas2D wood streaks &amp; leather dots.
+          </div>
+          <div class="note">
+            <strong>Organic &amp; Desk Props</strong>
+            Tube-and-sphere olive branches, cylindrical pen &amp; lathe ceramic pot.
+          </div>
+        </div>
+      </section>
+
+      <section class="col pro">
+        <div class="col-head">
+          <div class="col-title">Upgraded · External CC0 HDRI + PBR + glTF</div>
+          <span class="badge badge-pro">109,546 tris · Poly Haven CC0</span>
+        </div>
+        <div class="hero-img">
+          <img src="renders/desk_assets_final.png" alt="External Assets 3D Desk" />
+        </div>
+        <div class="crop-img">
+          <img src="renders/desk_turn_22_crop_desk_props.png" alt="External Assets Desk Crop" />
+        </div>
+        <div class="notes">
+          <div class="note">
+            <strong>360° Loft HDRI + 2K PBR Scans</strong>
+            Real studio reflections on brass/aluminum + scanned smoked walnut, oak, stoneware &amp; calfskin normal/roughness maps.
+          </div>
+          <div class="note">
+            <strong>Photogrammetry glTF Models</strong>
+            Real veined botanical plant, Haworthia succulent with pebbles &amp; luxury striped pen on spruce folio.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
