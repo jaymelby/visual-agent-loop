@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alder &amp; Cove — 16:9 Executive Impact Slide</title>
+  <title>Alder &amp; Cove — Executive Steering Committee Impact Slide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -12,34 +12,38 @@
   />
   <style>
     :root {
-      --bg-slide: #F6F4EE;
+      --bg-slide: #F5F2EB;
       --bg-card: #FFFFFF;
-      --bg-soft: #FAF9F5;
-      --border: #E4DFD4;
-      --border-strong: #D0C9B9;
+      --bg-card-tint: #FAF8F3;
+      --bg-spruce-deep: #153D31;
+      --bg-spruce-mid: #1D5242;
 
-      --text-primary: #1B231F;
-      --text-secondary: #4D5852;
-      --text-muted: #7A847E;
+      --border-hairline: #E4DFD4;
+      --border-warm: #D5CEBF;
+      --border-spruce-soft: #C4DDD0;
+      --border-ai-soft: #D9D1EF;
+
+      --text-primary: #18211D;
+      --text-secondary: #4C5751;
+      --text-muted: #7B857F;
+      --text-on-dark: #F6F3EC;
+      --text-on-dark-muted: #B6CEC3;
 
       --brand-spruce: #1B4D3E;
-      --brand-sage-bg: #E7F2EC;
-      --brand-sage-border: #C3DDD0;
-      --brand-sage-text: #1B5E46;
-
+      --brand-gold: #D4A159;
+      --brand-sage-bg: #E7F3EC;
+      --brand-sage-text: #185A43;
       --accent-ai: #58469A;
       --accent-ai-bg: #F1EEFA;
-      --accent-ai-border: #D9D0F0;
-
       --accent-amber: #B4631A;
       --accent-amber-bg: #FCF1E3;
-      --accent-amber-border: #EFD0A8;
 
-      --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', Arial, sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-mono: 'JetBrains Mono', Consolas, monospace;
 
-      --shadow-card: 0 2px 6px rgba(24, 36, 30, 0.04), 0 10px 26px rgba(24, 36, 30, 0.04);
+      --shadow-card: 0 2px 6px rgba(20, 34, 28, 0.04), 0 12px 28px rgba(20, 34, 28, 0.045);
+      --shadow-hero: 0 12px 34px rgba(17, 48, 39, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,321 +61,489 @@
     .tabular { font-variant-numeric: tabular-nums; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-    /* 16:9 Slide Frame */
+    /* 16:9 Full-Bleed Boardroom Canvas (zero single-side borders!) */
     .slide {
       width: 1920px;
       height: 1080px;
-      padding: 46px 64px 36px;
+      padding: 44px 58px 34px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
+      background: var(--bg-slide);
       position: relative;
-      background:
-        radial-gradient(circle at 92% 6%, rgba(27, 77, 62, 0.055) 0%, transparent 34%),
-        radial-gradient(circle at 6% 94%, rgba(180, 99, 26, 0.05) 0%, transparent 32%),
-        var(--bg-slide);
     }
 
-    /* Top Accent Rule */
-    .slide::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 7px;
-      background: linear-gradient(90deg, #1B4D3E 0%, #387B64 55%, #58469A 85%, #C88438 100%);
-    }
-
-    /* Slide Header (Executive "So-What" Action Title) */
-    .slide-header {
+    /* Editorial Top Masthead */
+    .masthead {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 40px;
+      gap: 36px;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--brand-spruce);
-      margin-bottom: 10px;
-    }
-
-    .eyebrow-pill {
-      padding: 3px 11px;
-      border-radius: 999px;
-      background: var(--brand-sage-bg);
-      border: 1px solid var(--brand-sage-border);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-
-    .action-title {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.18;
-      color: var(--text-primary);
-      max-width: 1460px;
-    }
-
-    .action-title em {
-      font-style: normal;
-      font-weight: 800;
-      color: var(--brand-spruce);
-      background: linear-gradient(180deg, transparent 62%, #D7EAE0 62%);
-      padding: 0 5px;
-      border-radius: 4px;
-    }
-
-    .brand-lockup {
+    .eyebrow-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 16px;
-      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-spruce);
+    }
+
+    .meta-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .headline {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      color: var(--text-primary);
+      max-width: 1470px;
+    }
+
+    .headline-accent {
+      color: var(--brand-spruce);
+    }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px 10px 12px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
       box-shadow: var(--shadow-card);
       flex-shrink: 0;
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #1E5746 0%, #143A2E 100%);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #1E5746 0%, #13392D 100%);
       display: grid;
       place-items: center;
     }
 
-    /* 4 Executive KPI Impact Cards */
-    .kpi-strip {
+    /* Main Editorial Asymmetrical Grid: Left Sculpted Dark Hero Pillar + Right Dual-Visual Analytical Canvas */
+    .board-grid {
+      flex: 1;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      grid-template-columns: 492px 1fr;
+      gap: 24px;
+      min-height: 0;
     }
 
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 26px;
-      box-shadow: var(--shadow-card);
+    /* LEFT HERO ANCHOR: Deep Spruce Executive Scorecard & Board Ask */
+    .hero-pillar {
+      border-radius: 24px;
+      background: linear-gradient(160deg, #1A4E3E 0%, #12362B 68%, #0E2B22 100%);
+      border: 1px solid #26604E;
+      box-shadow: var(--shadow-hero);
+      padding: 30px 30px 26px;
+      color: var(--text-on-dark);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 20px;
       position: relative;
       overflow: hidden;
     }
 
-    .kpi-card.accent-spruce { border-top: 4px solid var(--brand-spruce); }
-    .kpi-card.accent-ai { border-top: 4px solid var(--accent-ai); }
-    .kpi-card.accent-amber { border-top: 4px solid var(--accent-amber); }
+    .hero-contours {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
 
-    .kpi-label {
-      font-size: 13.5px;
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: #D9B675;
     }
 
-    .kpi-num {
-      font-size: 52px;
+    .hero-stat-main {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-big-num {
+      font-size: 68px;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      color: var(--text-primary);
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      color: #FFFFFF;
     }
 
-    .kpi-delta {
-      font-size: 15px;
-      color: var(--text-secondary);
+    .hero-stat-label {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #E8F2EC;
+    }
+
+    .hero-stat-sub {
+      font-size: 13px;
+      color: var(--text-on-dark-muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-top: 4px;
     }
 
-    .delta-badge {
+    .gold-pill {
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--brand-sage-bg);
-      color: var(--brand-sage-text);
-    }
-    .delta-badge.ai { background: var(--accent-ai-bg); color: var(--accent-ai); }
-
-    /* Main Split Content Area */
-    .body-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 26px;
-      min-height: 0;
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 30px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .panel-title {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .panel-sub {
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    .insight-callout {
-      margin-top: auto;
-      background: linear-gradient(135deg, #F3F8F5 0%, #FAF8F2 100%);
-      border: 1px solid var(--brand-sage-border);
-      border-left: 5px solid var(--brand-spruce);
-      border-radius: 12px;
-      padding: 15px 18px;
-      font-size: 15px;
-      color: var(--text-primary);
-      line-height: 1.45;
-    }
-
-    /* Phased Rollout Roadmap */
-    .roadmap-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-    }
-
-    .phase-card {
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      padding: 16px 20px;
-      display: grid;
-      grid-template-columns: 122px 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .phase-card.active-phase {
-      background: #FFFFFF;
-      border: 1.5px solid var(--brand-spruce);
-      box-shadow: 0 4px 16px rgba(27, 77, 62, 0.08);
-    }
-
-    .phase-tag {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .phase-q {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--brand-spruce);
-      color: #FFFFFF;
-      width: fit-content;
-    }
-
-    .phase-q.ai { background: var(--accent-ai); }
-    .phase-q.stone { background: #5B645E; }
-
-    .phase-status {
+      background: rgba(217, 182, 117, 0.2);
+      border: 1px solid rgba(217, 182, 117, 0.45);
+      color: #F3D9A4;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .phase-title {
-      font-size: 16.5px;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
-    .phase-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-
-    .roi-strip {
-      margin-top: auto;
+    .hero-mini-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
 
-    .roi-box {
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: var(--accent-ai-bg);
-      border: 1px solid var(--accent-ai-border);
+    .hero-mini-card {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
-    .roi-box.warm {
-      background: var(--accent-amber-bg);
-      border-color: var(--accent-amber-border);
+    .mini-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
     }
 
-    /* Slide Footer */
-    .slide-footer {
+    .mini-val {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .mini-sub {
+      font-size: 12px;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-guarantees {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(10, 28, 22, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+      color: #DFECE5;
+    }
+
+    .guar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+      gap: 10px;
+    }
+
+    .guar-ok {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #9EE0BC;
+    }
+
+    .hero-adoption {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .adopt-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .adopt-fill {
+      width: 94%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C7964E 0%, #F1D399 100%);
+    }
+
+    .board-ask {
+      margin-top: auto;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: #F6F3EC;
+      border: 1px solid #E5DFD3;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ask-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brand-spruce);
+    }
+
+    .ask-text {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .ask-meta {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* RIGHT ANALYTICAL STACK: Top Split Charts + Bottom Connected Roadmap */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-height: 0;
+    }
+
+    .charts-row {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 22px;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .card-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .chip-sage {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--brand-sage-bg);
+      border: 1px solid var(--border-spruce-soft);
+      color: var(--brand-sage-text);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip-ai {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-ai-bg);
+      border: 1px solid var(--border-ai-soft);
+      color: var(--accent-ai);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .takeaway-pill {
+      margin-top: auto;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--bg-card-tint);
+      border: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .takeaway-pill strong { color: var(--text-primary); }
+
+    /* Bottom Connected 3-Phase Roadmap Card */
+    .roadmap-card {
+      height: 224px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 20px 26px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .roadmap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr 22px 1fr 22px 1fr;
+      gap: 0;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .wave-arrow {
+      display: grid;
+      place-items: center;
       color: var(--text-muted);
+    }
+
+    .horizon {
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: var(--bg-card-tint);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .horizon.live {
+      background: #F4FAF6;
+      border-color: var(--border-spruce-soft);
+    }
+
+    .horizon.next {
+      background: #F8F6FC;
+      border-color: var(--border-ai-soft);
+    }
+
+    .horizon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .h-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      background: var(--brand-spruce);
+    }
+    .h-badge.ai { background: var(--accent-ai); }
+    .h-badge.stone { background: #5B645E; }
+
+    .h-kpi {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .h-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .h-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    /* Clean Slide Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 2px 4px 0;
     }
   </style>
 </head>
 <body>
   <div class="slide">
-    <!-- Top Executive Action Header -->
-    <header class="slide-header">
+    <!-- Top Editorial Masthead -->
+    <header class="masthead">
       <div>
-        <div class="eyebrow">
-          <span>Private Client Operations · 2026 Steering Committee</span>
-          <span class="eyebrow-pill">Pilot Results (N = 1,420 Cases)</span>
+        <div class="eyebrow-row">
+          <span class="eyebrow-kicker">Private Client Operations · Executive Steering Committee</span>
+          <span class="meta-pill">12-Week Pilot Telemetry · N = 1,420 Cases</span>
+          <span class="meta-pill">Zero Core-Banking Re-Platforming</span>
         </div>
-        <h1 class="action-title">
-          Human-in-the-Loop Co-Pilot cuts complex wire &amp; rollover handle time by <em>58%</em> while preserving 100% policy compliance
+        <h1 class="headline">
+          Alder Co-Pilot cuts complex wire &amp; rollover handle time by <span class="headline-accent">58%</span> while lifting client advice time by <span class="headline-accent">+62%</span>
         </h1>
       </div>
 
-      <div class="brand-lockup">
+      <div class="brand-chip">
         <div class="brand-mark" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             <path d="M12 3C7.5 6.5 6 11.2 6.8 15.2C8.7 14.7 10.6 13.7 12 12C13.4 13.7 15.3 14.7 17.2 15.2C18 11.2 16.5 6.5 12 3Z" fill="#E8DFC8" fill-opacity="0.92"/>
@@ -380,204 +552,318 @@
           </svg>
         </div>
         <div>
-          <div style="font-family:var(--font-serif);font-size:22px;color:var(--brand-spruce);line-height:1;">Alder &amp; Cove</div>
-          <div style="font-size:10.5px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-muted);margin-top:2px;">Private Wealth</div>
+          <div style="font-family:var(--font-serif);font-size:22px;color:var(--brand-spruce);line-height:1.05;">Alder &amp; Cove</div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-top:2px;">Private Wealth</div>
         </div>
       </div>
     </header>
 
-    <!-- 4 Hero KPI Cards -->
-    <section class="kpi-strip">
-      <div class="kpi-card accent-spruce">
-        <span class="kpi-label">Avg Handle Time Reduction</span>
-        <span class="kpi-num tabular" style="color:var(--brand-spruce);">−58%</span>
-        <div class="kpi-delta">
-          <span class="mono">11.4m → 4.8m</span>
-          <span class="delta-badge">−6.6 min / call</span>
-        </div>
-      </div>
-
-      <div class="kpi-card accent-ai">
-        <span class="kpi-label">Policy Audit Coverage</span>
-        <span class="kpi-num tabular" style="color:var(--accent-ai);">100%</span>
-        <div class="kpi-delta">
-          <span>Zero unapproved writes</span>
-          <span class="delta-badge ai">HITL Enforced</span>
-        </div>
-      </div>
-
-      <div class="kpi-card accent-spruce">
-        <span class="kpi-label">Rep Capacity Reclaimed</span>
-        <span class="kpi-num tabular">34 <span style="font-size:26px;font-weight:700;color:var(--text-secondary);">min/day</span></span>
-        <div class="kpi-delta">
-          <span>11 lookups automated</span>
-          <span class="delta-badge">+2.4 clients/day</span>
-        </div>
-      </div>
-
-      <div class="kpi-card accent-amber">
-        <span class="kpi-label">Private Client CSAT Lift</span>
-        <span class="kpi-num tabular" style="color:var(--accent-amber);">+19 <span style="font-size:26px;font-weight:700;">pts</span></span>
-        <div class="kpi-delta">
-          <span class="mono">NPS 72 → 91</span>
-          <span class="delta-badge" style="background:var(--accent-amber-bg);color:var(--accent-amber);">First-call resolve</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bottom Two-Column Executive Analysis -->
-    <main class="body-grid">
-      <!-- Left: Before vs After Stacked Time Allocation SVG Chart -->
-      <section class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">Where Time Goes: Legacy Manual Desk vs. Alder Co-Pilot</div>
-            <div class="panel-sub">Average minutes per high-touch wire or tax-rollover consultation (N = 1,420)</div>
-          </div>
-          <span class="mono" style="font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--brand-sage-bg);color:var(--brand-sage-text);">+62% Client Dialogue Time</span>
-        </div>
-
-        <svg viewBox="0 0 920 318" width="100%" height="318" style="display:block;">
-          <!-- Legend Row -->
-          <g font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#4D5852">
-            <rect x="0" y="8" width="14" height="14" rx="3" fill="#C9C2B4" />
-            <text x="22" y="20">System Swivel &amp; Lookups</text>
-
-            <rect x="220" y="8" width="14" height="14" rx="3" fill="#D99B58" />
-            <text x="242" y="20">Policy &amp; Compliance Checks</text>
-
-            <rect x="454" y="8" width="14" height="14" rx="3" fill="#1B4D3E" />
-            <text x="476" y="20">Live Client Conversation</text>
-
-            <rect x="668" y="8" width="14" height="14" rx="3" fill="#6F5FB3" />
-            <text x="690" y="20">CRM &amp; Wrap-Up</text>
-          </g>
-
-          <!-- Vertical Gridlines (0 to 12 min; scale = 68px per min starting at x=16) -->
-          <g stroke="#EAE5DA" stroke-width="1.2">
-            <line x1="16" y1="46" x2="16" y2="278" />
-            <line x1="220" y1="46" x2="220" y2="278" />
-            <line x1="424" y1="46" x2="424" y2="278" />
-            <line x1="628" y1="46" x2="628" y2="278" />
-            <line x1="832" y1="46" x2="832" y2="278" />
-          </g>
-
-          <!-- Bar 1: Legacy Manual Workflow (11.4 min -> 775px total) -->
-          <text x="16" y="72" font-size="15.5" font-weight="700" fill="#1B231F">Legacy Manual Workflow (6 disconnected systems)</text>
-          <text x="793" y="72" text-anchor="end" font-size="15.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#7A847E">11.4 min total</text>
-
-          <!-- 4.2m = 286px | 3.6m = 245px | 2.1m = 143px | 1.5m = 102px -->
-          <rect x="16" y="86" width="284" height="54" rx="7" fill="#C9C2B4" />
-          <text x="158" y="118" text-anchor="middle" fill="#2A2F2C" font-size="14.5" font-weight="700" font-family="JetBrains Mono, monospace">4.2m</text>
-
-          <rect x="303" y="86" width="243" height="54" rx="4" fill="#D99B58" />
-          <text x="424" y="118" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="JetBrains Mono, monospace">3.6m</text>
-
-          <rect x="549" y="86" width="141" height="54" rx="4" fill="#1B4D3E" />
-          <text x="619" y="118" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="JetBrains Mono, monospace">2.1m</text>
-
-          <rect x="693" y="86" width="100" height="54" rx="7" fill="#6F5FB3" />
-          <text x="743" y="118" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="JetBrains Mono, monospace">1.5m</text>
-
-          <!-- Bar 2: Alder Co-Pilot Assisted (4.8 min -> 326px total) -->
-          <text x="16" y="182" font-size="15.5" font-weight="700" fill="#1B4D3E">Alder Co-Pilot Assisted (Unified HITL Desk)</text>
-          <text x="772" y="182" text-anchor="end" font-size="15.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#1B4D3E">4.8 min total (−58%)</text>
-
-          <!-- 0.4m = 28px | 0.5m = 34px | 3.4m = 230px | 0.5m = 34px -->
-          <rect x="16" y="196" width="28" height="54" rx="6" fill="#C9C2B4" />
-          <rect x="47" y="196" width="34" height="54" rx="4" fill="#D99B58" />
-          <rect x="84" y="196" width="230" height="54" rx="4" fill="#1B4D3E" />
-          <text x="199" y="228" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">3.4m High-Touch Advice</text>
-          <rect x="317" y="196" width="34" height="54" rx="6" fill="#6F5FB3" />
-
-          <!-- Clean sub-labels for narrow automated segments -->
-          <text x="48" y="268" text-anchor="middle" fill="#7A847E" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace">0.4m · 0.5m</text>
-          <text x="334" y="268" text-anchor="middle" fill="#58469A" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace">0.5m</text>
-
-          <!-- Savings Bracket Annotation -->
-          <line x1="364" y1="223" x2="788" y2="223" stroke="#1B4D3E" stroke-width="2" stroke-dasharray="5 4" />
-          <line x1="788" y1="146" x2="788" y2="232" stroke="#1B4D3E" stroke-width="2" stroke-dasharray="4 4" />
-          <rect x="492" y="207" width="176" height="32" rx="16" fill="#E7F2EC" stroke="#B3D4C2" stroke-width="1.5" />
-          <text x="580" y="228" text-anchor="middle" fill="#1B4D3E" font-size="14" font-weight="800">6.6 min saved / call</text>
-
-          <!-- X-axis Labels -->
-          <g fill="#7A847E" font-size="12.5" font-family="JetBrains Mono, monospace">
-            <text x="16" y="302" text-anchor="middle">0m</text>
-            <text x="220" y="302" text-anchor="middle">3m</text>
-            <text x="424" y="302" text-anchor="middle">6m</text>
-            <text x="628" y="302" text-anchor="middle">9m</text>
-            <text x="832" y="302" text-anchor="middle">12m</text>
+    <!-- Main Boardroom Grid -->
+    <main class="board-grid">
+      <!-- LEFT: Deep Spruce Sculpted Hero Scorecard & Board Ask -->
+      <aside class="hero-pillar">
+        <!-- Subtle Topographic Contour Art (explicitly clipped for native SVG / PowerPoint) -->
+        <svg class="hero-contours" viewBox="0 0 492 840" width="492" height="840" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="hero-clip">
+              <rect x="0" y="0" width="492" height="840" rx="24" ry="24" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#hero-clip)">
+            <path d="M -40 160 C 110 80, 260 220, 530 110" stroke="#D9B675" stroke-opacity="0.11" stroke-width="1.4" />
+            <path d="M -40 210 C 130 130, 280 270, 530 165" stroke="#D9B675" stroke-opacity="0.08" stroke-width="1.2" />
+            <path d="M -40 610 C 150 530, 310 660, 530 560" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.2" />
+            <circle cx="430" cy="88" r="110" stroke="#D9B675" stroke-opacity="0.07" stroke-width="1.2" />
           </g>
         </svg>
 
-        <div class="insight-callout">
-          <strong>Key Executive Takeaway:</strong> Reps spend <strong>62% more time in direct client dialogue</strong> (3.4m vs. 2.1m) while cutting total handle time in half—turning a stressful compliance bottleneck into a white-glove relationship moment.
-        </div>
-      </section>
-
-      <!-- Right: 2026 Rollout Roadmap & Financial Impact -->
-      <section class="panel">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">2026 Phased Rollout &amp; Projected Value</div>
-            <div class="panel-sub">Controlled expansion across 180 Private Client Advisors &amp; Support Reps</div>
-          </div>
+        <div class="hero-eyebrow">
+          <span>Verified Pilot Impact</span>
+          <span class="mono">SEP – NOV 2026</span>
         </div>
 
-        <div class="roadmap-list">
-          <div class="phase-card active-phase">
-            <div class="phase-tag">
-              <span class="phase-q">Q1 · LIVE</span>
-              <span class="phase-status" style="color:var(--brand-sage-text);">Complete</span>
-            </div>
-            <div>
-              <div class="phase-title">International Wire &amp; Travel Guardrails</div>
-              <div class="phase-desc">Voice biometrics, OFAC/IBAN checks, Policy §4.2 staging, and auto-drafted client confirmations across 35 pilot reps.</div>
-            </div>
-          </div>
-
-          <div class="phase-card">
-            <div class="phase-tag">
-              <span class="phase-q ai">Q2 · NEXT</span>
-              <span class="phase-status">In Build</span>
-            </div>
-            <div>
-              <div class="phase-title">529 → Roth Rollovers &amp; Tax-Loss Harvest</div>
-              <div class="phase-desc">Automated SECURE 2.0 15-year tenure validation, wash-sale cross-account scans, and pre-call portfolio briefs.</div>
-            </div>
-          </div>
-
-          <div class="phase-card">
-            <div class="phase-tag">
-              <span class="phase-q stone">Q3–Q4</span>
-              <span class="phase-status">Planned</span>
-            </div>
-            <div>
-              <div class="phase-title">Enterprise Advisory Desk Expansion</div>
-              <div class="phase-desc">Full rollout to 180 reps with fixed-income ladder workflows, CRM bi-directional sync, and FINRA 4511 automated audit packs.</div>
-            </div>
+        <div class="hero-stat-main">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#B6CEC3;">Annualized Capacity Value</div>
+          <div class="hero-big-num tabular">$3.4M</div>
+          <div class="hero-stat-label">22 FTE equivalent reclaimed across 180 reps</div>
+          <div class="hero-stat-sub">
+            <span class="mono">Payback: 4.5 months</span>
+            <span class="gold-pill">7.1× Year-1 ROI</span>
           </div>
         </div>
 
-        <div class="roi-strip">
-          <div class="roi-box">
-            <span style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-ai);">Annualized Efficiency</span>
-            <span class="tabular" style="font-size:30px;font-weight:800;color:var(--accent-ai);">$3.4M / yr</span>
-            <span style="font-size:12.5px;color:var(--text-secondary);">Capacity equivalent to 22 FTEs</span>
+        <div class="hero-mini-grid">
+          <div class="hero-mini-card">
+            <span class="mini-kicker">Handle Time</span>
+            <span class="mini-val tabular">−58%</span>
+            <span class="mini-sub mono">11.4m → 4.8m</span>
           </div>
-          <div class="roi-box warm">
-            <span style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-amber);">Payback Period</span>
-            <span class="tabular" style="font-size:30px;font-weight:800;color:var(--accent-amber);">4.5 mo</span>
-            <span style="font-size:12.5px;color:var(--text-secondary);">Zero core-banking re-platforming</span>
+          <div class="hero-mini-card">
+            <span class="mini-kicker">Client NPS</span>
+            <span class="mini-val tabular" style="color:#F3D9A4;">+19 pts</span>
+            <span class="mini-sub mono">72 → 91 CSAT</span>
           </div>
         </div>
+
+        <div class="hero-guarantees">
+          <div style="font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#D9B675;margin-bottom:2px;">Risk &amp; Compliance Record</div>
+          <div class="guar-row"><span>Unapproved autonomous writes</span><span class="guar-ok">0 / 1,420</span></div>
+          <div class="guar-row"><span>Policy §4.2 &amp; FINRA 4511 logs</span><span class="guar-ok">100%</span></div>
+          <div class="guar-row"><span>Avg Co-Pilot verification speed</span><span class="guar-ok">1.4s P95</span></div>
+        </div>
+
+        <div class="hero-adoption">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#DFECE5;">Daily Advisor Adoption</span>
+            <span class="mono" style="font-size:14px;font-weight:700;color:#F3D9A4;">94%</span>
+          </div>
+          <div class="adopt-track"><div class="adopt-fill"></div></div>
+          <div style="font-size:11.5px;color:#B6CEC3;">33 of 35 pilot reps active daily · 4.8 / 5.0 rep satisfaction</div>
+        </div>
+
+        <div class="board-ask">
+          <span class="ask-tag">Decision Requested Today</span>
+          <div class="ask-text">Approve $420k Q2–Q3 rollout to scale Alder Co-Pilot from 35 pilot reps to all 180 Private Client Advisors</div>
+          <div class="ask-meta">Reuses existing cloud VPC &amp; Policy Engine v4.12 · Go-live Q2 2026</div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Two Flagship Visual Charts + Connected 3-Horizon Roadmap -->
+      <section class="right-stack">
+        <div class="charts-row">
+          <!-- CHART 1: Sankey-Style Friction Collapse -> Client Advice Expansion -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Where Reclaimed Time Goes</div>
+                <div class="card-sub">Average minutes per complex wire or rollover consultation</div>
+              </div>
+              <span class="chip-sage">−88% Admin Friction</span>
+            </div>
+
+            <svg viewBox="0 0 650 382" width="100%" height="382" style="display:block;">
+              <!-- Column Headers -->
+              <text x="108" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#7B857F" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">LEGACY DESK</text>
+              <text x="108" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#18211D" font-family="JetBrains Mono, Consolas, monospace">11.4 min</text>
+
+              <text x="536" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1B4D3E" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">ALDER CO-PILOT</text>
+              <text x="536" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#1B4D3E" font-family="JetBrains Mono, Consolas, monospace">4.8 min</text>
+
+              <!-- Curved Sankey Reallocation Ribbons connecting Left Stacked Column to Right Stacked Column -->
+              <!-- Left column: x=26..190 (w=164), total height=310px (27.2px per min) starting y=56 -->
+              <!-- Manual Friction (7.8m = 212px: y=56..268) -> Collapses to 0.9m (25px: y=56..81) -->
+              <path d="M 190 56 C 310 56, 330 56, 454 56 L 454 81 C 330 81, 310 268, 190 268 Z" fill="#D9CBB8" fill-opacity="0.34" />
+
+              <!-- Live Client Dialogue (2.1m = 57px: y=272..329) -> EXPANDS to 3.4m (93px: y=86..179) -->
+              <path d="M 190 272 C 315 272, 325 86, 454 86 L 454 179 C 325 179, 315 329, 190 329 Z" fill="#1B4D3E" fill-opacity="0.16" />
+
+              <!-- CRM & Wrap-Up (1.5m = 41px: y=333..374) -> Compresses cleanly to Auto-CRM pill (y=184..206) -->
+              <path d="M 190 333 C 315 333, 330 184, 454 184 L 454 206 C 330 206, 315 374, 190 374 Z" fill="#58469A" fill-opacity="0.18" />
+
+              <!-- LEFT STACKED BLOCKS (Legacy 11.4m) -->
+              <!-- Swivel + Policy Checks = 7.8m -->
+              <rect x="26" y="56" width="164" height="112" rx="10" fill="#CFC7B8" />
+              <text x="108" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#2A302D">System Swivel</text>
+              <text x="108" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="#18211D" font-family="JetBrains Mono, Consolas, monospace">4.2m</text>
+
+              <rect x="26" y="172" width="164" height="96" rx="10" fill="#DA9B56" />
+              <text x="108" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Policy Lookups</text>
+              <text x="108" y="234" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace">3.6m</text>
+
+              <rect x="26" y="272" width="164" height="57" rx="10" fill="#1B4D3E" />
+              <text x="108" y="297" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Client Advice</text>
+              <text x="108" y="315" text-anchor="middle" font-size="14" font-weight="800" fill="#C9E9D7" font-family="JetBrains Mono, Consolas, monospace">2.1m</text>
+
+              <rect x="26" y="333" width="164" height="41" rx="10" fill="#6A59AE" />
+              <text x="108" y="358" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">CRM Wrap · 1.5m</text>
+
+              <!-- RIGHT STACKED BLOCKS (Co-Pilot 4.8m + 6.6m Reclaimed Capacity Zone) -->
+              <rect x="454" y="56" width="164" height="25" rx="7" fill="#DA9B56" />
+              <text x="536" y="72.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Auto-Check · 0.9m</text>
+
+              <rect x="454" y="86" width="164" height="93" rx="11" fill="#1B4D3E" />
+              <text x="536" y="123" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">High-Touch Advice</text>
+              <text x="536" y="146" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace">3.4m</text>
+              <text x="536" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A6E4C2">▲ +62% more dialogue</text>
+
+              <rect x="454" y="184" width="164" height="22" rx="6" fill="#6A59AE" />
+              <text x="536" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Auto-CRM · 0.5m</text>
+
+              <!-- Reclaimed Capacity Void Highlight -->
+              <rect x="454" y="216" width="164" height="158" rx="14" fill="#F2F8F4" stroke="#B6D7C5" stroke-width="1.6" stroke-dasharray="5 4" />
+              <text x="536" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#185A43">RECLAIMED CAPACITY</text>
+              <text x="536" y="308" text-anchor="middle" font-size="26" font-weight="800" fill="#1B4D3E" font-family="JetBrains Mono, Consolas, monospace">6.6 min</text>
+              <text x="536" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="#4C5751">saved every call</text>
+              <text x="536" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#185A43">+2.4 clients / rep / day</text>
+
+              <!-- Center Ribbon Callout Pills -->
+              <rect x="262" y="100" width="120" height="26" rx="13" fill="#FFFFFF" stroke="#E4DFD4" stroke-width="1.2" />
+              <text x="322" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B4631A">Friction −88%</text>
+
+              <rect x="256" y="198" width="132" height="28" rx="14" fill="#1B4D3E" />
+              <text x="322" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Advice Time +62%</text>
+            </svg>
+
+            <div class="takeaway-pill">
+              <strong>Why reps love it:</strong> Co-Pilot eliminates 6.9 minutes of cross-tab searching so advisors spend <strong>71% of the call</strong> focused on the client instead of chasing policy PDFs.
+            </div>
+          </article>
+
+          <!-- CHART 2: 12-Week Pilot Trajectory (Handle Time vs. Client NPS) -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">12-Week Pilot Proof Curve</div>
+                <div class="card-sub">Speed &amp; client satisfaction improved simultaneously</div>
+              </div>
+              <span class="chip-ai">35 Pilot Reps</span>
+            </div>
+
+            <svg viewBox="0 0 540 382" width="100%" height="382" style="display:block;">
+              <defs>
+                <linearGradient id="npsFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1B4D3E" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#1B4D3E" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+
+              <!-- Legend -->
+              <g font-size="12.5" font-weight="600" fill="#4C5751">
+                <line x1="20" y1="18" x2="42" y2="18" stroke="#1B4D3E" stroke-width="3.2" stroke-linecap="round" />
+                <text x="50" y="22">Private Client NPS (Right Axis)</text>
+                <line x1="274" y1="18" x2="296" y2="18" stroke="#58469A" stroke-width="3.2" stroke-dasharray="5 4" stroke-linecap="round" />
+                <text x="304" y="22">Avg Handle Time (Left Axis)</text>
+              </g>
+
+              <!-- Horizontal Gridlines (y=58 to y=322) -->
+              <g stroke="#ECE7DC" stroke-width="1.2">
+                <line x1="56" y1="58" x2="486" y2="58" />
+                <line x1="56" y1="124" x2="486" y2="124" />
+                <line x1="56" y1="190" x2="486" y2="190" />
+                <line x1="56" y1="256" x2="486" y2="256" />
+                <line x1="56" y1="322" x2="486" y2="322" />
+              </g>
+
+              <!-- Left Y-Axis (Handle Time: 12m -> 4m) -->
+              <g fill="#58469A" font-size="11.5" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" text-anchor="end">
+                <text x="48" y="62">12m</text>
+                <text x="48" y="128">10m</text>
+                <text x="48" y="194">8m</text>
+                <text x="48" y="260">6m</text>
+                <text x="48" y="326">4m</text>
+              </g>
+
+              <!-- Right Y-Axis (NPS: 95 -> 65) -->
+              <g fill="#1B4D3E" font-size="11.5" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" text-anchor="start">
+                <text x="494" y="62">95</text>
+                <text x="494" y="128">87</text>
+                <text x="494" y="194">80</text>
+                <text x="494" y="260">72</text>
+                <text x="494" y="326">65</text>
+              </g>
+
+              <!-- Vertical Milestone Marker: Week 4 Policy §4.2 Auto-Trace Launch -->
+              <line x1="176" y1="58" x2="176" y2="322" stroke="#C8A27A" stroke-width="1.4" stroke-dasharray="4 4" />
+              <rect x="114" y="38" width="124" height="20" rx="10" fill="#FCF1E3" stroke="#EBC89B" />
+              <text x="176" y="51.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B4631A">Wk 4: Co-Pilot Live</text>
+
+              <!-- NPS Area & Curve (72 -> 91; y=256 -> y=90) -->
+              <path d="M 64 256 C 110 254, 145 246, 176 232 C 230 202, 285 156, 348 122 C 400 100, 442 94, 478 90 L 478 322 L 64 322 Z" fill="url(#npsFill)" />
+              <path d="M 64 256 C 110 254, 145 246, 176 232 C 230 202, 285 156, 348 122 C 400 100, 442 94, 478 90" fill="none" stroke="#1B4D3E" stroke-width="3.2" stroke-linecap="round" />
+
+              <!-- Handle Time Curve (11.4m -> 4.8m; y=78 -> y=296) -->
+              <path d="M 64 78 C 110 80, 148 86, 176 106 C 232 152, 288 228, 352 268 C 402 288, 442 294, 478 296" fill="none" stroke="#58469A" stroke-width="3.2" stroke-dasharray="6 4" stroke-linecap="round" />
+
+              <!-- Start & End Nodes + Crisp Callout Badges -->
+              <circle cx="64" cy="78" r="5.5" fill="#FFFFFF" stroke="#58469A" stroke-width="3" />
+              <text x="74" y="72" font-size="11.5" font-weight="700" fill="#58469A" font-family="JetBrains Mono, Consolas, monospace">11.4m</text>
+              <circle cx="478" cy="296" r="6" fill="#58469A" stroke="#FFFFFF" stroke-width="2.5" />
+
+              <circle cx="64" cy="256" r="5.5" fill="#FFFFFF" stroke="#1B4D3E" stroke-width="3" />
+              <text x="74" y="274" font-size="11.5" font-weight="700" fill="#1B4D3E" font-family="JetBrains Mono, Consolas, monospace">NPS 72</text>
+              <circle cx="478" cy="90" r="6" fill="#1B4D3E" stroke="#FFFFFF" stroke-width="2.5" />
+
+              <!-- End Callout Pills -->
+              <rect x="372" y="64" width="96" height="24" rx="12" fill="#1B4D3E" />
+              <text x="420" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace">NPS 91 (+19)</text>
+
+              <rect x="366" y="256" width="102" height="24" rx="12" fill="#58469A" />
+              <text x="417" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace">4.8m (−58%)</text>
+
+              <!-- X-Axis Weeks -->
+              <g fill="#7B857F" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle">
+                <text x="64" y="346">Wk 1</text>
+                <text x="176" y="346" font-weight="700" fill="#B4631A">Wk 4</text>
+                <text x="276" y="346">Wk 7</text>
+                <text x="378" y="346">Wk 10</text>
+                <text x="478" y="346" font-weight="700" fill="#18211D">Wk 12</text>
+              </g>
+
+              <!-- Bottom subtle zero-error proof bar -->
+              <rect x="56" y="358" width="430" height="22" rx="11" fill="#F2F8F4" stroke="#C4DDD0" />
+              <text x="271" y="372.5" text-anchor="middle" font-size="11" font-weight="700" fill="#185A43">✓ 100% Human-Approved Execution across all 12 weeks (0 compliance incidents)</text>
+            </svg>
+
+            <div class="takeaway-pill">
+              <strong>Sustained adoption:</strong> Handle time stabilized below <strong>5.0 min</strong> by Week 8 with <strong>94% daily rep adoption</strong> and zero spike in compliance escalations.
+            </div>
+          </article>
+        </div>
+
+        <!-- BOTTOM: Connected 3-Horizon 2026 Rollout Track -->
+        <section class="roadmap-card">
+          <div class="roadmap-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="card-title" style="font-size:17.5px;">2026 Controlled Scale Roadmap</span>
+              <span class="card-sub" style="margin-top:0;">Three gated waves — each inheriting the same Read-Only + HITL governance spine</span>
+            </div>
+            <span class="mono" style="font-size:12px;font-weight:700;color:var(--brand-spruce);">35 → 180 Private Client Reps</span>
+          </div>
+
+          <div class="roadmap-grid">
+            <div class="horizon live">
+              <div class="horizon-top">
+                <span class="h-badge">Q1 · LIVE</span>
+                <span class="h-kpi">35 Reps · Proven</span>
+              </div>
+              <div class="h-title">International Wires &amp; Travel Guardrails</div>
+              <div class="h-desc">Voice biometrics, OFAC/IBAN screening, Policy §4.2 staging, and one-click client confirmations.</div>
+            </div>
+
+            <div class="wave-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C948E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </div>
+
+            <div class="horizon next">
+              <div class="horizon-top">
+                <span class="h-badge ai">Q2 · FUND NOW</span>
+                <span class="h-kpi">95 Reps · +$1.6M/yr</span>
+              </div>
+              <div class="h-title">529 → Roth Rollovers &amp; Tax-Loss Harvest</div>
+              <div class="h-desc">Automated SECURE 2.0 tenure checks, wash-sale cross-account scans, and pre-call portfolio briefs.</div>
+            </div>
+
+            <div class="wave-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C948E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </div>
+
+            <div class="horizon">
+              <div class="horizon-top">
+                <span class="h-badge stone">Q3–Q4 · SCALE</span>
+                <span class="h-kpi">180 Reps · $3.4M/yr</span>
+              </div>
+              <div class="h-title">Full Enterprise Private Client Desk</div>
+              <div class="h-desc">Fixed-income ladder workflows, bi-directional CRM sync, and automated FINRA 4511 audit packs.</div>
+            </div>
+          </div>
+        </section>
       </section>
     </main>
 
-    <!-- Clean Slide Footer -->
-    <footer class="slide-footer">
-      <span>Source: Alder &amp; Cove Private Client Operations Pilot Telemetry (Sep–Nov 2026, N = 1,420 consultations)</span>
-      <span class="mono">CONFIDENTIAL · INTERNAL STEERING COMMITTEE · 04</span>
+    <!-- Editorial Slide Footer -->
+    <footer class="footer">
+      <span>Source: Alder &amp; Cove Private Client Operations Pilot Telemetry (Sep–Nov 2026 · N = 1,420 consultations · Audit Policy Engine v4.12)</span>
+      <span class="mono">CONFIDENTIAL · BOARD STEERING COMMITTEE · 04</span>
     </footer>
   </div>
 

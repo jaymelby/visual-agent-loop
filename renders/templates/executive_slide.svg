@@ -5,190 +5,278 @@
       <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#18241E" flood-opacity="0.06"/>
     </filter>
   
-<linearGradient id="lg_0" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#1b4d3e"/><stop offset="55%" stop-color="#387b64"/><stop offset="85%" stop-color="#58469a"/><stop offset="100%" stop-color="#c88438"/></linearGradient>
-<linearGradient id="lg_1" x1="21.32%" y1="9.04%" x2="78.68%" y2="90.96%"><stop offset="0%" stop-color="#1e5746"/><stop offset="100%" stop-color="#143a2e"/></linearGradient>
-<linearGradient id="lg_4" x1="14.64%" y1="14.64%" x2="85.36%" y2="85.36%"><stop offset="0%" stop-color="#f3f8f5"/><stop offset="100%" stop-color="#faf8f2"/></linearGradient></defs>
-<g id="background"><rect x="0" y="0" width="1920" height="1080" fill="#f6f4ee"/></g>
-<g id="content"><rect x="0" y="0" width="1920" height="1080" fill="#f6f4ee"/>
-<rect x="0" y="0" width="1920" height="7" fill="url(#lg_0)"/>
-<text x="64" y="63.32" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.26px" fill="#1b4d3e">PRIVATE CLIENT OPERATIONS · 2026 STEERING COMMITTEE</text>
-<rect x="534.19" y="46" width="237.72" height="24" rx="12" ry="12" fill="#e7f2ec" stroke="#c3ddd0" stroke-width="1"/>
-<text x="546.19" y="62.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.72px" fill="#1b4d3e">PILOT RESULTS (N = 1,420 CASES)</text>
-<text x="64" y="115.78" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.95px" fill="#1b231f">Human-in-the-Loop Co-Pilot cuts complex wire &amp; rollover handle time by</text>
-<text x="1382.02" y="115.78" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.95px" fill="#1b4d3e">58%</text>
-<text x="64" y="160.61" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.95px" fill="#1b231f">while preserving 100% policy compliance</text>
-<rect x="1644.88" y="46" width="211.13" height="60" rx="14" ry="14" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
-<rect x="1661.88" y="57" width="38" height="38" rx="10" ry="10" fill="url(#lg_1)"/>
-<g transform="translate(1669.88, 65) scale(0.92, 0.92)" fill="none">
+<linearGradient id="lg_0" x1="21.32%" y1="9.04%" x2="78.68%" y2="90.96%"><stop offset="0%" stop-color="#1e5746"/><stop offset="100%" stop-color="#13392d"/></linearGradient>
+<linearGradient id="lg_2" x1="32.90%" y1="3.02%" x2="67.10%" y2="96.98%"><stop offset="0%" stop-color="#1a4e3e"/><stop offset="68%" stop-color="#12362b"/><stop offset="100%" stop-color="#0e2b22"/></linearGradient>
+<linearGradient id="lg_4" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#c7964e"/><stop offset="100%" stop-color="#f1d399"/></linearGradient></defs>
+<g id="background"><rect x="0" y="0" width="1920" height="1080" fill="#f5f2eb"/></g>
+<g id="content"><rect x="0" y="0" width="1920" height="1080" fill="#f5f2eb"/>
+<text x="58" y="61.76" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3px" fill="#1b4d3e">PRIVATE CLIENT OPERATIONS · EXECUTIVE STEERING COMMITTEE</text>
+<rect x="547.98" y="44" width="253.06" height="26" rx="13" ry="13" fill="#ffffff" stroke="#e4dfd4" stroke-width="1"/>
+<text x="560.98" y="61.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#4c5751">12-Week Pilot Telemetry · N = 1,420 Cases</text>
+<rect x="813.05" y="44" width="214.70" height="26" rx="13" ry="13" fill="#ffffff" stroke="#e4dfd4" stroke-width="1"/>
+<text x="826.05" y="61.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#4c5751">Zero Core-Banking Re-Platforming</text>
+<text x="58" y="115.78" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.95px" fill="#18211d">Alder Co-Pilot cuts complex wire &amp; rollover handle time by</text>
+<text x="1113.75" y="115.78" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.95px" fill="#1b4d3e">58%</text>
+<text x="1200.16" y="115.78" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.95px" fill="#18211d">while lifting client</text>
+<text x="58" y="159.86" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.95px" fill="#18211d">advice time by</text>
+<text x="326.45" y="159.86" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.95px" fill="#1b4d3e">+62%</text>
+<rect x="1650.88" y="44" width="211.13" height="62" rx="16" ry="16" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<rect x="1663.88" y="55" width="40" height="40" rx="11" ry="11" fill="url(#lg_0)"/>
+<g transform="translate(1672.88, 64) scale(0.92, 0.92)" fill="none">
             <path d="M12 3C7.5 6.5 6 11.2 6.8 15.2C8.7 14.7 10.6 13.7 12 12C13.4 13.7 15.3 14.7 17.2 15.2C18 11.2 16.5 6.5 12 3Z" fill="#E8DFC8" fill-opacity="0.92"></path>
             <path d="M12 6.5V17.5" stroke="#1B4D3E" stroke-width="1.5" stroke-linecap="round"></path>
             <path d="M5.5 19.2C7.8 17.8 10 17.8 12 19.2C14 20.6 16.2 20.6 18.5 19.2" stroke="#D9B675" stroke-width="1.8" stroke-linecap="round"></path>
           </g>
-<text x="1711.88" y="74.50" font-family="Georgia, serif" font-size="22" font-weight="400" fill="#1b4d3e">Alder &amp; Cove</text>
-<text x="1711.88" y="91.92" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="700" letter-spacing="0.735px" fill="#7a847e">PRIVATE WEALTH</text>
-<rect x="64" y="197.66" width="431.50" height="164.59" rx="18" ry="18" fill="#ffffff" filter="url(#card-shadow)"/>
-<line x1="64" y1="199.66" x2="495.50" y2="199.66" stroke="#1b4d3e" stroke-width="4"/>
-<line x1="64" y1="361.75" x2="495.50" y2="361.75" stroke="#e4dfd4" stroke-width="1"/>
-<line x1="64.50" y1="197.66" x2="64.50" y2="362.25" stroke="#e4dfd4" stroke-width="1"/>
-<line x1="495" y1="197.66" x2="495" y2="362.25" stroke="#e4dfd4" stroke-width="1"/>
-<text x="91" y="237.70" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" letter-spacing="0.81px" fill="#7a847e">AVG HANDLE TIME REDUCTION</text>
-<text x="91" y="295.48" font-family="'Segoe UI', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.56px" fill="#1b4d3e">−58%</text>
-<text x="91" y="332.79" font-family="Consolas, monospace" font-size="15" font-weight="400" fill="#4d5852">11.4m → 4.8m</text>
-<rect x="360.20" y="316.25" width="108.30" height="23" rx="11.50" ry="11.50" fill="#e7f2ec"/>
-<text x="370.20" y="332.51" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e46">−6.6 min / call</text>
-<rect x="517.50" y="197.66" width="431.50" height="164.59" rx="18" ry="18" fill="#ffffff" filter="url(#card-shadow)"/>
-<line x1="517.50" y1="199.66" x2="949" y2="199.66" stroke="#58469a" stroke-width="4"/>
-<line x1="517.50" y1="361.75" x2="949" y2="361.75" stroke="#e4dfd4" stroke-width="1"/>
-<line x1="518" y1="197.66" x2="518" y2="362.25" stroke="#e4dfd4" stroke-width="1"/>
-<line x1="948.50" y1="197.66" x2="948.50" y2="362.25" stroke="#e4dfd4" stroke-width="1"/>
-<text x="544.50" y="237.70" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" letter-spacing="0.81px" fill="#7a847e">POLICY AUDIT COVERAGE</text>
-<text x="544.50" y="295.48" font-family="'Segoe UI', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.56px" fill="#58469a">100%</text>
-<text x="544.50" y="333.35" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="400" fill="#4d5852">Zero unapproved writes</text>
-<rect x="815.91" y="316.25" width="106.09" height="23" rx="11.50" ry="11.50" fill="#f1eefa"/>
-<text x="825.91" y="332.51" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#58469a">HITL Enforced</text>
-<rect x="971" y="197.66" width="431.50" height="164.59" rx="18" ry="18" fill="#ffffff" filter="url(#card-shadow)"/>
-<line x1="971" y1="199.66" x2="1402.50" y2="199.66" stroke="#1b4d3e" stroke-width="4"/>
-<line x1="971" y1="361.75" x2="1402.50" y2="361.75" stroke="#e4dfd4" stroke-width="1"/>
-<line x1="971.50" y1="197.66" x2="971.50" y2="362.25" stroke="#e4dfd4" stroke-width="1"/>
-<line x1="1402" y1="197.66" x2="1402" y2="362.25" stroke="#e4dfd4" stroke-width="1"/>
-<text x="998" y="237.70" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" letter-spacing="0.81px" fill="#7a847e">REP CAPACITY RECLAIMED</text>
-<text x="998" y="295.48" font-family="'Segoe UI', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.56px" fill="#1b231f">34</text>
-<text x="1071.20" y="296.96" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-1.56px" fill="#4d5852">min/day</text>
-<text x="998" y="333.35" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="400" fill="#4d5852">11 lookups automated</text>
-<rect x="1257.13" y="316.25" width="118.38" height="23" rx="11.50" ry="11.50" fill="#e7f2ec"/>
-<text x="1267.13" y="332.51" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e46">+2.4 clients/day</text>
-<rect x="1424.50" y="197.66" width="431.50" height="164.59" rx="18" ry="18" fill="#ffffff" filter="url(#card-shadow)"/>
-<line x1="1424.50" y1="199.66" x2="1856" y2="199.66" stroke="#b4631a" stroke-width="4"/>
-<line x1="1424.50" y1="361.75" x2="1856" y2="361.75" stroke="#e4dfd4" stroke-width="1"/>
-<line x1="1425" y1="197.66" x2="1425" y2="362.25" stroke="#e4dfd4" stroke-width="1"/>
-<line x1="1855.50" y1="197.66" x2="1855.50" y2="362.25" stroke="#e4dfd4" stroke-width="1"/>
-<text x="1451.50" y="237.70" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" letter-spacing="0.81px" fill="#7a847e">PRIVATE CLIENT CSAT LIFT</text>
-<text x="1451.50" y="295.48" font-family="'Segoe UI', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.56px" fill="#b4631a">+19</text>
-<text x="1553.17" y="296.96" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-1.56px" fill="#b4631a">pts</text>
-<text x="1451.50" y="332.79" font-family="Consolas, monospace" font-size="15" font-weight="400" fill="#4d5852">NPS 72 → 91</text>
-<rect x="1710.16" y="316.25" width="118.84" height="23" rx="11.50" ry="11.50" fill="#fcf1e3"/>
-<text x="1720.16" y="332.51" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#b4631a">First-call resolve</text>
-<rect x="64" y="390.25" width="988.95" height="595.75" rx="20" ry="20" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
-<text x="95" y="439.09" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.315px" fill="#1b231f">Where Time Goes: Legacy Manual Desk vs. Alder Co-Pilot</text>
-<text x="95" y="463.85" font-family="'Segoe UI', Arial, sans-serif" font-size="14.50" font-weight="400" fill="#4d5852">Average minutes per high-touch wire or tax-rollover consultation (N = 1,420)</text>
-<rect x="819.27" y="417.25" width="202.69" height="25" rx="12.50" ry="12.50" fill="#e7f2ec"/>
-<text x="831.27" y="433.95" font-family="Consolas, monospace" font-size="13" font-weight="600" fill="#1b5e46">+62% Client Dialogue Time</text>
-<g transform="translate(95, 486.25) scale(1.01, 1)">
-          <!-- Legend Row -->
-          <g font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#4D5852">
-            <rect x="0" y="8" width="14" height="14" rx="3" fill="#C9C2B4"></rect>
-            <text x="22" y="20">System Swivel &amp; Lookups</text>
-
-            <rect x="220" y="8" width="14" height="14" rx="3" fill="#D99B58"></rect>
-            <text x="242" y="20">Policy &amp; Compliance Checks</text>
-
-            <rect x="454" y="8" width="14" height="14" rx="3" fill="#1B4D3E"></rect>
-            <text x="476" y="20">Live Client Conversation</text>
-
-            <rect x="668" y="8" width="14" height="14" rx="3" fill="#6F5FB3"></rect>
-            <text x="690" y="20">CRM &amp; Wrap-Up</text>
-          </g>
-
-          <!-- Vertical Gridlines (0 to 12 min; scale = 68px per min starting at x=16) -->
-          <g stroke="#EAE5DA" stroke-width="1.2">
-            <line x1="16" y1="46" x2="16" y2="278"></line>
-            <line x1="220" y1="46" x2="220" y2="278"></line>
-            <line x1="424" y1="46" x2="424" y2="278"></line>
-            <line x1="628" y1="46" x2="628" y2="278"></line>
-            <line x1="832" y1="46" x2="832" y2="278"></line>
-          </g>
-
-          <!-- Bar 1: Legacy Manual Workflow (11.4 min -> 775px total) -->
-          <text x="16" y="72" font-size="15.5" font-weight="700" fill="#1B231F">Legacy Manual Workflow (6 disconnected systems)</text>
-          <text x="793" y="72" text-anchor="end" font-size="15.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#7A847E">11.4 min total</text>
-
-          <!-- 4.2m = 286px | 3.6m = 245px | 2.1m = 143px | 1.5m = 102px -->
-          <rect x="16" y="86" width="284" height="54" rx="7" fill="#C9C2B4"></rect>
-          <text x="158" y="118" text-anchor="middle" fill="#2A2F2C" font-size="14.5" font-weight="700" font-family="JetBrains Mono, monospace">4.2m</text>
-
-          <rect x="303" y="86" width="243" height="54" rx="4" fill="#D99B58"></rect>
-          <text x="424" y="118" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="JetBrains Mono, monospace">3.6m</text>
-
-          <rect x="549" y="86" width="141" height="54" rx="4" fill="#1B4D3E"></rect>
-          <text x="619" y="118" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="JetBrains Mono, monospace">2.1m</text>
-
-          <rect x="693" y="86" width="100" height="54" rx="7" fill="#6F5FB3"></rect>
-          <text x="743" y="118" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="JetBrains Mono, monospace">1.5m</text>
-
-          <!-- Bar 2: Alder Co-Pilot Assisted (4.8 min -> 326px total) -->
-          <text x="16" y="182" font-size="15.5" font-weight="700" fill="#1B4D3E">Alder Co-Pilot Assisted (Unified HITL Desk)</text>
-          <text x="772" y="182" text-anchor="end" font-size="15.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#1B4D3E">4.8 min total (−58%)</text>
-
-          <!-- 0.4m = 28px | 0.5m = 34px | 3.4m = 230px | 0.5m = 34px -->
-          <rect x="16" y="196" width="28" height="54" rx="6" fill="#C9C2B4"></rect>
-          <rect x="47" y="196" width="34" height="54" rx="4" fill="#D99B58"></rect>
-          <rect x="84" y="196" width="230" height="54" rx="4" fill="#1B4D3E"></rect>
-          <text x="199" y="228" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">3.4m High-Touch Advice</text>
-          <rect x="317" y="196" width="34" height="54" rx="6" fill="#6F5FB3"></rect>
-
-          <!-- Clean sub-labels for narrow automated segments -->
-          <text x="48" y="268" text-anchor="middle" fill="#7A847E" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace">0.4m · 0.5m</text>
-          <text x="334" y="268" text-anchor="middle" fill="#58469A" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace">0.5m</text>
-
-          <!-- Savings Bracket Annotation -->
-          <line x1="364" y1="223" x2="788" y2="223" stroke="#1B4D3E" stroke-width="2" stroke-dasharray="5 4"></line>
-          <line x1="788" y1="146" x2="788" y2="232" stroke="#1B4D3E" stroke-width="2" stroke-dasharray="4 4"></line>
-          <rect x="492" y="207" width="176" height="32" rx="16" fill="#E7F2EC" stroke="#B3D4C2" stroke-width="1.5"></rect>
-          <text x="580" y="228" text-anchor="middle" fill="#1B4D3E" font-size="14" font-weight="800">6.6 min saved / call</text>
-
-          <!-- X-axis Labels -->
-          <g fill="#7A847E" font-size="12.5" font-family="JetBrains Mono, monospace">
-            <text x="16" y="302" text-anchor="middle">0m</text>
-            <text x="220" y="302" text-anchor="middle">3m</text>
-            <text x="424" y="302" text-anchor="middle">6m</text>
-            <text x="628" y="302" text-anchor="middle">9m</text>
-            <text x="832" y="302" text-anchor="middle">12m</text>
+<text x="1715.88" y="73.95" font-family="Georgia, serif" font-size="22" font-weight="400" fill="#1b4d3e">Alder &amp; Cove</text>
+<text x="1715.88" y="91.47" font-family="'Segoe UI', Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8px" fill="#7b857f">PRIVATE WEALTH</text>
+<rect x="58" y="192.16" width="492" height="811.84" rx="24" ry="24" fill="url(#lg_2)" stroke="#26604e" stroke-width="1" filter="url(#card-shadow)"/>
+<g transform="translate(59, 193.16)" fill="none">
+          <defs>
+            <clipPath id="emb3_hero-clip">
+              <rect x="0" y="0" width="492" height="840" rx="24" ry="24"></rect>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#emb3_hero-clip)">
+            <path d="M -40 160 C 110 80, 260 220, 530 110" stroke="#D9B675" stroke-opacity="0.11" stroke-width="1.4"></path>
+            <path d="M -40 210 C 130 130, 280 270, 530 165" stroke="#D9B675" stroke-opacity="0.08" stroke-width="1.2"></path>
+            <path d="M -40 610 C 150 530, 310 660, 530 560" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.2"></path>
+            <circle cx="430" cy="88" r="110" stroke="#D9B675" stroke-opacity="0.07" stroke-width="1.2"></circle>
           </g>
         </g>
-<rect x="95" y="883.50" width="926.95" height="75.50" rx="12" ry="12" fill="url(#lg_4)"/>
-<line x1="95" y1="884" x2="1021.95" y2="884" stroke="#c3ddd0" stroke-width="1"/>
-<line x1="95" y1="958.50" x2="1021.95" y2="958.50" stroke="#c3ddd0" stroke-width="1"/>
-<line x1="97.50" y1="883.50" x2="97.50" y2="959" stroke="#1b4d3e" stroke-width="5"/>
-<line x1="1021.45" y1="883.50" x2="1021.45" y2="959" stroke="#c3ddd0" stroke-width="1"/>
-<text x="118" y="915.10" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1b231f">Key Executive Takeaway:</text>
-<text x="294.86" y="915.10" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="400" fill="#1b231f">Reps spend</text>
-<text x="375.02" y="915.10" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1b231f">62% more time in direct client dialogue</text>
-<text x="657.33" y="915.10" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="400" fill="#1b231f">(3.4m vs. 2.1m) while cutting total handle time in</text>
-<text x="118" y="936.85" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="400" fill="#1b231f">half—turning a stressful compliance bottleneck into a white-glove relationship moment.</text>
-<rect x="1078.95" y="390.25" width="777.05" height="595.75" rx="20" ry="20" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
-<text x="1109.95" y="439.09" font-family="'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.315px" fill="#1b231f">2026 Phased Rollout &amp; Projected Value</text>
-<text x="1109.95" y="463.85" font-family="'Segoe UI', Arial, sans-serif" font-size="14.50" font-weight="400" fill="#4d5852">Controlled expansion across 180 Private Client Advisors &amp; Support Reps</text>
-<rect x="1109.95" y="486.25" width="715.05" height="96.78" rx="14" ry="14" fill="#ffffff" stroke="#1b4d3e" stroke-width="1" filter="url(#card-shadow)"/>
-<rect x="1130.95" y="513.14" width="84.33" height="23" rx="8" ry="8" fill="#1b4d3e"/>
-<text x="1140.95" y="528.84" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">Q1 · LIVE</text>
-<text x="1130.95" y="552.62" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e46">Complete</text>
-<text x="1268.95" y="520.41" font-family="'Segoe UI', Arial, sans-serif" font-size="16.50" font-weight="700" fill="#1b231f">International Wire &amp; Travel Guardrails</text>
-<text x="1268.95" y="542.29" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4d5852">Voice biometrics, OFAC/IBAN checks, Policy §4.2 staging, and auto-drafted client</text>
-<text x="1268.95" y="561.18" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4d5852">confirmations across 35 pilot reps.</text>
-<rect x="1109.95" y="597.03" width="715.05" height="96.78" rx="14" ry="14" fill="#faf9f5" stroke="#e4dfd4" stroke-width="1"/>
-<rect x="1130.95" y="623.92" width="84.33" height="23" rx="8" ry="8" fill="#58469a"/>
-<text x="1140.95" y="639.62" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">Q2 · NEXT</text>
-<text x="1130.95" y="663.40" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#7a847e">In Build</text>
-<text x="1268.95" y="631.19" font-family="'Segoe UI', Arial, sans-serif" font-size="16.50" font-weight="700" fill="#1b231f">529 → Roth Rollovers &amp; Tax-Loss Harvest</text>
-<text x="1268.95" y="653.07" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4d5852">Automated SECURE 2.0 15-year tenure validation, wash-sale cross-account scans, and</text>
-<text x="1268.95" y="671.96" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4d5852">pre-call portfolio briefs.</text>
-<rect x="1109.95" y="707.81" width="715.05" height="96.78" rx="14" ry="14" fill="#faf9f5" stroke="#e4dfd4" stroke-width="1"/>
-<rect x="1130.95" y="734.70" width="55.75" height="23" rx="8" ry="8" fill="#5b645e"/>
-<text x="1140.95" y="750.40" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">Q3–Q4</text>
-<text x="1130.95" y="774.18" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#7a847e">Planned</text>
-<text x="1268.95" y="741.97" font-family="'Segoe UI', Arial, sans-serif" font-size="16.50" font-weight="700" fill="#1b231f">Enterprise Advisory Desk Expansion</text>
-<text x="1268.95" y="763.85" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4d5852">Full rollout to 180 reps with fixed-income ladder workflows, CRM bi-directional sync, and</text>
-<text x="1268.95" y="782.74" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4d5852">FINRA 4511 automated audit packs.</text>
-<rect x="1109.95" y="851" width="350.52" height="108" rx="12" ry="12" fill="#f1eefa" stroke="#d9d0f0" stroke-width="1"/>
-<text x="1128.95" y="878.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.72px" fill="#58469a">ANNUALIZED EFFICIENCY</text>
-<text x="1128.95" y="916.20" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" fill="#58469a">$3.4M / yr</text>
-<text x="1128.95" y="940.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4d5852">Capacity equivalent to 22 FTEs</text>
-<rect x="1474.47" y="851" width="350.53" height="108" rx="12" ry="12" fill="#fcf1e3" stroke="#efd0a8" stroke-width="1"/>
-<text x="1493.47" y="878.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.72px" fill="#b4631a">PAYBACK PERIOD</text>
-<text x="1493.47" y="916.20" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" fill="#b4631a">4.5 mo</text>
-<text x="1493.47" y="940.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4d5852">Zero core-banking re-platforming</text>
-<line x1="64" y1="1014.50" x2="1856" y2="1014.50" stroke="#e4dfd4" stroke-width="1"/>
-<text x="64" y="1040.26" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#7a847e">Source: Alder &amp; Cove Private Client Operations Pilot Telemetry (Sep–Nov 2026, N = 1,420 consultations)</text>
-<text x="1520.06" y="1039.70" font-family="Consolas, monospace" font-size="13" font-weight="400" fill="#7a847e">CONFIDENTIAL · INTERNAL STEERING COMMITTEE · 04</text></g>
+<text x="89" y="234.86" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" letter-spacing="1.15px" fill="#d9b675">VERIFIED PILOT IMPACT</text>
+<text x="414.38" y="234.58" font-family="Consolas, monospace" font-size="11.50" font-weight="700" letter-spacing="1.15px" fill="#d9b675">SEP – NOV 2026</text>
+<rect x="89" y="258.16" width="430" height="191.63" rx="18" ry="18" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-width="1" stroke-opacity="0.14"/>
+<text x="112" y="291.64" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.96px" fill="#b6cec3">ANNUALIZED CAPACITY VALUE</text>
+<text x="112" y="359.36" font-family="'Segoe UI', Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-2.72px" fill="#ffffff">$3.4M</text>
+<text x="112" y="390.16" font-family="'Segoe UI', Arial, sans-serif" font-size="15.50" font-weight="600" fill="#e8f2ec">22 FTE equivalent reclaimed across 180 reps</text>
+<text x="112" y="420.98" font-family="Consolas, monospace" font-size="13" font-weight="400" fill="#b6cec3">Payback: 4.5 months</text>
+<rect x="386.13" y="404.78" width="109.88" height="24" rx="12" ry="12" fill="#d9b675" fill-opacity="0.20" stroke="#d9b675" stroke-width="1" stroke-opacity="0.45"/>
+<text x="397.13" y="421.26" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#f3d9a4">7.1× Year-1 ROI</text>
+<rect x="89" y="469.78" width="208" height="108.39" rx="16" ry="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-width="1" stroke-opacity="0.12"/>
+<text x="108" y="498.48" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.77px" fill="#b6cec3">HANDLE TIME</text>
+<text x="108" y="536.66" font-family="'Segoe UI', Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.85px" fill="#ffffff">−58%</text>
+<text x="108" y="558.09" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#b6cec3">11.4m → 4.8m</text>
+<rect x="311" y="469.78" width="208" height="108.39" rx="16" ry="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-width="1" stroke-opacity="0.12"/>
+<text x="330" y="498.48" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.77px" fill="#b6cec3">CLIENT NPS</text>
+<text x="330" y="536.66" font-family="'Segoe UI', Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.85px" fill="#f3d9a4">+19 pts</text>
+<text x="330" y="558.09" font-family="Consolas, monospace" font-size="12" font-weight="400" fill="#b6cec3">72 → 91 CSAT</text>
+<rect x="89" y="598.17" width="430" height="124" rx="14" ry="14" fill="#0a1c16" fill-opacity="0.38" stroke="#ffffff" stroke-width="1" stroke-opacity="0.10"/>
+<text x="106" y="624.09" font-family="'Segoe UI', Arial, sans-serif" font-size="10.50" font-weight="700" letter-spacing="0.84px" fill="#d9b675">RISK &amp; COMPLIANCE RECORD</text>
+<text x="106" y="651.43" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#dfece5">Unapproved autonomous writes</text>
+<text x="442.61" y="650.59" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#9ee0bc">0 / 1,420</text>
+<text x="106" y="677.43" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#dfece5">Policy §4.2 &amp; FINRA 4511 logs</text>
+<text x="475.61" y="676.59" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#9ee0bc">100%</text>
+<text x="106" y="703.43" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#dfece5">Avg Co-Pilot verification speed</text>
+<text x="449.22" y="702.59" font-family="Consolas, monospace" font-size="12" font-weight="600" fill="#9ee0bc">1.4s P95</text>
+<rect x="89" y="742.17" width="430" height="81" rx="14" ry="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-width="1" stroke-opacity="0.11"/>
+<text x="106" y="768.87" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="700" letter-spacing="0.69px" fill="#dfece5">DAILY ADVISOR ADOPTION</text>
+<text x="478.91" y="769.43" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#f3d9a4">94%</text>
+<rect x="106" y="780.17" width="396" height="7" rx="3.50" ry="3.50" fill="#ffffff" fill-opacity="0.14"/>
+<rect x="106" y="780.17" width="372.23" height="7" rx="3.50" ry="3.50" fill="url(#lg_4)"/>
+<text x="106" y="805.87" font-family="'Segoe UI', Arial, sans-serif" font-size="11.50" font-weight="400" fill="#b6cec3">33 of 35 pilot reps active daily · 4.8 / 5.0 rep satisfaction</text>
+<rect x="89" y="855.50" width="430" height="121.50" rx="16" ry="16" fill="#f6f3ec" stroke="#e5dfd3" stroke-width="1"/>
+<text x="110" y="886.20" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="0.99px" fill="#1b4d3e">DECISION REQUESTED TODAY</text>
+<text x="110" y="910.10" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#18211d">Approve $420k Q2–Q3 rollout to scale Alder Co-Pilot</text>
+<text x="110" y="930.35" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#18211d">from 35 pilot reps to all 180 Private Client Advisors</text>
+<text x="110" y="954.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4c5751">Reuses existing cloud VPC &amp; Policy Engine v4.12 · Go-live Q2 2026</text>
+<rect x="574" y="192.16" width="683.63" height="570.31" rx="22" ry="22" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="601" y="237.44" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.285px" fill="#18211d">Where Reclaimed Time Goes</text>
+<text x="601" y="259.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4c5751">Average minutes per complex wire or rollover consultation</text>
+<rect x="1084.86" y="217.16" width="145.77" height="28" rx="14" ry="14" fill="#e7f3ec" stroke="#c4ddd0" stroke-width="1"/>
+<text x="1097.86" y="235.64" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#185a43">−88% Admin Friction</text>
+<g transform="translate(601, 277.16) scale(0.97, 1)">
+              <!-- Column Headers -->
+              <text x="108" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#7B857F" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">LEGACY DESK</text>
+              <text x="108" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#18211D" font-family="JetBrains Mono, Consolas, monospace">11.4 min</text>
+
+              <text x="536" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1B4D3E" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">ALDER CO-PILOT</text>
+              <text x="536" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#1B4D3E" font-family="JetBrains Mono, Consolas, monospace">4.8 min</text>
+
+              <!-- Curved Sankey Reallocation Ribbons connecting Left Stacked Column to Right Stacked Column -->
+              <!-- Left column: x=26..190 (w=164), total height=310px (27.2px per min) starting y=56 -->
+              <!-- Manual Friction (7.8m = 212px: y=56..268) -> Collapses to 0.9m (25px: y=56..81) -->
+              <path d="M 190 56 C 310 56, 330 56, 454 56 L 454 81 C 330 81, 310 268, 190 268 Z" fill="#D9CBB8" fill-opacity="0.34"></path>
+
+              <!-- Live Client Dialogue (2.1m = 57px: y=272..329) -> EXPANDS to 3.4m (93px: y=86..179) -->
+              <path d="M 190 272 C 315 272, 325 86, 454 86 L 454 179 C 325 179, 315 329, 190 329 Z" fill="#1B4D3E" fill-opacity="0.16"></path>
+
+              <!-- CRM & Wrap-Up (1.5m = 41px: y=333..374) -> Compresses cleanly to Auto-CRM pill (y=184..206) -->
+              <path d="M 190 333 C 315 333, 330 184, 454 184 L 454 206 C 330 206, 315 374, 190 374 Z" fill="#58469A" fill-opacity="0.18"></path>
+
+              <!-- LEFT STACKED BLOCKS (Legacy 11.4m) -->
+              <!-- Swivel + Policy Checks = 7.8m -->
+              <rect x="26" y="56" width="164" height="112" rx="10" fill="#CFC7B8"></rect>
+              <text x="108" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#2A302D">System Swivel</text>
+              <text x="108" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="#18211D" font-family="JetBrains Mono, Consolas, monospace">4.2m</text>
+
+              <rect x="26" y="172" width="164" height="96" rx="10" fill="#DA9B56"></rect>
+              <text x="108" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Policy Lookups</text>
+              <text x="108" y="234" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace">3.6m</text>
+
+              <rect x="26" y="272" width="164" height="57" rx="10" fill="#1B4D3E"></rect>
+              <text x="108" y="297" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Client Advice</text>
+              <text x="108" y="315" text-anchor="middle" font-size="14" font-weight="800" fill="#C9E9D7" font-family="JetBrains Mono, Consolas, monospace">2.1m</text>
+
+              <rect x="26" y="333" width="164" height="41" rx="10" fill="#6A59AE"></rect>
+              <text x="108" y="358" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">CRM Wrap · 1.5m</text>
+
+              <!-- RIGHT STACKED BLOCKS (Co-Pilot 4.8m + 6.6m Reclaimed Capacity Zone) -->
+              <rect x="454" y="56" width="164" height="25" rx="7" fill="#DA9B56"></rect>
+              <text x="536" y="72.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Auto-Check · 0.9m</text>
+
+              <rect x="454" y="86" width="164" height="93" rx="11" fill="#1B4D3E"></rect>
+              <text x="536" y="123" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">High-Touch Advice</text>
+              <text x="536" y="146" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace">3.4m</text>
+              <text x="536" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A6E4C2">▲ +62% more dialogue</text>
+
+              <rect x="454" y="184" width="164" height="22" rx="6" fill="#6A59AE"></rect>
+              <text x="536" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Auto-CRM · 0.5m</text>
+
+              <!-- Reclaimed Capacity Void Highlight -->
+              <rect x="454" y="216" width="164" height="158" rx="14" fill="#F2F8F4" stroke="#B6D7C5" stroke-width="1.6" stroke-dasharray="5 4"></rect>
+              <text x="536" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#185A43">RECLAIMED CAPACITY</text>
+              <text x="536" y="308" text-anchor="middle" font-size="26" font-weight="800" fill="#1B4D3E" font-family="JetBrains Mono, Consolas, monospace">6.6 min</text>
+              <text x="536" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="#4C5751">saved every call</text>
+              <text x="536" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#185A43">+2.4 clients / rep / day</text>
+
+              <!-- Center Ribbon Callout Pills -->
+              <rect x="262" y="100" width="120" height="26" rx="13" fill="#FFFFFF" stroke="#E4DFD4" stroke-width="1.2"></rect>
+              <text x="322" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B4631A">Friction −88%</text>
+
+              <rect x="256" y="198" width="132" height="28" rx="14" fill="#1B4D3E"></rect>
+              <text x="322" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Advice Time +62%</text>
+            </g>
+<rect x="601" y="673.16" width="629.63" height="66.31" rx="14" ry="14" fill="#faf8f3" stroke="#e4dfd4" stroke-width="1"/>
+<text x="618" y="701.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" fill="#18211d">Why reps love it:</text>
+<text x="728.09" y="701.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4c5751">Co-Pilot eliminates 6.9 minutes of cross-tab searching so advisors spend</text>
+<text x="1161.59" y="701.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" fill="#18211d">71% of</text>
+<text x="618" y="720.35" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" fill="#18211d">the call</text>
+<text x="667.52" y="720.35" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4c5751">focused on the client instead of chasing policy PDFs.</text>
+<rect x="1279.63" y="192.16" width="582.38" height="570.31" rx="22" ry="22" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="1306.63" y="237.44" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.285px" fill="#18211d">12-Week Pilot Proof Curve</text>
+<text x="1306.63" y="259.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4c5751">Speed &amp; client satisfaction improved simultaneously</text>
+<rect x="1735.63" y="217.16" width="99.38" height="28" rx="14" ry="14" fill="#f1eefa" stroke="#d9d1ef" stroke-width="1"/>
+<text x="1748.63" y="235.64" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#58469a">35 Pilot Reps</text>
+<g transform="translate(1306.63, 277.16) scale(0.98, 1)">
+              <defs>
+                <linearGradient id="emb6_npsFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1B4D3E" stop-opacity="0.16"></stop>
+                  <stop offset="100%" stop-color="#1B4D3E" stop-opacity="0.01"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Legend -->
+              <g font-size="12.5" font-weight="600" fill="#4C5751">
+                <line x1="20" y1="18" x2="42" y2="18" stroke="#1B4D3E" stroke-width="3.2" stroke-linecap="round"></line>
+                <text x="50" y="22">Private Client NPS (Right Axis)</text>
+                <line x1="274" y1="18" x2="296" y2="18" stroke="#58469A" stroke-width="3.2" stroke-dasharray="5 4" stroke-linecap="round"></line>
+                <text x="304" y="22">Avg Handle Time (Left Axis)</text>
+              </g>
+
+              <!-- Horizontal Gridlines (y=58 to y=322) -->
+              <g stroke="#ECE7DC" stroke-width="1.2">
+                <line x1="56" y1="58" x2="486" y2="58"></line>
+                <line x1="56" y1="124" x2="486" y2="124"></line>
+                <line x1="56" y1="190" x2="486" y2="190"></line>
+                <line x1="56" y1="256" x2="486" y2="256"></line>
+                <line x1="56" y1="322" x2="486" y2="322"></line>
+              </g>
+
+              <!-- Left Y-Axis (Handle Time: 12m -> 4m) -->
+              <g fill="#58469A" font-size="11.5" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" text-anchor="end">
+                <text x="48" y="62">12m</text>
+                <text x="48" y="128">10m</text>
+                <text x="48" y="194">8m</text>
+                <text x="48" y="260">6m</text>
+                <text x="48" y="326">4m</text>
+              </g>
+
+              <!-- Right Y-Axis (NPS: 95 -> 65) -->
+              <g fill="#1B4D3E" font-size="11.5" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" text-anchor="start">
+                <text x="494" y="62">95</text>
+                <text x="494" y="128">87</text>
+                <text x="494" y="194">80</text>
+                <text x="494" y="260">72</text>
+                <text x="494" y="326">65</text>
+              </g>
+
+              <!-- Vertical Milestone Marker: Week 4 Policy §4.2 Auto-Trace Launch -->
+              <line x1="176" y1="58" x2="176" y2="322" stroke="#C8A27A" stroke-width="1.4" stroke-dasharray="4 4"></line>
+              <rect x="114" y="38" width="124" height="20" rx="10" fill="#FCF1E3" stroke="#EBC89B"></rect>
+              <text x="176" y="51.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B4631A">Wk 4: Co-Pilot Live</text>
+
+              <!-- NPS Area & Curve (72 -> 91; y=256 -> y=90) -->
+              <path d="M 64 256 C 110 254, 145 246, 176 232 C 230 202, 285 156, 348 122 C 400 100, 442 94, 478 90 L 478 322 L 64 322 Z" fill="url(#emb6_npsFill)"></path>
+              <path d="M 64 256 C 110 254, 145 246, 176 232 C 230 202, 285 156, 348 122 C 400 100, 442 94, 478 90" fill="none" stroke="#1B4D3E" stroke-width="3.2" stroke-linecap="round"></path>
+
+              <!-- Handle Time Curve (11.4m -> 4.8m; y=78 -> y=296) -->
+              <path d="M 64 78 C 110 80, 148 86, 176 106 C 232 152, 288 228, 352 268 C 402 288, 442 294, 478 296" fill="none" stroke="#58469A" stroke-width="3.2" stroke-dasharray="6 4" stroke-linecap="round"></path>
+
+              <!-- Start & End Nodes + Crisp Callout Badges -->
+              <circle cx="64" cy="78" r="5.5" fill="#FFFFFF" stroke="#58469A" stroke-width="3"></circle>
+              <text x="74" y="72" font-size="11.5" font-weight="700" fill="#58469A" font-family="JetBrains Mono, Consolas, monospace">11.4m</text>
+              <circle cx="478" cy="296" r="6" fill="#58469A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+
+              <circle cx="64" cy="256" r="5.5" fill="#FFFFFF" stroke="#1B4D3E" stroke-width="3"></circle>
+              <text x="74" y="274" font-size="11.5" font-weight="700" fill="#1B4D3E" font-family="JetBrains Mono, Consolas, monospace">NPS 72</text>
+              <circle cx="478" cy="90" r="6" fill="#1B4D3E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+
+              <!-- End Callout Pills -->
+              <rect x="372" y="64" width="96" height="24" rx="12" fill="#1B4D3E"></rect>
+              <text x="420" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace">NPS 91 (+19)</text>
+
+              <rect x="366" y="256" width="102" height="24" rx="12" fill="#58469A"></rect>
+              <text x="417" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" font-family="JetBrains Mono, Consolas, monospace">4.8m (−58%)</text>
+
+              <!-- X-Axis Weeks -->
+              <g fill="#7B857F" font-size="11.5" font-family="JetBrains Mono, Consolas, monospace" text-anchor="middle">
+                <text x="64" y="346">Wk 1</text>
+                <text x="176" y="346" font-weight="700" fill="#B4631A">Wk 4</text>
+                <text x="276" y="346">Wk 7</text>
+                <text x="378" y="346">Wk 10</text>
+                <text x="478" y="346" font-weight="700" fill="#18211D">Wk 12</text>
+              </g>
+
+              <!-- Bottom subtle zero-error proof bar -->
+              <rect x="56" y="358" width="430" height="22" rx="11" fill="#F2F8F4" stroke="#C4DDD0"></rect>
+              <text x="271" y="372.5" text-anchor="middle" font-size="11" font-weight="700" fill="#185A43">✓ 100% Human-Approved Execution across all 12 weeks (0 compliance incidents)</text>
+            </g>
+<rect x="1306.63" y="673.16" width="528.38" height="66.31" rx="14" ry="14" fill="#faf8f3" stroke="#e4dfd4" stroke-width="1"/>
+<text x="1323.63" y="701.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" fill="#18211d">Sustained adoption:</text>
+<text x="1454.31" y="701.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4c5751">Handle time stabilized below</text>
+<text x="1629.98" y="701.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" fill="#18211d">5.0 min</text>
+<text x="1680.97" y="701.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4c5751">by Week 8 with</text>
+<text x="1775.67" y="701.20" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" fill="#18211d">94%</text>
+<text x="1323.63" y="720.35" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="700" fill="#18211d">daily rep adoption</text>
+<text x="1444.08" y="720.35" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4c5751">and zero spike in compliance escalations.</text>
+<rect x="574" y="780" width="1288" height="224" rx="22" ry="22" fill="#ffffff" stroke="#e4dfd4" stroke-width="1" filter="url(#card-shadow)"/>
+<text x="601" y="818.94" font-family="'Segoe UI', Arial, sans-serif" font-size="17.50" font-weight="700" letter-spacing="-0.2625px" fill="#18211d">2026 Controlled Scale Roadmap</text>
+<text x="867.14" y="817.54" font-family="'Segoe UI', Arial, sans-serif" font-size="13.50" font-weight="400" fill="#4c5751">Three gated waves — each inheriting the same Read-Only + HITL governance spine</text>
+<text x="1650.27" y="816.42" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1b4d3e">35 → 180 Private Client Reps</text>
+<rect x="601" y="866.50" width="396.66" height="116.50" rx="15" ry="15" fill="#f4faf6" stroke="#c4ddd0" stroke-width="1"/>
+<rect x="618" y="881.50" width="74.91" height="20" rx="10" ry="10" fill="#1b4d3e"/>
+<text x="627" y="895.42" font-family="Consolas, monospace" font-size="11.50" font-weight="700" fill="#ffffff">Q1 · LIVE</text>
+<text x="879.48" y="895.42" font-family="Consolas, monospace" font-size="11.50" font-weight="600" fill="#7b857f">35 Reps · Proven</text>
+<text x="618" y="923.10" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#18211d">International Wires &amp; Travel Guardrails</text>
+<text x="618" y="945.98" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4c5751">Voice biometrics, OFAC/IBAN screening, Policy §4.2 staging, and</text>
+<text x="618" y="963.23" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4c5751">one-click client confirmations.</text>
+<g transform="translate(1000.66, 916.75) scale(0.67, 0.67)" fill="none" stroke="#8C948E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></g>
+<rect x="1019.66" y="866.50" width="396.67" height="116.50" rx="15" ry="15" fill="#f8f6fc" stroke="#d9d1ef" stroke-width="1"/>
+<rect x="1036.66" y="881.50" width="100.20" height="20" rx="10" ry="10" fill="#58469a"/>
+<text x="1045.66" y="895.42" font-family="Consolas, monospace" font-size="11.50" font-weight="700" fill="#ffffff">Q2 · FUND NOW</text>
+<text x="1279.19" y="895.42" font-family="Consolas, monospace" font-size="11.50" font-weight="600" fill="#7b857f">95 Reps · +$1.6M/yr</text>
+<text x="1036.66" y="923.10" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#18211d">529 → Roth Rollovers &amp; Tax-Loss Harvest</text>
+<text x="1036.66" y="945.98" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4c5751">Automated SECURE 2.0 tenure checks, wash-sale cross-account</text>
+<text x="1036.66" y="963.23" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4c5751">scans, and pre-call portfolio briefs.</text>
+<g transform="translate(1419.33, 916.75) scale(0.67, 0.67)" fill="none" stroke="#8C948E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></g>
+<rect x="1438.33" y="866.50" width="396.66" height="116.50" rx="15" ry="15" fill="#faf8f3" stroke="#e4dfd4" stroke-width="1"/>
+<rect x="1455.33" y="881.50" width="100.20" height="20" rx="10" ry="10" fill="#5b645e"/>
+<text x="1464.33" y="895.42" font-family="Consolas, monospace" font-size="11.50" font-weight="700" fill="#ffffff">Q3–Q4 · SCALE</text>
+<text x="1697.84" y="895.42" font-family="Consolas, monospace" font-size="11.50" font-weight="600" fill="#7b857f">180 Reps · $3.4M/yr</text>
+<text x="1455.33" y="923.10" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#18211d">Full Enterprise Private Client Desk</text>
+<text x="1455.33" y="945.98" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4c5751">Fixed-income ladder workflows, bi-directional CRM sync, and</text>
+<text x="1455.33" y="963.23" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#4c5751">automated FINRA 4511 audit packs.</text>
+<text x="62" y="1042.48" font-family="'Segoe UI', Arial, sans-serif" font-size="12.50" font-weight="400" fill="#7b857f">Source: Alder &amp; Cove Private Client Operations Pilot Telemetry (Sep–Nov 2026 · N = 1,420 consultations · Audit Policy Engine v4.12)</text>
+<text x="1555.59" y="1041.92" font-family="Consolas, monospace" font-size="12.50" font-weight="400" fill="#7b857f">CONFIDENTIAL · BOARD STEERING COMMITTEE · 04</text></g>
 <g id="overlays"></g>
 </svg>
