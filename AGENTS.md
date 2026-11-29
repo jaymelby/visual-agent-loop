@@ -29,7 +29,7 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe test_prototype.py
 ```
-Expected result: `PROTOTYPE_TESTS_PASSED: 9 interactive journeys verified, 0 layout overflows, 0 console errors!`
+Expected result: `PROTOTYPE_TESTS_PASSED: 12 interactive journeys verified, 0 layout overflows, 0 console errors!`
 
 ---
 
@@ -51,12 +51,12 @@ Expected result: `PROTOTYPE_TESTS_PASSED: 9 interactive journeys verified, 0 lay
 | File / Folder | Role |
 | :--- | :--- |
 | `render_turn.py` | Headless Edge UI screenshot & DOM audit harness (`1440×900 @ 2× DPR` default) |
-| `test_prototype.py` | Automated Playwright click-path & layout-overflow suite (9 journeys) |
+| `test_prototype.py` | Automated Playwright click-path, inline-edit, drag-and-drop & layout-overflow suite (12 journeys) |
 | `setup.ps1` | Windows Application Control-safe `.venv` + Playwright bootstrapper |
 | `requirements.txt` | Pinned Python dependencies (`playwright`, `greenlet`) |
 | `AGENT_SPEC.md` | 6-turn visual UI design loop specification & aesthetic guidelines |
 | `PROTOTYPE_PLAYBOOK.md` | 5-step process to promote a polished static UI into a clickable HTML prototype |
-| `ui.html` | Current single-file interactive prototype (supports `?state=default\|approved\|escalate\|next-client`) |
+| `ui.html` | Current single-file interactive prototype + Customize Mode (inline editing, drag-and-drop widget builder, 8-widget palette, 50/50 grid, `Export HTML`; supports `?state=default\|approved\|escalate\|next-client`, `?edit=1`, `?palette=1`) |
 | `ui_static_baseline.html` | Frozen Turn 6 static visual baseline |
 | `canvas.html` | Figma-style interactive pan/zoom storyboard linking `renders/states/*.png` |
 | `templates/architecture_diagram.html` | Reusable `1600×900` Executive Architecture & Agentic HITL Governance diagram template |

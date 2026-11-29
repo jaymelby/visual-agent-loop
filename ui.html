@@ -384,13 +384,41 @@
       transition: width 0.35s ease;
     }
 
-    /* Center Client Canvas */
+    /* Center Client Canvas (2-column CSS Grid supporting Full & Half-Width 50/50 Widgets!) */
     .center-canvas {
       padding: 15px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: min-content;
+      align-content: start;
+      gap: 11px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    .center-canvas::-webkit-scrollbar { width: 5px; }
+    .center-canvas::-webkit-scrollbar-thumb { background: #D7D1C6; border-radius: 5px; }
+
+    /* Widget Slot Wrapper */
+    .widget-slot {
+      position: relative;
+      grid-column: 1 / -1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      overflow: hidden;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .widget-slot.span-half {
+      grid-column: span 1;
+    }
+    .widget-slot > .card,
+    .widget-slot > .kpi-grid {
+      height: 100%;
+    }
+    .widget-slot.is-dragging-source {
+      opacity: 0.28;
+    }
+    .kpi-card.is-dragging-source {
+      opacity: 0.30;
     }
 
     .card {
@@ -1067,6 +1095,286 @@
       color: #FFFFFF;
     }
     .et-btn-done:hover { background: #1E7452; }
+    .et-btn-palette {
+      background: rgba(139, 118, 224, 0.26);
+      border-color: rgba(178, 162, 245, 0.45);
+      color: #EFEAFF;
+    }
+    .et-btn-palette:hover, .et-btn-palette.open {
+      background: #58469A;
+      border-color: #7966BE;
+      color: #FFFFFF;
+    }
+
+    /* ========================================
+       TIER 2: DRAG & DROP WIDGET BUILDER CHROME
+       ======================================== */
+    body.edit-text-mode .center-canvas { padding-top: 19px; padding-bottom: 68px; }
+    body.edit-text-mode .copilot-scroll { padding-top: 14px; padding-bottom: 62px; }
+
+    .widget-controls {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 22;
+      display: none;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(25, 33, 30, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 14px rgba(15, 24, 20, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    body.edit-text-mode .widget-controls {
+      display: inline-flex;
+    }
+    body.edit-text-mode .widget-slot:hover > .widget-controls,
+    body.edit-text-mode .widget-slot:focus-within > .widget-controls {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(-1px);
+    }
+    body.edit-text-mode .widget-slot::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: calc(var(--radius-lg) + 1px);
+      border: 1px dashed rgba(88, 70, 154, 0.18);
+      pointer-events: none;
+      transition: border-color 0.14s ease;
+    }
+    body.edit-text-mode .widget-slot:hover::after {
+      border-color: rgba(88, 70, 154, 0.52);
+    }
+    .wc-btn {
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: rgba(246, 244, 238, 0.88);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .wc-btn:hover { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+    .wc-btn.w-drag-handle { cursor: grab; color: #DDD4FF; padding: 0 7px; }
+    .wc-btn.w-drag-handle:active { cursor: grabbing; }
+    .wc-btn.w-del-btn:hover { background: rgba(182, 73, 55, 0.75); color: #FFFFFF; }
+
+    /* Mini drag handle on KPI tiles in Customize Mode */
+    .kpi-drag-handle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      color: var(--accent-ai);
+      cursor: grab;
+      flex-shrink: 0;
+      margin-right: 2px;
+    }
+    body.edit-text-mode .kpi-drag-handle { display: inline-flex; }
+    .kpi-drag-handle:hover { background: var(--accent-ai-soft); }
+    .kpi-card.kpi-drop-target { outline: 2px solid var(--accent-ai); outline-offset: -2px; }
+
+    /* Left-Docked Slide-Out Widget Palette (keeps Center & Co-Pilot 100% visible as drop targets!) */
+    .widget-palette {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      bottom: 30px;
+      width: 266px;
+      background: #FAF8F3;
+      border-right: 1px solid var(--border-strong);
+      box-shadow: 10px 0 34px rgba(20, 32, 27, 0.14);
+      z-index: 44;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-105%);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .widget-palette.open {
+      transform: translateX(0);
+    }
+    .palette-head {
+      padding: 13px 14px 11px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .palette-title { font-size: 13px; font-weight: 700; color: var(--brand-spruce); }
+    .palette-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+    .palette-close {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas); color: var(--text-secondary); cursor: pointer; font-size: 11px;
+    }
+    .palette-close:hover { background: #FFFFFF; color: var(--text-primary); }
+    .palette-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .palette-scroll > * { flex-shrink: 0; }
+    .palette-cat {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding-left: 2px;
+    }
+    .palette-list { display: flex; flex-direction: column; gap: 6px; }
+    .palette-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 2px rgba(27, 40, 34, 0.04);
+      cursor: grab;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+    .palette-item:hover {
+      border-color: var(--accent-ai);
+      background: #FDFCFF;
+      box-shadow: 0 3px 10px rgba(88, 70, 154, 0.10);
+      transform: translateY(-1px);
+    }
+    .palette-item:active { cursor: grabbing; }
+    .palette-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: grid; place-items: center; flex-shrink: 0;
+      background: var(--brand-sage-bg); color: var(--brand-spruce);
+    }
+    .palette-icon.ai { background: var(--accent-ai-soft); color: var(--accent-ai); }
+    .palette-icon.amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+    .palette-item-name { font-size: 12px; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
+    .palette-item-desc { font-size: 10.5px; color: var(--text-muted); line-height: 1.3; margin-top: 1px; }
+    .palette-plus {
+      margin-left: auto; font-size: 13px; font-weight: 700; color: var(--text-muted);
+      padding-left: 4px;
+    }
+    .palette-item:hover .palette-plus { color: var(--accent-ai); }
+
+    /* Live Drag Ghost & Magnetic Insertion Line */
+    .drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 95;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--accent-ai);
+      border-radius: 12px;
+      padding: 9px 14px;
+      box-shadow: 0 18px 42px rgba(20, 32, 27, 0.22), 0 4px 12px rgba(88, 70, 154, 0.16);
+      display: none;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transform: rotate(1deg);
+      max-width: 280px;
+    }
+    .drag-ghost.visible { display: flex; }
+    .drop-indicator {
+      position: fixed;
+      pointer-events: none;
+      z-index: 85;
+      height: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #58469A 0%, #1B4D3E 100%);
+      box-shadow: 0 0 0 3px rgba(88, 70, 154, 0.18);
+      display: none;
+    }
+    .drop-indicator::before, .drop-indicator::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #58469A;
+      border: 2px solid #FFFFFF;
+    }
+    .drop-indicator::before { left: -4px; }
+    .drop-indicator::after { right: -4px; background: #1B4D3E; }
+    .drop-indicator.visible { display: block; }
+    .drop-zone-active {
+      background-color: rgba(88, 70, 154, 0.045) !important;
+      box-shadow: inset 0 0 0 2px rgba(88, 70, 154, 0.28);
+    }
+
+    /* Custom Domain Widget Styles */
+    .cw-alert {
+      display: flex; align-items: flex-start; gap: 11px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
+      border-color: var(--accent-amber-border);
+      position: relative; overflow: hidden;
+    }
+    .cw-alert::before {
+      content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 3.5px; background: var(--accent-amber);
+    }
+    .cw-notes-body {
+      font-size: 12px; color: var(--text-secondary); line-height: 1.5;
+      background: var(--bg-surface-soft); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); padding: 9px 11px; margin-top: 6px;
+    }
+    .cw-donut-wrap {
+      display: flex; align-items: center; gap: 16px; margin-top: 6px;
+    }
+    .cw-donut-legend {
+      flex: 1; display: flex; flex-direction: column; gap: 6px;
+    }
+    .cw-legend-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px;
+    }
+    .cw-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .cw-timeline {
+      display: flex; flex-direction: column; gap: 8px; margin-top: 6px;
+    }
+    .cw-tl-row {
+      display: flex; align-items: flex-start; gap: 9px; font-size: 11.5px;
+    }
+    .cw-tl-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--brand-spruce);
+      margin-top: 4px; flex-shrink: 0; box-shadow: 0 0 0 3px var(--brand-sage-bg);
+    }
+    .cw-tl-dot.amber { background: var(--accent-amber); box-shadow: 0 0 0 3px var(--accent-amber-bg); }
+    .cw-tl-dot.ai { background: var(--accent-ai); box-shadow: 0 0 0 3px var(--accent-ai-soft); }
+    .cw-action-bar {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px;
+    }
+    .cw-mini-kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 9px; margin-top: 6px;
+    }
+    .cw-mini-kpi {
+      background: var(--bg-surface-soft); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); padding: 8px 10px;
+    }
   </style>
 </head>
 <body>
@@ -1098,9 +1406,9 @@
       </div>
 
       <div class="topbar-right">
-        <button class="edit-mode-btn" id="btn-edit-mode" type="button" onclick="toggleEditMode()" title="Toggle inline text editing (Ctrl+E)">
+        <button class="edit-mode-btn" id="btn-edit-mode" type="button" onclick="toggleEditMode()" title="Customize text & drag-and-drop widgets (Ctrl+E)">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-          <span id="edit-mode-label">Edit Text</span>
+          <span id="edit-mode-label">Customize</span>
           <span class="edit-dot-count" id="edit-count-badge" style="display:none;">0</span>
         </button>
         <div id="live-pill-host"></div>
@@ -1154,18 +1462,35 @@
     </footer>
   </div>
 
-  <!-- Floating Inline Text Editing Bar (0px Layout Shift) -->
-  <div class="edit-toolbar" id="edit-toolbar" role="region" aria-label="Inline text editing controls">
+  <!-- Floating Customize & Widget Builder Bar (0px Layout Shift) -->
+  <div class="edit-toolbar" id="edit-toolbar" role="region" aria-label="Customize prototype controls">
     <span class="edit-toolbar-pill">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
-      Text Edit Mode
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Customize Mode
     </span>
-    <span class="edit-toolbar-hint">Click any outlined text · Enter saves · Esc reverts</span>
+    <span class="edit-toolbar-hint">Click text to edit · Drag ⋮⋮ to arrange</span>
     <span class="edit-toolbar-sep"></span>
-    <button class="et-btn" id="btn-reset-edits" type="button" onclick="resetAllEdits()" title="Restore original copy">Reset</button>
-    <button class="et-btn" id="btn-export-html" type="button" onclick="exportEditedHtml()" title="Download standalone HTML with your edits baked in">Export HTML</button>
+    <button class="et-btn et-btn-palette" id="btn-toggle-palette" type="button" onclick="togglePalette()" title="Open drag-and-drop widget library">+ Add Widget</button>
+    <button class="et-btn" id="btn-reset-edits" type="button" onclick="resetAllEdits()" title="Restore default copy & layout">Reset</button>
+    <button class="et-btn" id="btn-export-html" type="button" onclick="exportEditedHtml()" title="Download standalone HTML with your edits & widgets baked in">Export HTML</button>
     <button class="et-btn et-btn-done" id="btn-done-edit" type="button" onclick="toggleEditMode(false)">Done</button>
   </div>
+
+  <!-- Left-Docked Slide-Out Component & Widget Palette (Center & Co-Pilot remain 100% open drop targets!) -->
+  <aside class="widget-palette" id="widget-palette" aria-label="Widget Palette">
+    <div class="palette-head">
+      <div>
+        <div class="palette-title">Widget Library</div>
+        <div class="palette-sub">Drag onto canvas or click to insert</div>
+      </div>
+      <button class="palette-close" type="button" onclick="togglePalette(false)" title="Close palette">✕</button>
+    </div>
+    <div class="palette-scroll" id="palette-list"></div>
+  </aside>
+
+  <!-- Live Pointer Drag Preview & Magnetic Drop Line -->
+  <div class="drag-ghost" id="drag-ghost"></div>
+  <div class="drop-indicator" id="drop-indicator"></div>
 
   <!-- Escalation Modal -->
   <div class="modal-backdrop" id="escalate-modal" onclick="if(event.target===this) closeModals()">
@@ -1719,12 +2044,31 @@
       callHeld: false,
       baseCompleted: 4,
       editMode: false,
+      paletteOpen: false,
       editCount: 0
     };
+
+    const LAYOUT_STATE = {
+      center: [
+        { id: 'w-hero',   type: 'client-hero',  span: 'full' },
+        { id: 'w-kpis',   type: 'kpi-strip',    span: 'full' },
+        { id: 'w-chart',  type: 'trend-chart',  span: 'full' },
+        { id: 'w-ledger', type: 'ledger-table', span: 'full' }
+      ],
+      copilot: [
+        { id: 'c-transcript', type: 'transcript-box' },
+        { id: 'c-trace',      type: 'verification-trace' },
+        { id: 'c-action',     type: 'decision-card' },
+        { id: 'c-draft',      type: 'draft-card' }
+      ]
+    };
+
+    const CUSTOM_WIDGETS = {};
 
     const STORAGE_KEY = 'alder_cove_proto_edits_v1';
     const DEFAULT_CLIENTS_SNAPSHOT = JSON.stringify(CLIENTS);
     const DEFAULT_CHROME_SNAPSHOT = JSON.stringify(CHROME_TEXT);
+    const DEFAULT_LAYOUT_SNAPSHOT = JSON.stringify(LAYOUT_STATE);
 
     function esc(str) {
       return String(str ?? '')
@@ -1744,6 +2088,404 @@
     function edAttr(path, multiline = false) {
       const ce = APP_STATE.editMode ? ' contenteditable="true" spellcheck="false"' : '';
       return `data-edit-path="${path}" data-multiline="${multiline ? '1' : '0'}"${ce}`;
+    }
+
+    // =========================================================================
+    // 1B. WIDGET REGISTRY & 8 READY-TO-DROP DOMAIN WIDGETS (TIER 2)
+    // =========================================================================
+    const PALETTE_DEFS = [
+      {
+        type: 'custom-kpi-strip',
+        name: 'KPI Metric Strip',
+        desc: '2 customizable tabular metric tiles',
+        category: 'Financial & Data',
+        defaultZone: 'center',
+        defaultSpan: 'full',
+        iconTone: '',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>',
+        createData: () => ({
+          title: 'Key Desk Metrics',
+          items: [
+            { label: 'Tax Alpha Banked', tag: 'YTD 2026', val: '+$14,200', note: 'Wash-sale compliant', accent: 'sage' },
+            { label: 'Next Liquidity Event', tag: 'ESTIMATED', val: '$185,000', note: 'Q1 2027 T-Bill ladder', accent: '' }
+          ]
+        })
+      },
+      {
+        type: 'custom-policy-alert',
+        name: 'Policy & Risk Alert',
+        desc: 'Amber compliance callout banner',
+        category: 'Financial & Data',
+        defaultZone: 'center',
+        defaultSpan: 'full',
+        iconTone: 'amber',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>',
+        createData: () => ({
+          badge: 'Policy §4.2 Advisory',
+          title: 'International Travel & Wire Window Verified',
+          body: 'Client passport itinerary and prior EU escrow counterparty match active desk authority (< $50k). Same-day SWIFT cutoff remains 4:00 PM ET.'
+        })
+      },
+      {
+        type: 'custom-donut',
+        name: 'Portfolio Allocation',
+        desc: 'SVG donut chart + 4 sleeve rows',
+        category: 'Financial & Data',
+        defaultZone: 'center',
+        defaultSpan: 'half',
+        iconTone: '',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>',
+        createData: () => ({
+          title: 'Household Asset Allocation',
+          subtitle: '4 linked sleeves · Rebalanced Q4',
+          centerVal: '$2.48M',
+          centerSub: 'Total AUM',
+          slices: [
+            { label: 'Core Equities', val: '48% · $1.19M', color: '#1B4D3E' },
+            { label: 'Municipal Bonds', val: '26% · $646k', color: '#58469A' },
+            { label: 'Cash & T-Bills', val: '18% · $447k', color: '#B4631A' },
+            { label: 'Private Alts', val: '8% · $198k', color: '#7B857F' }
+          ]
+        })
+      },
+      {
+        type: 'custom-timeline',
+        name: 'Audit Activity Timeline',
+        desc: 'Chronological case milestone rail',
+        category: 'Financial & Data',
+        defaultZone: 'center',
+        defaultSpan: 'half',
+        iconTone: '',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M11 6h9M11 12h9M11 18h6"/></svg>',
+        createData: () => ({
+          title: 'Case Audit Timeline',
+          badge: 'Synced',
+          events: [
+            { time: '2:14 PM', title: 'SWIFT wire queued for review', meta: 'Geo-velocity rule · Lisbon IP', tone: 'amber' },
+            { time: '2:16 PM', title: 'Voice biometrics verified (99.4%)', meta: 'Passive caller match · KYC clear', tone: 'sage' },
+            { time: '2:18 PM', title: 'Co-Pilot staged release dossier', meta: 'Policy §4.2 signed & ready', tone: 'ai' }
+          ]
+        })
+      },
+      {
+        type: 'custom-checklist',
+        name: 'AI Verification Checklist',
+        desc: 'Pass/warn compliance check card',
+        category: 'Agentic & HITL',
+        defaultZone: 'copilot',
+        defaultSpan: 'half',
+        iconTone: 'ai',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        createData: () => ({
+          title: 'Custom Compliance Checks',
+          time: '0.6s total',
+          items: [
+            { label: 'Beneficiary Ownership Match', meta: 'Verified ✓', warn: false },
+            { label: 'Dual-Custody Limit Check', meta: '< $50k OK', warn: false },
+            { label: 'Tax-Lot Impact Confirmation', meta: 'Review', warn: true }
+          ]
+        })
+      },
+      {
+        type: 'custom-hitl-card',
+        name: 'HITL Approval Card',
+        desc: 'Interactive approve / escalate block',
+        category: 'Agentic & HITL',
+        defaultZone: 'copilot',
+        defaultSpan: 'half',
+        iconTone: 'ai',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>',
+        createData: () => ({
+          eyebrow: 'Co-Pilot Action · Requires Sign-Off',
+          title: 'Approve Institutional FX Lock',
+          riskPill: '0 bps Spread',
+          kv: [
+            { k: 'Currency Pair', v: 'EUR / USD' },
+            { k: 'Locked Spot', v: '1.0842' },
+            { k: 'Notional Value', v: '$42,500.00' },
+            { k: 'Hold Window', v: '15 Min Lock' }
+          ],
+          note: 'Institutional desk co-signed spot rate saving ~$340 vs. retail wire desk conversion.',
+          cta: 'Confirm FX Lock',
+          approved: false
+        })
+      },
+      {
+        type: 'custom-notes',
+        name: 'Advisor Call Notes',
+        desc: 'Editable warm scratchpad & tags',
+        category: 'Agentic & HITL',
+        defaultZone: 'center',
+        defaultSpan: 'half',
+        iconTone: '',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+        createData: () => ({
+          title: 'Advisor Call Scratchpad',
+          tag: 'CRM Synced',
+          body: 'Client confirmed Alfama flat closing at 10 AM Lisbon time tomorrow. Follow up with advisor J. Morales on Q1 T-Bill reinvestment ladder once escrow settles.'
+        })
+      },
+      {
+        type: 'custom-action-bar',
+        name: 'Quick Action Pill Bar',
+        desc: 'Customizable desk shortcut pills',
+        category: 'Agentic & HITL',
+        defaultZone: 'center',
+        defaultSpan: 'full',
+        iconTone: 'ai',
+        icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/></svg>',
+        createData: () => ({
+          title: 'One-Click Desk Shortcuts',
+          subtitle: 'Trigger verified workflows',
+          actions: [
+            { label: '✦ Send SWIFT Receipt', toast: 'Queued SWIFT MT103 receipt to client email' },
+            { label: '✦ Copy Tax-Lot CSV', toast: 'Copied tax-lot summary CSV to clipboard' },
+            { label: '✦ Ping Lead Advisor', toast: 'Sent live status summary to lead advisor' }
+          ]
+        })
+      }
+    ];
+
+    const WIDGET_LABELS = {
+      'client-hero': 'Client Profile Hero',
+      'kpi-strip': 'KPI Metrics Row',
+      'trend-chart': 'Liquidity Trend Chart',
+      'ledger-table': 'Account Activity Ledger',
+      'transcript-box': 'Live Call Transcript',
+      'verification-trace': 'Verification Trace',
+      'decision-card': 'Proposed Action Card',
+      'draft-card': 'Auto-Drafted Confirmation'
+    };
+    PALETTE_DEFS.forEach(d => { WIDGET_LABELS[d.type] = d.name; });
+
+    function getPaletteDef(type) {
+      return PALETTE_DEFS.find(d => d.type === type);
+    }
+
+    function createCustomWidgetInstance(type, spanOverride) {
+      const def = getPaletteDef(type);
+      if (!def) return null;
+      const id = 'cw-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+      CUSTOM_WIDGETS[id] = def.createData();
+      return { id, type, span: spanOverride || def.defaultSpan || 'full' };
+    }
+
+    function toggleCustomHitlApprove(id) {
+      const w = CUSTOM_WIDGETS[id];
+      if (!w) return;
+      w.approved = !w.approved;
+      saveEditsToStorage();
+      renderAll();
+      showToast(w.approved ? `${w.title} · Confirmed` : 'Reverted action status');
+    }
+
+    function renderCustomWidgetBody(id, type) {
+      const d = CUSTOM_WIDGETS[id];
+      if (!d) return '';
+      const p = `widgets.${id}`;
+
+      if (type === 'custom-kpi-strip') {
+        return `
+          <div class="card" style="padding:11px 14px;">
+            <div class="card-head">
+              <div class="card-title" ${edAttr(`${p}.title`)}>${esc(d.title)}</div>
+              <span class="status-pill pill-info">Custom KPIs</span>
+            </div>
+            <div class="cw-mini-kpis">
+              ${d.items.map((it, i) => `
+                <div class="cw-mini-kpi">
+                  <div class="kpi-top">
+                    <span ${edAttr(`${p}.items.${i}.label`)}>${esc(it.label)}</span>
+                    <span class="mono" ${edAttr(`${p}.items.${i}.tag`)}>${esc(it.tag)}</span>
+                  </div>
+                  <div class="kpi-val tabular" style="font-size:18px;${it.accent === 'sage' ? 'color:var(--brand-spruce);' : ''}" ${edAttr(`${p}.items.${i}.val`)}>${esc(it.val)}</div>
+                  <div class="kpi-foot" style="margin-top:3px;"><span class="${it.accent === 'sage' ? 'delta-pos' : ''}" ${edAttr(`${p}.items.${i}.note`)}>${esc(it.note)}</span></div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (type === 'custom-policy-alert') {
+        return `
+          <div class="card cw-alert" style="padding:12px 15px 12px 17px;">
+            <span class="tx-icon tx-icon-amber" style="margin-top:1px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+            </span>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="card-title" ${edAttr(`${p}.title`)}>${esc(d.title)}</span>
+                <span class="status-pill pill-hold" ${edAttr(`${p}.badge`)}>${esc(d.badge)}</span>
+              </div>
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;" ${edAttr(`${p}.body`, true)}>${esc(d.body)}</div>
+            </div>
+          </div>`;
+      }
+
+      if (type === 'custom-donut') {
+        return `
+          <div class="card" style="padding:12px 14px;">
+            <div class="card-head">
+              <div>
+                <div class="card-title" ${edAttr(`${p}.title`)}>${esc(d.title)}</div>
+                <div class="card-subtitle" ${edAttr(`${p}.subtitle`)}>${esc(d.subtitle)}</div>
+              </div>
+            </div>
+            <div class="cw-donut-wrap">
+              <svg width="88" height="88" viewBox="0 0 100 100" style="flex-shrink:0;">
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#EDE9DF" stroke-width="14"/>
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#1B4D3E" stroke-width="14" stroke-dasharray="108.5 226.2" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#58469A" stroke-width="14" stroke-dasharray="58.8 226.2" stroke-dashoffset="-108.5" transform="rotate(-90 50 50)"/>
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#B4631A" stroke-width="14" stroke-dasharray="40.7 226.2" stroke-dashoffset="-167.3" transform="rotate(-90 50 50)"/>
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#7B857F" stroke-width="14" stroke-dasharray="18.2 226.2" stroke-dashoffset="-208.0" transform="rotate(-90 50 50)"/>
+                <text x="50" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#1E2522">${esc(d.centerVal)}</text>
+                <text x="50" y="61" text-anchor="middle" font-size="8.5" font-weight="600" fill="#7B857F">${esc(d.centerSub)}</text>
+              </svg>
+              <div class="cw-donut-legend">
+                ${d.slices.map((sl, i) => `
+                  <div class="cw-legend-row">
+                    <span style="display:inline-flex;align-items:center;gap:6px;color:var(--text-primary);font-weight:500;">
+                      <span class="cw-dot" style="background:${sl.color};"></span>
+                      <span ${edAttr(`${p}.slices.${i}.label`)}>${esc(sl.label)}</span>
+                    </span>
+                    <span class="mono" style="font-size:11px;color:var(--text-secondary);" ${edAttr(`${p}.slices.${i}.val`)}>${esc(sl.val)}</span>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if (type === 'custom-timeline') {
+        return `
+          <div class="card" style="padding:12px 14px;">
+            <div class="card-head">
+              <div class="card-title" ${edAttr(`${p}.title`)}>${esc(d.title)}</div>
+              <span class="status-pill pill-settled" ${edAttr(`${p}.badge`)}>${esc(d.badge)}</span>
+            </div>
+            <div class="cw-timeline">
+              ${d.events.map((ev, i) => `
+                <div class="cw-tl-row">
+                  <span class="cw-tl-dot ${ev.tone || ''}"></span>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;justify-content:space-between;gap:8px;">
+                      <span style="font-weight:600;color:var(--text-primary);" ${edAttr(`${p}.events.${i}.title`)}>${esc(ev.title)}</span>
+                      <span class="mono" style="font-size:10.5px;color:var(--text-muted);white-space:nowrap;" ${edAttr(`${p}.events.${i}.time`)}>${esc(ev.time)}</span>
+                    </div>
+                    <div style="font-size:10.5px;color:var(--text-muted);" ${edAttr(`${p}.events.${i}.meta`)}>${esc(ev.meta)}</div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (type === 'custom-checklist') {
+        return `
+          <div class="trace-card">
+            <div class="trace-header">
+              <span ${edAttr(`${p}.title`)}>${esc(d.title)}</span>
+              <span class="mono" style="color:var(--brand-sage-text);text-transform:none;letter-spacing:0;" ${edAttr(`${p}.time`)}>${esc(d.time)}</span>
+            </div>
+            <div class="trace-list">
+              ${d.items.map((ch, i) => `
+                <div class="trace-row">
+                  <span class="trace-left">
+                    <span class="check-circle ${ch.warn ? 'warn' : ''}">${ch.warn ? '!' : '✓'}</span>
+                    <span ${edAttr(`${p}.items.${i}.label`)}>${esc(ch.label)}</span>
+                  </span>
+                  <span class="trace-meta" style="${ch.warn ? 'color:var(--accent-amber);font-weight:600;' : ''}" ${edAttr(`${p}.items.${i}.meta`)}>${esc(ch.meta)}</span>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (type === 'custom-hitl-card') {
+        return `
+          <div class="${d.approved ? 'approved-card' : 'action-card'}">
+            <div class="action-head">
+              <div>
+                <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${d.approved ? 'var(--brand-sage-text)' : 'var(--accent-ai)'};" ${edAttr(`${p}.eyebrow`)}>${esc(d.approved ? 'Approved & Logged' : d.eyebrow)}</div>
+                <div class="action-title" ${edAttr(`${p}.title`)}>${esc(d.title)}</div>
+              </div>
+              <span class="risk-pill" ${edAttr(`${p}.riskPill`)}>${esc(d.riskPill)}</span>
+            </div>
+            <div class="action-kv">
+              ${d.kv.map((kv, i) => `<div><div class="kv-label" ${edAttr(`${p}.kv.${i}.k`)}>${esc(kv.k)}</div><div class="kv-val mono" ${edAttr(`${p}.kv.${i}.v`)}>${esc(kv.v)}</div></div>`).join('')}
+            </div>
+            <div class="policy-note"><span ${edAttr(`${p}.note`, true)}>${esc(d.note)}</span></div>
+            <div class="btn-row">
+              <button class="btn ${d.approved ? 'btn-secondary' : 'btn-primary'}" type="button" onclick="if(!APP_STATE.editMode) toggleCustomHitlApprove('${id}')">
+                <span ${edAttr(`${p}.cta`)}>${esc(d.approved ? 'Undo Approval' : d.cta)}</span>
+              </button>
+            </div>
+          </div>`;
+      }
+
+      if (type === 'custom-notes') {
+        return `
+          <div class="card" style="padding:12px 14px;">
+            <div class="card-head">
+              <div class="card-title" ${edAttr(`${p}.title`)}>${esc(d.title)}</div>
+              <span class="status-pill pill-settled" ${edAttr(`${p}.tag`)}>${esc(d.tag)}</span>
+            </div>
+            <div class="cw-notes-body" ${edAttr(`${p}.body`, true)}>${esc(d.body)}</div>
+          </div>`;
+      }
+
+      if (type === 'custom-action-bar') {
+        return `
+          <div class="card" style="padding:11px 14px;">
+            <div class="card-head">
+              <div>
+                <div class="card-title" ${edAttr(`${p}.title`)}>${esc(d.title)}</div>
+                <div class="card-subtitle" ${edAttr(`${p}.subtitle`)}>${esc(d.subtitle)}</div>
+              </div>
+            </div>
+            <div class="cw-action-bar">
+              ${d.actions.map((act, i) => `
+                <button class="prompt-chip" type="button" onclick="if(!APP_STATE.editMode) showToast(CUSTOM_WIDGETS['${id}'].actions[${i}].toast)">
+                  <span ${edAttr(`${p}.actions.${i}.label`)}>${esc(act.label)}</span>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }
+      return '';
+    }
+
+    function wrapWidgetSlot(zone, item, innerHtml) {
+      const spanCls = (zone === 'center' && item.span === 'half') ? ' span-half' : '';
+      const spanLabel = item.span === 'half' ? '100%' : '50%';
+      const isCustom = item.type.startsWith('custom-');
+      return `
+        <div class="widget-slot${spanCls}" data-widget-id="${item.id}" data-widget-type="${item.type}" data-zone="${zone}">
+          <div class="widget-controls">
+            <button class="wc-btn w-drag-handle" type="button" data-drag-widget="${item.id}" data-drag-zone="${zone}" title="Drag to reorder or move between zones">⋮⋮ Drag</button>
+            ${zone === 'center' ? `<button class="wc-btn w-span-btn" type="button" onclick="toggleWidgetSpan('${item.id}')" title="Toggle Full vs. Half (50/50) width">↔ ${spanLabel}</button>` : ''}
+            ${isCustom ? `<button class="wc-btn w-dup-btn" type="button" onclick="duplicateWidget('${zone}','${item.id}')" title="Duplicate widget">⧉</button>` : ''}
+            <button class="wc-btn w-del-btn" type="button" onclick="removeWidget('${zone}','${item.id}')" title="Remove widget">✕</button>
+          </div>
+          ${innerHtml}
+        </div>`;
+    }
+
+    function renderPalette() {
+      const host = document.getElementById('palette-list');
+      if (!host) return;
+      const cats = [...new Set(PALETTE_DEFS.map(d => d.category))];
+      host.innerHTML = cats.map(cat => `
+        <div>
+          <div class="palette-cat">${esc(cat)}</div>
+          <div class="palette-list">
+            ${PALETTE_DEFS.filter(d => d.category === cat).map(d => `
+              <div class="palette-item" data-palette-type="${d.type}" title="Drag onto canvas or click to insert">
+                <div class="palette-icon ${d.iconTone}">${d.icon}</div>
+                <div style="min-width:0;">
+                  <div class="palette-item-name">${esc(d.name)}</div>
+                  <div class="palette-item-desc">${esc(d.desc)}</div>
+                </div>
+                <span class="palette-plus">+</span>
+              </div>`).join('')}
+          </div>
+        </div>
+      `).join('');
     }
 
     // =========================================================================
@@ -1884,237 +2626,270 @@
       document.getElementById('status-pacing').textContent = `${completed} of 6 priority consultations complete · Calm queue`;
     }
 
-    function renderCenter(c) {
-      const kpis = c.status === 'approved' ? c.kpisApproved : c.kpisPending;
-      const cr = c.chartRanges[c.chartRange] || c.chartRanges['12M'];
-      const isApproved = c.status === 'approved';
-      const isPatel = c.id === 'patel';
-
-      // Build X-axis labels evenly across 58..686
-      const xCount = cr.xLabels.length;
-      const xLabelsSvg = cr.xLabels.map((lbl, idx) => {
-        const x = 58 + (628 * idx) / Math.max(1, xCount - 1);
-        const isBold = lbl === 'Nov' || lbl === '2026' || lbl === 'Now';
-        const isEst = lbl === 'Est.' || lbl === 'Post' || (isPatel && idx >= 5);
-        const fill = isBold ? '#1E2522' : (isEst ? (isPatel ? '#58469A' : '#B4631A') : '#7B857F');
-        return `<text x="${x.toFixed(0)}" y="122" ${isBold ? 'font-weight="700"' : (isEst ? 'font-weight="600"' : '')} fill="${fill}">${lbl}</text>`;
-      }).join('');
-
-      const endX = isPatel ? 465 : 636;
-      const projStroke = isPatel ? '#58469A' : (isApproved ? '#1B5E46' : '#B4631A');
-      const projBg = isPatel ? '#F1EEFA' : (isApproved ? '#E8F2EC' : '#FCF1E3');
-      const projBorder = isPatel ? '#DBD3F2' : (isApproved ? '#C7DFD1' : '#F0D2AC');
-      const projLabel = isApproved ? cr.newText : cr.postText;
-
-      const kpiKey = isApproved ? 'kpisApproved' : 'kpisPending';
-      const chartSubKey = isApproved ? 'chartSubApproved' : 'chartSubPending';
-
-      document.getElementById('center-canvas').innerHTML = `
-        <!-- Client Hero -->
-        <div class="card client-hero">
-          <div class="client-id-wrap">
-            <div class="client-avatar" style="background:${c.avatarBg};box-shadow:0 0 0 1.5px ${c.avatarRing};">${esc(c.initials)}</div>
-            <div>
-              <div class="client-name-row">
-                <span class="client-name" ${edAttr('client.name')}>${esc(c.name)}</span>
-                <span class="tier-badge" ${edAttr('client.tier')}>${esc(c.tier)}</span>
-              </div>
-              <div class="client-sub">
-                <span ${edAttr('client.entity')}>${esc(c.entity)}</span>
-                <span>·</span>
-                <span class="locale-pill" style="${c.localeWarm ? '' : 'background:#F2F6F4;border-color:#D5E3DC;color:#2D5E4C;'}">
-                  ${c.localeWarm ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>' : ''}
-                  <span ${edAttr('client.localeText')}>${esc(c.localeText)}</span>
-                </span>
-                <span>·</span>
-                <span class="mono" style="font-size:11px;" ${edAttr('client.acctMask')}>${esc(c.acctMask)}</span>
-              </div>
-            </div>
-          </div>
-          <div class="client-badges">
-            <div class="verify-pill">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-              <span ${edAttr('client.verifyLabel')}>${esc(c.verifyLabel)}</span>
-            </div>
-            <div class="pref-note" ${edAttr('client.prefs')}>${esc(c.prefs)}</div>
-          </div>
-        </div>
-
-        <!-- 3 KPI Cards -->
-        <div class="kpi-grid">
-          ${kpis.map((k, kIdx) => {
-            const topColor = k.accent === 'amber' ? 'color:var(--accent-amber);' : (k.accent === 'sage' ? 'color:var(--brand-sage-text);' : '');
-            const valColor = k.accent === 'amber' ? 'color:var(--accent-amber);' : (k.accent === 'sage' ? 'color:var(--brand-spruce);' : '');
-            return `
-              <div class="kpi-card ${k.cardCls || ''}">
-                <div class="kpi-top">
-                  <span style="${topColor}" ${edAttr(`client.${kpiKey}.${kIdx}.top`)}>${esc(k.top)}</span>
-                  <span class="mono" style="font-weight:500;${topColor}" ${edAttr(`client.${kpiKey}.${kIdx}.tag`)}>${esc(k.tag)}</span>
-                </div>
-                <div class="kpi-val tabular" style="${valColor}" ${edAttr(`client.${kpiKey}.${kIdx}.val`)}>${esc(k.val)}</div>
-                <div class="kpi-foot">
-                  <span class="${k.leftCls}" ${edAttr(`client.${kpiKey}.${kIdx}.left`)}>${esc(k.left)}</span>
-                  <span ${edAttr(`client.${kpiKey}.${kIdx}.right`)}>${esc(k.right)}</span>
-                </div>
-              </div>`;
-          }).join('')}
-        </div>
-
-        <!-- Dynamic Inline SVG Chart -->
-        <div class="card chart-card">
-          <div class="card-head">
-            <div>
-              <div class="card-title" ${edAttr('client.chartTitle')}>${esc(c.chartTitle)}</div>
-              <div class="card-subtitle" ${edAttr(`client.${chartSubKey}`)}>${esc(isApproved ? c.chartSubApproved : c.chartSubPending)}</div>
-            </div>
-            <div class="chart-meta-row">
-              <span class="legend-item"><span class="legend-line" style="background:#1B4D3E;"></span>Settled</span>
-              <span class="legend-item"><span class="legend-line" style="border-top:2px dashed ${projStroke};background:transparent;"></span>Projected</span>
-              <div class="segmented" role="tablist">
-                ${['3M', '12M', 'ALL'].map(r => `<button class="seg-btn ${c.chartRange === r ? 'active' : ''}" type="button" data-range="${r}" onclick="setChartRange('${r}')">${r}</button>`).join('')}
-              </div>
-            </div>
-          </div>
-
-          <svg viewBox="0 0 710 134" width="100%" height="134" style="display:block;overflow:visible;">
-            <defs>
-              <linearGradient id="spruceAreaDyn" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1B4D3E" stop-opacity="0.18" />
-                <stop offset="100%" stop-color="#1B4D3E" stop-opacity="0.01" />
-              </linearGradient>
-            </defs>
-            <g stroke="#EDE9DF" stroke-width="1">
-              <line x1="48" y1="14" x2="696" y2="14" />
-              <line x1="48" y1="44" x2="696" y2="44" />
-              <line x1="48" y1="74" x2="696" y2="74" />
-              <line x1="48" y1="104" x2="696" y2="104" />
-            </g>
-            ${cr.floorLabel ? `<line x1="48" y1="90" x2="696" y2="90" stroke="#C8A27A" stroke-width="1" stroke-dasharray="4 4" /><text x="278" y="85" text-anchor="start" fill="#A07548" font-size="9.5" font-weight="600">${esc(cr.floorLabel)}</text>` : ''}
-            <g fill="#7B857F" font-size="10" font-family="JetBrains Mono, monospace">
-              <text x="42" y="18" text-anchor="end">${esc(cr.yLabels[0])}</text>
-              <text x="42" y="48" text-anchor="end">${esc(cr.yLabels[1])}</text>
-              <text x="42" y="78" text-anchor="end">${esc(cr.yLabels[2])}</text>
-              <text x="42" y="108" text-anchor="end">${esc(cr.yLabels[3])}</text>
-            </g>
-            <path d="${cr.area}" fill="url(#spruceAreaDyn)" />
-            <path d="${cr.path}" fill="none" stroke="#1B4D3E" stroke-width="2.25" stroke-linecap="round" />
-            <line x1="${endX}" y1="${cr.endY}" x2="686" y2="${cr.projY}" stroke="${projStroke}" stroke-width="2.1" stroke-dasharray="3.5 3" />
-            <circle cx="${endX}" cy="${cr.endY}" r="4.5" fill="#FFFFFF" stroke="#1B4D3E" stroke-width="2.5" />
-            <circle cx="686" cy="${cr.projY}" r="4" fill="${projBg}" stroke="${projStroke}" stroke-width="2" />
-            <rect x="${endX - 124}" y="${Math.max(3, cr.endY - 24)}" width="112" height="20" rx="6" fill="#1B4D3E" />
-            <text x="${endX - 68}" y="${Math.max(16.5, cr.endY - 10.5)}" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">${esc(cr.nowText)}</text>
-            <rect x="${isPatel ? 572 : 606}" y="${cr.projY + 8}" width="${isPatel ? 118 : 90}" height="18" rx="5" fill="${projBg}" stroke="${projBorder}" stroke-width="1" />
-            <text x="${isPatel ? 631 : 651}" y="${cr.projY + 20}" text-anchor="middle" fill="${projStroke}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${esc(projLabel)}</text>
-            <g fill="#7B857F" font-size="10" text-anchor="middle">${xLabelsSvg}</g>
-          </svg>
-        </div>
-
-        <!-- Recent Account Activity Table -->
-        <div class="card ledger-card">
-          <div class="card-head">
-            <div>
-              <div class="card-title" ${edAttr('client.ledgerTitle')}>${esc(c.ledgerTitle)}</div>
-              <div class="card-subtitle" ${edAttr('client.ledgerSub')}>${esc(c.ledgerSub)}</div>
-            </div>
-            <span class="mono" style="font-size:11px;color:var(--text-muted);" ${edAttr('client.ledgerRight')}>${esc(c.ledgerRight)}</span>
-          </div>
-
-          <table class="ledger-table">
-            <thead>
-              <tr>
-                <th style="width:44%;">Counterparty &amp; Memo</th>
-                <th style="width:16%;">Date</th>
-                <th style="width:20%;">Status</th>
-                <th class="num" style="width:20%;">Amount</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${c.ledger.map((tx, idx) => {
-                const isFirstApproved = idx === 0 && isApproved && c.id === 'vance';
-                const rowCls = isFirstApproved ? 'released-row' : (tx.rowCls || '');
-                const pillCls = isFirstApproved ? 'pill-settled' : tx.pillCls;
-                const statusTxt = isFirstApproved ? '✓ Released · SWIFT' : tx.status;
-                const amtCol = isFirstApproved ? 'var(--brand-spruce)' : tx.amtColor;
-                return `
-                  <tr class="${rowCls}" onclick="if(!APP_STATE.editMode) openTxDrawer('${c.id}', '${tx.id}')">
-                    <td>
-                      <div class="tx-cell">
-                        ${txIconHtml(tx.icon, isFirstApproved)}
-                        <div>
-                          <span class="tx-main" ${edAttr(`client.ledger.${idx}.title`)}>${esc(tx.title)}</span>
-                          <span class="tx-sub" ${edAttr(`client.ledger.${idx}.sub`)}>${esc(tx.sub)}</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="mono" style="font-size:11px;color:var(--text-secondary);"><span ${edAttr(`client.ledger.${idx}.date`)}>${esc(tx.date)}</span></td>
-                    <td><span class="status-pill ${pillCls}" ${edAttr(`client.ledger.${idx}.status`)}>${esc(statusTxt)}</span></td>
-                    <td class="num mono" style="font-weight:${idx === 0 || tx.amount.startsWith('+') ? '600' : '500'};color:${amtCol};"><span ${edAttr(`client.ledger.${idx}.amount`)}>${esc(tx.amount)}</span></td>
-                  </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-
-          <div class="ledger-foot">
-            <span ${edAttr('client.ledgerFoot')}>${esc(c.ledgerFoot)}</span>
-            <button class="ledger-link" type="button" onclick="if(!APP_STATE.editMode) openPolicyDrawer()"><span ${edAttr('client.ledgerLink')}>${esc(c.ledgerLink)}</span></button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderCopilot(c) {
+    function renderWidgetBody(item, c) {
+      if (item.type.startsWith('custom-')) {
+        return renderCustomWidgetBody(item.id, item.type);
+      }
       const isApproved = c.status === 'approved';
       const isEscalated = c.status === 'escalated';
+      const isPatel = c.id === 'patel';
 
-      let badgeHtml = `<span class="ai-badge" ${edAttr('client.copilotBadge')}>${esc(c.copilotBadge)}</span>`;
-      if (isApproved) badgeHtml = `<span class="ai-badge done">Executed · Audit logged</span>`;
-      if (isEscalated) badgeHtml = `<span class="ai-badge esc">Escalated · Risk Desk</span>`;
-
-      let decisionCardHtml = '';
-      if (isApproved) {
-        const nextId = c.id === 'vance' ? 'patel' : (c.id === 'patel' ? 'lindqvist' : (c.id === 'lindqvist' ? 'laurent' : 'vance'));
-        decisionCardHtml = `
-          <div class="approved-card">
-            <div class="action-head">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span class="check-medallion">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
-                </span>
-                <div>
-                  <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--brand-sage-text);">Approved by ${esc(CHROME_TEXT.repName)} · 2:21 PM</div>
-                  <div class="action-title" ${edAttr('client.approvedTitle')}>${esc(c.approvedTitle)}</div>
+      if (item.type === 'client-hero') {
+        return `
+          <div class="card client-hero">
+            <div class="client-id-wrap">
+              <div class="client-avatar" style="background:${c.avatarBg};box-shadow:0 0 0 1.5px ${c.avatarRing};">${esc(c.initials)}</div>
+              <div>
+                <div class="client-name-row">
+                  <span class="client-name" ${edAttr('client.name')}>${esc(c.name)}</span>
+                  <span class="tier-badge" ${edAttr('client.tier')}>${esc(c.tier)}</span>
+                </div>
+                <div class="client-sub">
+                  <span ${edAttr('client.entity')}>${esc(c.entity)}</span>
+                  <span>·</span>
+                  <span class="locale-pill" style="${c.localeWarm ? '' : 'background:#F2F6F4;border-color:#D5E3DC;color:#2D5E4C;'}">
+                    ${c.localeWarm ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>' : ''}
+                    <span ${edAttr('client.localeText')}>${esc(c.localeText)}</span>
+                  </span>
+                  <span>·</span>
+                  <span class="mono" style="font-size:11px;" ${edAttr('client.acctMask')}>${esc(c.acctMask)}</span>
                 </div>
               </div>
-              <span class="risk-pill mono" ${edAttr('client.approvedRef')}>${esc(c.approvedRef)}</span>
             </div>
-            <div class="action-kv">
-              ${c.approvedKv.map((kv, i) => `<div><div class="kv-label" ${edAttr(`client.approvedKv.${i}.k`)}>${esc(kv.k)}</div><div class="kv-val ${kv.mono ? 'mono' : ''}" style="${kv.green ? 'color:var(--brand-sage-text);' : ''}" ${edAttr(`client.approvedKv.${i}.v`)}>${esc(kv.v)}</div></div>`).join('')}
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-primary" id="btn-next-client" type="button" onclick="selectClient('${nextId}')">Wrap Up &amp; Open Next Client →</button>
-              <button class="btn btn-secondary" id="btn-undo" type="button" onclick="undoAction()">Undo</button>
-            </div>
-          </div>`;
-      } else if (isEscalated) {
-        decisionCardHtml = `
-          <div class="escalated-card">
-            <div class="action-head">
-              <div>
-                <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-amber);">Escalated to David Chen · Hold Retained</div>
-                <div class="action-title">Compliance Dossier Dispatched</div>
+            <div class="client-badges">
+              <div class="verify-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                <span ${edAttr('client.verifyLabel')}>${esc(c.verifyLabel)}</span>
               </div>
-              <span class="status-pill pill-hold">SLA ~6 min</span>
-            </div>
-            <div class="policy-note">
-              <span>Evidence packet &amp; your handoff note were routed to EMEA Wire Risk. You will receive an in-desk notification when David signs off.</span>
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-secondary" style="flex:1;" type="button" onclick="undoAction()">Recall Escalation</button>
-              <button class="btn btn-primary" type="button" onclick="selectClient('patel')">Next Client →</button>
+              <div class="pref-note" ${edAttr('client.prefs')}>${esc(c.prefs)}</div>
             </div>
           </div>`;
-      } else {
-        decisionCardHtml = `
+      }
+
+      if (item.type === 'kpi-strip') {
+        const kpis = isApproved ? c.kpisApproved : c.kpisPending;
+        const kpiKey = isApproved ? 'kpisApproved' : 'kpisPending';
+        return `
+          <div class="kpi-grid">
+            ${kpis.map((k, kIdx) => {
+              const topColor = k.accent === 'amber' ? 'color:var(--accent-amber);' : (k.accent === 'sage' ? 'color:var(--brand-sage-text);' : '');
+              const valColor = k.accent === 'amber' ? 'color:var(--accent-amber);' : (k.accent === 'sage' ? 'color:var(--brand-spruce);' : '');
+              return `
+                <div class="kpi-card ${k.cardCls || ''}" data-kpi-idx="${kIdx}">
+                  <div class="kpi-top">
+                    <span style="display:inline-flex;align-items:center;gap:3px;">
+                      <span class="kpi-drag-handle" data-drag-kpi="${kIdx}" title="Drag to reorder KPI tile">⋮⋮</span>
+                      <span style="${topColor}" ${edAttr(`client.${kpiKey}.${kIdx}.top`)}>${esc(k.top)}</span>
+                    </span>
+                    <span class="mono" style="font-weight:500;${topColor}" ${edAttr(`client.${kpiKey}.${kIdx}.tag`)}>${esc(k.tag)}</span>
+                  </div>
+                  <div class="kpi-val tabular" style="${valColor}" ${edAttr(`client.${kpiKey}.${kIdx}.val`)}>${esc(k.val)}</div>
+                  <div class="kpi-foot">
+                    <span class="${k.leftCls}" ${edAttr(`client.${kpiKey}.${kIdx}.left`)}>${esc(k.left)}</span>
+                    <span ${edAttr(`client.${kpiKey}.${kIdx}.right`)}>${esc(k.right)}</span>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+      }
+
+      if (item.type === 'trend-chart') {
+        const cr = c.chartRanges[c.chartRange] || c.chartRanges['12M'];
+        const xCount = cr.xLabels.length;
+        const xLabelsSvg = cr.xLabels.map((lbl, idx) => {
+          const x = 58 + (628 * idx) / Math.max(1, xCount - 1);
+          const isBold = lbl === 'Nov' || lbl === '2026' || lbl === 'Now';
+          const isEst = lbl === 'Est.' || lbl === 'Post' || (isPatel && idx >= 5);
+          const fill = isBold ? '#1E2522' : (isEst ? (isPatel ? '#58469A' : '#B4631A') : '#7B857F');
+          return `<text x="${x.toFixed(0)}" y="122" ${isBold ? 'font-weight="700"' : (isEst ? 'font-weight="600"' : '')} fill="${fill}">${lbl}</text>`;
+        }).join('');
+        const endX = isPatel ? 465 : 636;
+        const projStroke = isPatel ? '#58469A' : (isApproved ? '#1B5E46' : '#B4631A');
+        const projBg = isPatel ? '#F1EEFA' : (isApproved ? '#E8F2EC' : '#FCF1E3');
+        const projBorder = isPatel ? '#DBD3F2' : (isApproved ? '#C7DFD1' : '#F0D2AC');
+        const projLabel = isApproved ? cr.newText : cr.postText;
+        const chartSubKey = isApproved ? 'chartSubApproved' : 'chartSubPending';
+
+        return `
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title" ${edAttr('client.chartTitle')}>${esc(c.chartTitle)}</div>
+                <div class="card-subtitle" ${edAttr(`client.${chartSubKey}`)}>${esc(isApproved ? c.chartSubApproved : c.chartSubPending)}</div>
+              </div>
+              <div class="chart-meta-row">
+                <span class="legend-item"><span class="legend-line" style="background:#1B4D3E;"></span>Settled</span>
+                <span class="legend-item"><span class="legend-line" style="border-top:2px dashed ${projStroke};background:transparent;"></span>Projected</span>
+                <div class="segmented" role="tablist">
+                  ${['3M', '12M', 'ALL'].map(r => `<button class="seg-btn ${c.chartRange === r ? 'active' : ''}" type="button" data-range="${r}" onclick="setChartRange('${r}')">${r}</button>`).join('')}
+                </div>
+              </div>
+            </div>
+            <svg viewBox="0 0 710 134" width="100%" height="134" style="display:block;overflow:visible;">
+              <defs>
+                <linearGradient id="spruceAreaDyn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1B4D3E" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#1B4D3E" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <g stroke="#EDE9DF" stroke-width="1">
+                <line x1="48" y1="14" x2="696" y2="14" />
+                <line x1="48" y1="44" x2="696" y2="44" />
+                <line x1="48" y1="74" x2="696" y2="74" />
+                <line x1="48" y1="104" x2="696" y2="104" />
+              </g>
+              ${cr.floorLabel ? `<line x1="48" y1="90" x2="696" y2="90" stroke="#C8A27A" stroke-width="1" stroke-dasharray="4 4" /><text x="278" y="85" text-anchor="start" fill="#A07548" font-size="9.5" font-weight="600">${esc(cr.floorLabel)}</text>` : ''}
+              <g fill="#7B857F" font-size="10" font-family="JetBrains Mono, monospace">
+                <text x="42" y="18" text-anchor="end">${esc(cr.yLabels[0])}</text>
+                <text x="42" y="48" text-anchor="end">${esc(cr.yLabels[1])}</text>
+                <text x="42" y="78" text-anchor="end">${esc(cr.yLabels[2])}</text>
+                <text x="42" y="108" text-anchor="end">${esc(cr.yLabels[3])}</text>
+              </g>
+              <path d="${cr.area}" fill="url(#spruceAreaDyn)" />
+              <path d="${cr.path}" fill="none" stroke="#1B4D3E" stroke-width="2.25" stroke-linecap="round" />
+              <line x1="${endX}" y1="${cr.endY}" x2="686" y2="${cr.projY}" stroke="${projStroke}" stroke-width="2.1" stroke-dasharray="3.5 3" />
+              <circle cx="${endX}" cy="${cr.endY}" r="4.5" fill="#FFFFFF" stroke="#1B4D3E" stroke-width="2.5" />
+              <circle cx="686" cy="${cr.projY}" r="4" fill="${projBg}" stroke="${projStroke}" stroke-width="2" />
+              <rect x="${endX - 124}" y="${Math.max(3, cr.endY - 24)}" width="112" height="20" rx="6" fill="#1B4D3E" />
+              <text x="${endX - 68}" y="${Math.max(16.5, cr.endY - 10.5)}" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">${esc(cr.nowText)}</text>
+              <rect x="${isPatel ? 572 : 606}" y="${cr.projY + 8}" width="${isPatel ? 118 : 90}" height="18" rx="5" fill="${projBg}" stroke="${projBorder}" stroke-width="1" />
+              <text x="${isPatel ? 631 : 651}" y="${cr.projY + 20}" text-anchor="middle" fill="${projStroke}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">${esc(projLabel)}</text>
+              <g fill="#7B857F" font-size="10" text-anchor="middle">${xLabelsSvg}</g>
+            </svg>
+          </div>`;
+      }
+
+      if (item.type === 'ledger-table') {
+        return `
+          <div class="card ledger-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title" ${edAttr('client.ledgerTitle')}>${esc(c.ledgerTitle)}</div>
+                <div class="card-subtitle" ${edAttr('client.ledgerSub')}>${esc(c.ledgerSub)}</div>
+              </div>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);" ${edAttr('client.ledgerRight')}>${esc(c.ledgerRight)}</span>
+            </div>
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th style="width:44%;">Counterparty &amp; Memo</th>
+                  <th style="width:16%;">Date</th>
+                  <th style="width:20%;">Status</th>
+                  <th class="num" style="width:20%;">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${c.ledger.map((tx, idx) => {
+                  const isFirstApproved = idx === 0 && isApproved && c.id === 'vance';
+                  const rowCls = isFirstApproved ? 'released-row' : (tx.rowCls || '');
+                  const pillCls = isFirstApproved ? 'pill-settled' : tx.pillCls;
+                  const statusTxt = isFirstApproved ? '✓ Released · SWIFT' : tx.status;
+                  const amtCol = isFirstApproved ? 'var(--brand-spruce)' : tx.amtColor;
+                  return `
+                    <tr class="${rowCls}" onclick="if(!APP_STATE.editMode) openTxDrawer('${c.id}', '${tx.id}')">
+                      <td>
+                        <div class="tx-cell">
+                          ${txIconHtml(tx.icon, isFirstApproved)}
+                          <div>
+                            <span class="tx-main" ${edAttr(`client.ledger.${idx}.title`)}>${esc(tx.title)}</span>
+                            <span class="tx-sub" ${edAttr(`client.ledger.${idx}.sub`)}>${esc(tx.sub)}</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="mono" style="font-size:11px;color:var(--text-secondary);"><span ${edAttr(`client.ledger.${idx}.date`)}>${esc(tx.date)}</span></td>
+                      <td><span class="status-pill ${pillCls}" ${edAttr(`client.ledger.${idx}.status`)}>${esc(statusTxt)}</span></td>
+                      <td class="num mono" style="font-weight:${idx === 0 || tx.amount.startsWith('+') ? '600' : '500'};color:${amtCol};"><span ${edAttr(`client.ledger.${idx}.amount`)}>${esc(tx.amount)}</span></td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+            <div class="ledger-foot">
+              <span ${edAttr('client.ledgerFoot')}>${esc(c.ledgerFoot)}</span>
+              <button class="ledger-link" type="button" onclick="if(!APP_STATE.editMode) openPolicyDrawer()"><span ${edAttr('client.ledgerLink')}>${esc(c.ledgerLink)}</span></button>
+            </div>
+          </div>`;
+      }
+
+      if (item.type === 'transcript-box') {
+        return `
+          <div class="transcript-box">
+            <div class="transcript-head">
+              <span ${edAttr('client.transcriptHead')}>${esc(c.transcriptHead)}</span>
+              <span class="mono" style="font-weight:500;" ${edAttr('client.transcriptTime')}>${esc(c.transcriptTime)}</span>
+            </div>
+            <div class="transcript-quote" ${edAttr('client.transcriptQuote', true)}>${esc(c.transcriptQuote)}</div>
+            <div class="intent-row">
+              ${c.intents.map((it, idx) => `<span class="intent-chip" style="${it.style}" ${edAttr(`client.intents.${idx}.text`)}>${esc(it.text)}</span>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (item.type === 'verification-trace') {
+        return `
+          <div class="trace-card">
+            <div class="trace-header">
+              <span ${edAttr('client.traceTitle')}>${esc(c.traceTitle)}</span>
+              <span class="mono" style="color:var(--brand-sage-text);text-transform:none;letter-spacing:0;" ${edAttr('client.traceTime')}>${esc(c.traceTime)}</span>
+            </div>
+            <div class="trace-list">
+              ${c.checks.map((ch, idx) => `
+                <div class="trace-row">
+                  <span class="trace-left">
+                    <span class="check-circle ${ch.warn ? 'warn' : ''}">${ch.warn ? '!' : '✓'}</span>
+                    <span ${edAttr(`client.checks.${idx}.label`)}>${esc(ch.label)}</span>
+                  </span>
+                  <span class="trace-meta ${ch.mono ? 'mono' : ''}" style="${ch.warn ? 'color:var(--accent-amber);font-weight:600;' : ''}" ${edAttr(`client.checks.${idx}.meta`)}>${esc(ch.meta)}</span>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (item.type === 'decision-card') {
+        if (isApproved) {
+          const nextId = c.id === 'vance' ? 'patel' : (c.id === 'patel' ? 'lindqvist' : (c.id === 'lindqvist' ? 'laurent' : 'vance'));
+          return `
+            <div class="approved-card">
+              <div class="action-head">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="check-medallion">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <div>
+                    <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--brand-sage-text);">Approved by ${esc(CHROME_TEXT.repName)} · 2:21 PM</div>
+                    <div class="action-title" ${edAttr('client.approvedTitle')}>${esc(c.approvedTitle)}</div>
+                  </div>
+                </div>
+                <span class="risk-pill mono" ${edAttr('client.approvedRef')}>${esc(c.approvedRef)}</span>
+              </div>
+              <div class="action-kv">
+                ${c.approvedKv.map((kv, i) => `<div><div class="kv-label" ${edAttr(`client.approvedKv.${i}.k`)}>${esc(kv.k)}</div><div class="kv-val ${kv.mono ? 'mono' : ''}" style="${kv.green ? 'color:var(--brand-sage-text);' : ''}" ${edAttr(`client.approvedKv.${i}.v`)}>${esc(kv.v)}</div></div>`).join('')}
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btn-next-client" type="button" onclick="selectClient('${nextId}')">Wrap Up &amp; Open Next Client →</button>
+                <button class="btn btn-secondary" id="btn-undo" type="button" onclick="undoAction()">Undo</button>
+              </div>
+            </div>`;
+        }
+        if (isEscalated) {
+          return `
+            <div class="escalated-card">
+              <div class="action-head">
+                <div>
+                  <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-amber);">Escalated to David Chen · Hold Retained</div>
+                  <div class="action-title">Compliance Dossier Dispatched</div>
+                </div>
+                <span class="status-pill pill-hold">SLA ~6 min</span>
+              </div>
+              <div class="policy-note">
+                <span>Evidence packet &amp; your handoff note were routed to EMEA Wire Risk. You will receive an in-desk notification when David signs off.</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-secondary" style="flex:1;" type="button" onclick="undoAction()">Recall Escalation</button>
+                <button class="btn btn-primary" type="button" onclick="selectClient('patel')">Next Client →</button>
+              </div>
+            </div>`;
+        }
+        return `
           <div class="action-card">
             <div class="action-head">
               <div>
@@ -2141,6 +2916,45 @@
           </div>`;
       }
 
+      if (item.type === 'draft-card') {
+        return `
+          <div class="draft-card">
+            <div class="draft-head">
+              <span>${isApproved && c.sendOnApprove ? 'Client Confirmation Sent' : 'Auto-Drafted Confirmation'} <span style="font-weight:500;color:var(--text-muted);">· <span ${edAttr('client.draftChannel')}>${esc(c.draftChannel)}</span></span></span>
+              ${isApproved && c.sendOnApprove
+                ? `<span class="status-pill pill-settled">✓ Delivered 2:21 PM</span>`
+                : `<button class="toggle-pill ${c.sendOnApprove ? '' : 'off'}" id="toggle-send" type="button" onclick="toggleSendOnApprove()"><span>${c.sendOnApprove ? 'Send on approve' : 'Manual send'}</span><span class="toggle-track"><span class="toggle-knob"></span></span></button>`
+              }
+            </div>
+            <div class="draft-body" ${edAttr('client.draftText', true)}>${esc(c.draftText)}</div>
+          </div>`;
+      }
+      return '';
+    }
+
+    function renderCenter(c) {
+      const host = document.getElementById('center-canvas');
+      if (LAYOUT_STATE.center.length === 0) {
+        host.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:34px;color:var(--text-muted);border-style:dashed;">Drag widgets here from <strong>+ Add Widget</strong> or click <strong>Reset</strong> to restore defaults.</div>`;
+        return;
+      }
+      host.innerHTML = LAYOUT_STATE.center
+        .map(item => wrapWidgetSlot('center', item, renderWidgetBody(item, c)))
+        .join('');
+    }
+
+    function renderCopilot(c) {
+      const isApproved = c.status === 'approved';
+      const isEscalated = c.status === 'escalated';
+
+      let badgeHtml = `<span class="ai-badge" ${edAttr('client.copilotBadge')}>${esc(c.copilotBadge)}</span>`;
+      if (isApproved) badgeHtml = `<span class="ai-badge done">Executed · Audit logged</span>`;
+      if (isEscalated) badgeHtml = `<span class="ai-badge esc">Escalated · Risk Desk</span>`;
+
+      const copilotWidgetsHtml = LAYOUT_STATE.copilot.length
+        ? LAYOUT_STATE.copilot.map(item => wrapWidgetSlot('copilot', item, renderWidgetBody(item, c))).join('')
+        : `<div class="trace-card" style="text-align:center;padding:20px;color:var(--text-muted);border-style:dashed;">Drop Co-Pilot widgets here</div>`;
+
       const repliesHtml = c.replies.map((r, i) => `
         <div class="copilot-reply">
           <div class="copilot-reply-q">
@@ -2166,47 +2980,7 @@
         </div>
 
         <div class="copilot-scroll" id="copilot-scroll">
-          <div class="transcript-box">
-            <div class="transcript-head">
-              <span ${edAttr('client.transcriptHead')}>${esc(c.transcriptHead)}</span>
-              <span class="mono" style="font-weight:500;" ${edAttr('client.transcriptTime')}>${esc(c.transcriptTime)}</span>
-            </div>
-            <div class="transcript-quote" ${edAttr('client.transcriptQuote', true)}>${esc(c.transcriptQuote)}</div>
-            <div class="intent-row">
-              ${c.intents.map((it, idx) => `<span class="intent-chip" style="${it.style}" ${edAttr(`client.intents.${idx}.text`)}>${esc(it.text)}</span>`).join('')}
-            </div>
-          </div>
-
-          <div class="trace-card">
-            <div class="trace-header">
-              <span ${edAttr('client.traceTitle')}>${esc(c.traceTitle)}</span>
-              <span class="mono" style="color:var(--brand-sage-text);text-transform:none;letter-spacing:0;" ${edAttr('client.traceTime')}>${esc(c.traceTime)}</span>
-            </div>
-            <div class="trace-list">
-              ${c.checks.map((ch, idx) => `
-                <div class="trace-row">
-                  <span class="trace-left">
-                    <span class="check-circle ${ch.warn ? 'warn' : ''}">${ch.warn ? '!' : '✓'}</span>
-                    <span ${edAttr(`client.checks.${idx}.label`)}>${esc(ch.label)}</span>
-                  </span>
-                  <span class="trace-meta ${ch.mono ? 'mono' : ''}" style="${ch.warn ? 'color:var(--accent-amber);font-weight:600;' : ''}" ${edAttr(`client.checks.${idx}.meta`)}>${esc(ch.meta)}</span>
-                </div>`).join('')}
-            </div>
-          </div>
-
-          ${decisionCardHtml}
-
-          <div class="draft-card">
-            <div class="draft-head">
-              <span>${isApproved && c.sendOnApprove ? 'Client Confirmation Sent' : 'Auto-Drafted Confirmation'} <span style="font-weight:500;color:var(--text-muted);">· <span ${edAttr('client.draftChannel')}>${esc(c.draftChannel)}</span></span></span>
-              ${isApproved && c.sendOnApprove
-                ? `<span class="status-pill pill-settled">✓ Delivered 2:21 PM</span>`
-                : `<button class="toggle-pill ${c.sendOnApprove ? '' : 'off'}" id="toggle-send" type="button" onclick="toggleSendOnApprove()"><span>${c.sendOnApprove ? 'Send on approve' : 'Manual send'}</span><span class="toggle-track"><span class="toggle-knob"></span></span></button>`
-              }
-            </div>
-            <div class="draft-body" ${edAttr('client.draftText', true)}>${esc(c.draftText)}</div>
-          </div>
-
+          ${copilotWidgetsHtml}
           ${repliesHtml}
         </div>
 
@@ -2254,12 +3028,16 @@
       const lbl = document.getElementById('edit-mode-label');
       const badge = document.getElementById('edit-count-badge');
       if (btn) btn.classList.toggle('active', APP_STATE.editMode);
-      if (lbl) lbl.textContent = APP_STATE.editMode ? 'Editing Text' : 'Edit Text';
+      if (lbl) lbl.textContent = APP_STATE.editMode ? 'Customizing' : 'Customize';
       if (badge) {
         badge.textContent = String(APP_STATE.editCount);
         badge.style.display = APP_STATE.editCount > 0 ? 'inline-flex' : 'none';
       }
       document.body.classList.toggle('edit-text-mode', APP_STATE.editMode);
+      const palEl = document.getElementById('widget-palette');
+      const palBtn = document.getElementById('btn-toggle-palette');
+      if (palEl) palEl.classList.toggle('open', APP_STATE.editMode && APP_STATE.paletteOpen);
+      if (palBtn) palBtn.classList.toggle('open', APP_STATE.editMode && APP_STATE.paletteOpen);
     }
 
     function renderAll() {
@@ -2270,10 +3048,11 @@
       renderSidebar();
       renderCenter(c);
       renderCopilot(c);
+      renderPalette();
     }
 
     // =========================================================================
-    // 3B. INLINE TEXT EDITING ENGINE (Two-Way State, Persistence & HTML Export)
+    // 3B. INLINE TEXT EDITING + TIER 2 WIDGET BUILDER & POINTER DRAG ENGINE
     // =========================================================================
     function applyEditByPath(path, rawVal) {
       const cleanVal = String(rawVal ?? '').replace(/\r?\n+/g, ' ').replace(/\s{2,}/g, ' ').trim();
@@ -2291,6 +3070,9 @@
       } else if (segs[0] === 'clients' && CLIENTS[segs[1]]) {
         root = CLIENTS[segs[1]];
         touchedClient = root;
+        startIdx = 2;
+      } else if (segs[0] === 'widgets' && CUSTOM_WIDGETS[segs[1]]) {
+        root = CUSTOM_WIDGETS[segs[1]];
         startIdx = 2;
       }
       if (!root) return false;
@@ -2318,6 +3100,8 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           chrome: CHROME_TEXT,
           clients: CLIENTS,
+          layout: LAYOUT_STATE,
+          customWidgets: CUSTOM_WIDGETS,
           editCount: APP_STATE.editCount
         }));
       } catch (_) {}
@@ -2330,6 +3114,14 @@
         Object.keys(payload.clients).forEach(k => {
           if (CLIENTS[k]) Object.assign(CLIENTS[k], payload.clients[k]);
         });
+      }
+      if (payload.layout && Array.isArray(payload.layout.center) && Array.isArray(payload.layout.copilot)) {
+        LAYOUT_STATE.center = payload.layout.center;
+        LAYOUT_STATE.copilot = payload.layout.copilot;
+      }
+      if (payload.customWidgets && typeof payload.customWidgets === 'object') {
+        Object.keys(CUSTOM_WIDGETS).forEach(k => delete CUSTOM_WIDGETS[k]);
+        Object.assign(CUSTOM_WIDGETS, payload.customWidgets);
       }
       if (typeof payload.editCount === 'number') APP_STATE.editCount = payload.editCount;
     }
@@ -2348,31 +3140,104 @@
     function toggleEditMode(forceState) {
       const next = typeof forceState === 'boolean' ? forceState : !APP_STATE.editMode;
       APP_STATE.editMode = next;
+      if (!next) APP_STATE.paletteOpen = false;
       closeModals();
       closeDrawer();
       renderAll();
       if (!next && APP_STATE.editCount > 0) {
-        showToast(`Saved ${APP_STATE.editCount} text edit${APP_STATE.editCount === 1 ? '' : 's'} locally`);
+        showToast(`Saved ${APP_STATE.editCount} customization${APP_STATE.editCount === 1 ? '' : 's'} locally`);
       }
+    }
+
+    function togglePalette(forceOpen) {
+      if (!APP_STATE.editMode) APP_STATE.editMode = true;
+      APP_STATE.paletteOpen = typeof forceOpen === 'boolean' ? forceOpen : !APP_STATE.paletteOpen;
+      syncChromeDOM();
+    }
+
+    function toggleWidgetSpan(widgetId) {
+      const item = LAYOUT_STATE.center.find(w => w.id === widgetId);
+      if (!item) return;
+      item.span = item.span === 'half' ? 'full' : 'half';
+      APP_STATE.editCount += 1;
+      saveEditsToStorage();
+      renderAll();
+    }
+
+    function duplicateWidget(zone, widgetId) {
+      const list = LAYOUT_STATE[zone];
+      if (!list) return;
+      const idx = list.findIndex(w => w.id === widgetId);
+      if (idx === -1) return;
+      const src = list[idx];
+      if (!src.type.startsWith('custom-') || !CUSTOM_WIDGETS[src.id]) return;
+      const newId = 'cw-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+      CUSTOM_WIDGETS[newId] = JSON.parse(JSON.stringify(CUSTOM_WIDGETS[src.id]));
+      list.splice(idx + 1, 0, { id: newId, type: src.type, span: src.span || 'full' });
+      APP_STATE.editCount += 1;
+      saveEditsToStorage();
+      renderAll();
+      showToast(`Duplicated ${WIDGET_LABELS[src.type] || 'widget'}`);
+    }
+
+    function removeWidget(zone, widgetId) {
+      const list = LAYOUT_STATE[zone];
+      if (!list) return;
+      const idx = list.findIndex(w => w.id === widgetId);
+      if (idx === -1) return;
+      const [removed] = list.splice(idx, 1);
+      if (removed.id.startsWith('cw-')) delete CUSTOM_WIDGETS[removed.id];
+      APP_STATE.editCount += 1;
+      saveEditsToStorage();
+      renderAll();
+      showToast(`Removed ${WIDGET_LABELS[removed.type] || 'widget'} (Reset restores defaults)`);
+    }
+
+    function insertPaletteWidget(type, targetZone, insertIndex) {
+      const def = getPaletteDef(type);
+      if (!def) return;
+      const zone = targetZone || def.defaultZone || 'center';
+      const inst = createCustomWidgetInstance(type, zone === 'center' ? def.defaultSpan : 'full');
+      if (!inst) return;
+      const arr = LAYOUT_STATE[zone];
+      const idx = typeof insertIndex === 'number' ? Math.max(0, Math.min(arr.length, insertIndex)) : arr.length;
+      arr.splice(idx, 0, inst);
+      APP_STATE.editCount += 1;
+      saveEditsToStorage();
+      renderAll();
+      const el = document.querySelector(`[data-widget-id="${inst.id}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast(`Added ${def.name} to ${zone === 'center' ? 'Center Canvas' : 'Co-Pilot'}`);
     }
 
     function resetAllEdits() {
       const freshClients = JSON.parse(DEFAULT_CLIENTS_SNAPSHOT);
       const freshChrome = JSON.parse(DEFAULT_CHROME_SNAPSHOT);
+      const freshLayout = JSON.parse(DEFAULT_LAYOUT_SNAPSHOT);
       Object.keys(freshClients).forEach(k => { CLIENTS[k] = freshClients[k]; });
       Object.assign(CHROME_TEXT, freshChrome);
+      LAYOUT_STATE.center = freshLayout.center;
+      LAYOUT_STATE.copilot = freshLayout.copilot;
+      Object.keys(CUSTOM_WIDGETS).forEach(k => delete CUSTOM_WIDGETS[k]);
       APP_STATE.editCount = 0;
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       renderAll();
-      showToast('Restored default prototype copy');
+      showToast('Restored default copy & widget layout');
     }
 
     function exportEditedHtml() {
       const wasEdit = APP_STATE.editMode;
+      const wasPal = APP_STATE.paletteOpen;
       APP_STATE.editMode = false;
+      APP_STATE.paletteOpen = false;
       renderAll();
-      const payload = JSON.stringify({ chrome: CHROME_TEXT, clients: CLIENTS, editCount: APP_STATE.editCount })
-        .replace(/<\/script>/gi, '<\\/script>');
+      const payload = JSON.stringify({
+        chrome: CHROME_TEXT,
+        clients: CLIENTS,
+        layout: LAYOUT_STATE,
+        customWidgets: CUSTOM_WIDGETS,
+        editCount: APP_STATE.editCount
+      }).replace(/<\/script>/gi, '<\\/script>');
       const cloneDoc = document.documentElement.cloneNode(true);
       const oldEmbed = cloneDoc.querySelector('#embedded-edits');
       if (oldEmbed) oldEmbed.remove();
@@ -2394,10 +3259,250 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       if (wasEdit) {
         APP_STATE.editMode = true;
+        APP_STATE.paletteOpen = wasPal;
         renderAll();
       }
       showToast('Exported standalone custom HTML prototype');
     }
+
+    // -------------------------------------------------------------------------
+    // POINTER-EVENT DRAG & DROP ENGINE (Zero HTML5 Ghost Glitches!)
+    // -------------------------------------------------------------------------
+    const DRAG = {
+      active: false,
+      started: false,
+      kind: null, // 'widget' | 'palette' | 'kpi'
+      startX: 0,
+      startY: 0,
+      widgetId: null,
+      fromZone: null,
+      paletteType: null,
+      kpiIdx: null,
+      targetZone: null,
+      targetIndex: null,
+      targetKpiIdx: null
+    };
+
+    function getDropZoneTarget(clientX, clientY) {
+      const centerEl = document.getElementById('center-canvas');
+      const copilotEl = document.getElementById('copilot-scroll');
+      const zones = [
+        { name: 'center', el: centerEl },
+        { name: 'copilot', el: copilotEl }
+      ];
+      for (const z of zones) {
+        if (!z.el) continue;
+        const r = z.el.getBoundingClientRect();
+        if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+          const slots = Array.from(z.el.querySelectorAll(':scope > .widget-slot'));
+          if (slots.length === 0) {
+            return { zone: z.name, index: 0, rect: { left: r.left + 16, top: r.top + 18, width: r.width - 32 } };
+          }
+          let bestIdx = slots.length;
+          let lineRect = null;
+          for (let i = 0; i < slots.length; i++) {
+            const sr = slots[i].getBoundingClientRect();
+            // Handle 2-column grid slots cleanly: check if pointer is in this row & column
+            const inRowY = clientY >= sr.top - 12 && clientY <= sr.bottom + 12;
+            const inColX = clientX >= sr.left - 8 && clientX <= sr.right + 8;
+            if (inRowY && inColX) {
+              const midY = sr.top + sr.height * 0.5;
+              if (clientY < midY) {
+                bestIdx = i;
+                lineRect = { left: sr.left, top: sr.top - 5, width: sr.width };
+              } else {
+                bestIdx = i + 1;
+                lineRect = { left: sr.left, top: sr.bottom + 3, width: sr.width };
+              }
+              break;
+            }
+            if (clientY < sr.top + sr.height * 0.5) {
+              bestIdx = i;
+              lineRect = { left: sr.left, top: sr.top - 5, width: sr.width };
+              break;
+            }
+          }
+          if (!lineRect) {
+            const last = slots[slots.length - 1].getBoundingClientRect();
+            lineRect = { left: last.left, top: last.bottom + 4, width: last.width };
+          }
+          return { zone: z.name, index: bestIdx, rect: lineRect };
+        }
+      }
+      return null;
+    }
+
+    function clearDragVisuals() {
+      const ghost = document.getElementById('drag-ghost');
+      const ind = document.getElementById('drop-indicator');
+      if (ghost) ghost.classList.remove('visible');
+      if (ind) ind.classList.remove('visible');
+      document.querySelectorAll('.drop-zone-active').forEach(el => el.classList.remove('drop-zone-active'));
+      document.querySelectorAll('.is-dragging-source').forEach(el => el.classList.remove('is-dragging-source'));
+      document.querySelectorAll('.kpi-drop-target').forEach(el => el.classList.remove('kpi-drop-target'));
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+
+      const palItem = e.target.closest('.palette-item');
+      if (palItem && APP_STATE.editMode) {
+        e.preventDefault();
+        DRAG.active = true;
+        DRAG.started = false;
+        DRAG.kind = 'palette';
+        DRAG.paletteType = palItem.getAttribute('data-palette-type');
+        DRAG.startX = e.clientX;
+        DRAG.startY = e.clientY;
+        return;
+      }
+
+      const wHandle = e.target.closest('[data-drag-widget]');
+      if (wHandle && APP_STATE.editMode) {
+        e.preventDefault();
+        DRAG.active = true;
+        DRAG.started = false;
+        DRAG.kind = 'widget';
+        DRAG.widgetId = wHandle.getAttribute('data-drag-widget');
+        DRAG.fromZone = wHandle.getAttribute('data-drag-zone');
+        DRAG.startX = e.clientX;
+        DRAG.startY = e.clientY;
+        return;
+      }
+
+      const kHandle = e.target.closest('[data-drag-kpi]');
+      if (kHandle && APP_STATE.editMode) {
+        e.preventDefault();
+        DRAG.active = true;
+        DRAG.started = false;
+        DRAG.kind = 'kpi';
+        DRAG.kpiIdx = Number(kHandle.getAttribute('data-drag-kpi'));
+        DRAG.startX = e.clientX;
+        DRAG.startY = e.clientY;
+      }
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!DRAG.active) return;
+      const dist = Math.hypot(e.clientX - DRAG.startX, e.clientY - DRAG.startY);
+      if (!DRAG.started && dist < 5) return;
+
+      const ghost = document.getElementById('drag-ghost');
+      const ind = document.getElementById('drop-indicator');
+
+      if (!DRAG.started) {
+        DRAG.started = true;
+        if (DRAG.kind === 'palette') {
+          const def = getPaletteDef(DRAG.paletteType);
+          ghost.innerHTML = `<span class="palette-icon ${def ? def.iconTone : ''}" style="width:24px;height:24px;">${def ? def.icon : '+'}</span><span>${esc(def ? def.name : 'Widget')}</span>`;
+        } else if (DRAG.kind === 'widget') {
+          const srcEl = document.querySelector(`[data-widget-id="${DRAG.widgetId}"]`);
+          const wType = srcEl ? srcEl.getAttribute('data-widget-type') : '';
+          if (srcEl) srcEl.classList.add('is-dragging-source');
+          ghost.innerHTML = `<span style="color:var(--accent-ai);">⋮⋮</span><span>${esc(WIDGET_LABELS[wType] || 'Widget')}</span>`;
+        } else if (DRAG.kind === 'kpi') {
+          const srcKpi = document.querySelector(`.kpi-card[data-kpi-idx="${DRAG.kpiIdx}"]`);
+          if (srcKpi) srcKpi.classList.add('is-dragging-source');
+          ghost.innerHTML = `<span style="color:var(--accent-ai);">⋮⋮</span><span>KPI Tile #${DRAG.kpiIdx + 1}</span>`;
+        }
+        ghost.classList.add('visible');
+      }
+
+      ghost.style.left = `${e.clientX + 14}px`;
+      ghost.style.top = `${e.clientY - 14}px`;
+
+      if (DRAG.kind === 'kpi') {
+        document.querySelectorAll('.kpi-drop-target').forEach(el => el.classList.remove('kpi-drop-target'));
+        DRAG.targetKpiIdx = null;
+        document.querySelectorAll('.kpi-card[data-kpi-idx]').forEach(card => {
+          const r = card.getBoundingClientRect();
+          if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+            const idx = Number(card.getAttribute('data-kpi-idx'));
+            if (idx !== DRAG.kpiIdx) {
+              card.classList.add('kpi-drop-target');
+              DRAG.targetKpiIdx = idx;
+            }
+          }
+        });
+        return;
+      }
+
+      const hit = getDropZoneTarget(e.clientX, e.clientY);
+      document.querySelectorAll('.drop-zone-active').forEach(el => el.classList.remove('drop-zone-active'));
+      if (hit) {
+        DRAG.targetZone = hit.zone;
+        DRAG.targetIndex = hit.index;
+        const zoneEl = document.getElementById(hit.zone === 'center' ? 'center-canvas' : 'copilot-scroll');
+        if (zoneEl) zoneEl.classList.add('drop-zone-active');
+        ind.style.left = `${hit.rect.left}px`;
+        ind.style.top = `${hit.rect.top}px`;
+        ind.style.width = `${hit.rect.width}px`;
+        ind.classList.add('visible');
+      } else {
+        DRAG.targetZone = null;
+        DRAG.targetIndex = null;
+        ind.classList.remove('visible');
+      }
+    });
+
+    document.addEventListener('pointerup', () => {
+      if (!DRAG.active) return;
+      const wasStarted = DRAG.started;
+      const kind = DRAG.kind;
+      const paletteType = DRAG.paletteType;
+      const widgetId = DRAG.widgetId;
+      const fromZone = DRAG.fromZone;
+      const targetZone = DRAG.targetZone;
+      const targetIndex = DRAG.targetIndex;
+      const kpiIdx = DRAG.kpiIdx;
+      const targetKpiIdx = DRAG.targetKpiIdx;
+
+      DRAG.active = false;
+      DRAG.started = false;
+      clearDragVisuals();
+
+      if (kind === 'palette') {
+        if (!wasStarted) {
+          // 1-click quick insert accessibility fallback!
+          insertPaletteWidget(paletteType);
+        } else if (targetZone) {
+          insertPaletteWidget(paletteType, targetZone, targetIndex);
+        }
+        return;
+      }
+
+      if (kind === 'kpi' && wasStarted && targetKpiIdx !== null && targetKpiIdx !== kpiIdx) {
+        const c = CLIENTS[APP_STATE.activeClientId];
+        [c.kpisPending, c.kpisApproved].forEach(arr => {
+          if (arr && arr[kpiIdx] && arr[targetKpiIdx]) {
+            const [moved] = arr.splice(kpiIdx, 1);
+            arr.splice(targetKpiIdx, 0, moved);
+          }
+        });
+        APP_STATE.editCount += 1;
+        saveEditsToStorage();
+        renderAll();
+        showToast('Reordered KPI tiles');
+        return;
+      }
+
+      if (kind === 'widget' && wasStarted && targetZone) {
+        const srcList = LAYOUT_STATE[fromZone];
+        const dstList = LAYOUT_STATE[targetZone];
+        const fromIdx = srcList.findIndex(w => w.id === widgetId);
+        if (fromIdx === -1) return;
+        let toIdx = targetIndex;
+        if (fromZone === targetZone && (toIdx === fromIdx || toIdx === fromIdx + 1)) return;
+        const [moved] = srcList.splice(fromIdx, 1);
+        if (fromZone === targetZone && fromIdx < toIdx) toIdx -= 1;
+        if (targetZone === 'copilot') moved.span = 'full';
+        dstList.splice(Math.max(0, Math.min(dstList.length, toIdx)), 0, moved);
+        APP_STATE.editCount += 1;
+        saveEditsToStorage();
+        renderAll();
+        showToast(`Moved ${WIDGET_LABELS[moved.type] || 'widget'}`);
+      }
+    });
 
     // Delegated inline editing interactions (zero interference in normal interactive mode!)
     document.addEventListener('click', (e) => {
@@ -2727,6 +3832,10 @@
       }
       if (params.get('edit') === '1') {
         APP_STATE.editMode = true;
+      }
+      if (params.get('palette') === '1') {
+        APP_STATE.editMode = true;
+        APP_STATE.paletteOpen = true;
       }
 
       renderAll();
