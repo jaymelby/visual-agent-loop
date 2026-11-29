@@ -1,4 +1,6 @@
 .venv/
+tools/
+assets/
 __pycache__/
 *.pyc
 .DS_Store
@@ -17,3 +19,9 @@ desk-2028/renders/screen_*_t*.png
 scene-stress-test/assets/
 scene-stress-test/renders/venice_p[0-9]*.png
 scene-stress-test/renders/venice_t*.png
+photo-to-blender/assets/
+photo-to-blender/textures_*/
+photo-to-blender/renders/turn_*.png
+photo-to-blender/renders/compare_turn_*.png
+photo-to-blender/renders/*_turn_*.png
+photo-to-blender/renders/*.blend*
