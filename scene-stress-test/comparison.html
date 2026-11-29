@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Venice Rainy Night Canal — Procedural vs. External CC0 3D Assets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      background: #0B111C;
+      color: #F2F4F8;
+    }
+    .page {
+      width: 1920px;
+      height: 1080px;
+      padding: 40px 48px 36px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background:
+        radial-gradient(ellipse 65% 55% at 15% 10%, rgba(255, 164, 72, 0.12), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 85% 90%, rgba(64, 112, 184, 0.14), transparent 60%),
+        linear-gradient(180deg, #0A101B 0%, #0E1524 100%);
+    }
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #F4BA6E;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+    h1 span { color: #F5BE72; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(245, 190, 114, 0.14);
+      border: 1px solid rgba(245, 190, 114, 0.36);
+      color: #F7CE92;
+    }
+    .grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .col {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+    .col.pro {
+      background: linear-gradient(180deg, rgba(245, 190, 114, 0.07) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(245, 190, 114, 0.30);
+    }
+    .col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .col-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #CBD5E1;
+    }
+    .badge-pro {
+      background: rgba(245, 190, 114, 0.20);
+      color: #FAD396;
+      border: 1px solid rgba(245, 190, 114, 0.36);
+    }
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #04070d;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .crop-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      height: 186px;
+    }
+    .crop-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #04070d;
+    }
+    .crop-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .crop-left img {
+      transform: scale(2.55);
+      transform-origin: 18% 72%;
+    }
+    .crop-right img {
+      transform: scale(2.45);
+      transform-origin: 86% 62%;
+    }
+    .crop-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(8, 12, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F2F4F8;
+    }
+    .notes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .note {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: rgba(232, 238, 246, 0.82);
+    }
+    .col.pro .note {
+      background: rgba(245, 190, 114, 0.08);
+      border-color: rgba(245, 190, 114, 0.22);
+    }
+    .note strong {
+      display: block;
+      font-size: 13.5px;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .col.pro .note strong { color: #FAD396; }
+    .footer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.78);
+    }
+    .footer-strip strong { color: #F5BE72; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <div class="eyebrow">Venice Rainy Night Canal · 3D Asset Capability Benchmark</div>
+        <h1>100% Procedural WebGL vs. <span>External CC0 3D Assets + Night HDRI</span></h1>
+      </div>
+      <div class="pill">Identical Camera · Identical Planar Reflections &amp; Raindrop Ripples</div>
+    </header>
+
+    <main class="grid">
+      <section class="col">
+        <div class="col-head">
+          <div class="col-title">Turn 16 · 100% Procedural Code</div>
+          <span class="badge">Zero External Files · 1280×720</span>
+        </div>
+        <div class="hero-img">
+          <img src="renders/scene_turn_16.png" alt="Venice Turn 16 Procedural" />
+        </div>
+        <div class="crop-row">
+          <div class="crop-box crop-left">
+            <img src="renders/scene_turn_16.png" alt="Procedural Left Quay Detail" />
+            <span class="crop-tag">2.5× Zoom · Bow Sphere &amp; Quay</span>
+          </div>
+          <div class="crop-box crop-right">
+            <img src="renders/scene_turn_16.png" alt="Procedural Right Quay Detail" />
+            <span class="crop-tag">2.5× Zoom · Bracket Lamp &amp; Steps</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="note">
+            <strong>Procedural Masonry &amp; Lighting</strong>
+            Canvas2D noise brick walls, flat stone quay rectangles, and simple box-and-cone bracket streetlamps.
+          </div>
+          <div class="note">
+            <strong>Procedural Props &amp; Quays</strong>
+            Spherical bow light on foreground gondola and bare stone embankments with no streetlife dressing.
+          </div>
+        </div>
+      </section>
+
+      <section class="col pro">
+        <div class="col-head">
+          <div class="col-title">Upgraded · CC0 Assets + WebGL2 Ceiling Polish</div>
+          <span class="badge badge-pro">11 CC0 Assets · 7 Visual Passes · 2560×1440</span>
+        </div>
+        <div class="hero-img">
+          <img src="renders/scene_assets_final.png" alt="Venice External CC0 Assets Final" />
+        </div>
+        <div class="crop-row">
+          <div class="crop-box crop-left">
+            <img src="renders/scene_assets_final.png" alt="Assets Left Quay Detail" />
+            <span class="crop-tag">2.5× Zoom · Steel Ferro, Brass Lantern &amp; Cobbles</span>
+          </div>
+          <div class="crop-box crop-right">
+            <img src="renders/scene_assets_final.png" alt="Assets Right Quay Detail" />
+            <span class="crop-tag">2.5× Zoom · Shutters, Walnut Door, Barrel &amp; Puddles</span>
+          </div>
+        </div>
+        <div class="notes">
+          <div class="note">
+            <strong>HDRI + 4× 2K PBR + Shadows, GTAO &amp; Puddles</strong>
+            <code>vignaioli_night</code> HDRI, 2K brick/Istrian stone/cobbles, soft PCF shadows, FX-masked <code>GTAOPass</code> crevice AO &amp; world-space mirror rain puddles.
+          </div>
+          <div class="note">
+            <strong>6× glTF Props + Architectural &amp; Hero Craft</strong>
+            Wrought-iron lanterns, brass oil lanterns, barrels &amp; bistro sets + ajar louvered shutters, beveled hammered steel <em>Ferro</em> &amp; 3-bay Romanesque campanile sky.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-strip">
+      <span><strong>7-Pass Loop:</strong> P1–3 HDRI/PBR/glTF → P4 PCF shadows, FX-masked GTAO &amp; rain puddles → P5 shutters, walnut doors &amp; steel Ferro → P6–7 Romanesque campanile &amp; storm sky.</span>
+      <span style="white-space: nowrap;">100% CC0 Public Domain · Zero Console Errors</span>
+    </footer>
+  </div>
+</body>
+</html>

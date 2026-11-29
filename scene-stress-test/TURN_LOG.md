@@ -103,3 +103,21 @@ Every turn followed the exact cycle: **Edit `scene.html` → Render PNG + Consol
 - **Turns 1–4:** Core scene geometry, camera, lighting, and fixing gross shader/math defects.
 - **Turns 5–12:** Highest visual ROI—true planar reflections, authentic architectural detail, volumetric mist, hero props, and filmic grading.
 - **Turns 13–16:** Targeted photographic polish (fixing subtle grazing reflection artifacts and foreground raindrop impact legibility). Beyond ~16 turns in single-file procedural Three.js, further jumps require photogrammetry/scanned meshes, 4K PBR asset libraries, or path-traced rendering rather than additional prompt iterations.
+
+---
+
+## External CC0 Asset Upgrade & 7-Pass WebGL2 Ceiling Push (`scene_assets.html`)
+
+To test how far the exact same headless Edge visual render-inspect-correct loop scales when paired with **11 CC0 Poly Haven assets** (`vignaioli_night` 360° Italian rainy-night HDRI, 4× 2K scanned Venetian plaster/brick/mossy-stone/cobblestone PBR sets, and 6× photogrammetry glTF models: `street_lamp_02`, `street_lamp_01`, `Lantern_01`, `potted_plant_01`, `outdoor_table_chair_set_01`, `wine_barrel_01`), we ran **7 sequential visual audit passes** with zoomed forensic crops (`--crops`):
+
+| Pass | Upgrade Focus | Visual Defect Caught & Resolved |
+| :---: | :--- | :--- |
+| **Pass 1** | Integrated night HDRI, 4× 2K PBR scans & 6× glTF models via threaded local HTTP server (`ThreadingHTTPServer`) | Caught HDRI overexposure, stretched cobblestone UVs, floating upper balcony urn, and single-threaded TCP drops (`ERR_CONNECTION_REFUSED`). |
+| **Pass 2** | Calibrated nocturnal exposure (`1.06`, `environmentIntensity: 0.22`), 1:1 square cobblestone UVs & grounded quay dressing | Caught additive puddle decal glare strips and clearcoat HDRI sparkles on damp brick walls. |
+| **Pass 3** | Matte damp masonry (`clearcoat: 0.0`, `envMapIntensity: 0.14`) and removed fake additive quay glow planes | Clean 2560×1440 baseline (`0` console errors) matching nocturnal Venice mood. |
+| **Pass 4** | Enabled soft PCF shadows (`shadowMap`), `GTAOPass` crevice occlusion, grounded prop contact AO & world-space cobblestone mirror rain puddles (`walkwayMat.onBeforeCompile`) | Caught `geometryNormal` → `nonPerturbedNormal` r170 GLSL rename, **critical `GTAOPass` bug stamping black AO rectangles over transparent halo/splash sprites** (fixed by wrapping `gtaoPass.render` to hide transparent FX), and wall-lantern housing self-shadowing (`skipShadowCast`). |
+| **Pass 5** | Recessed 3D window alcoves, slightly ajar louvered Venetian shutters, carved walnut double-leaf water-gate doors with brass ring knockers, 2K weathered Istrian stone across all quoins/sills/bridge voussoirs, salt-weathered oak *paline* with brass collars, and beveled hammered stainless steel *Ferro da Prua* + tufted velvet + mahogany floorboards | Zoomed crops revealed the broad steel *Ferro* face reading too dark against the doorway, the stone bridge arch falling slightly into shadow, and one narrow ground-floor shutter touching a doorway arch. |
+| **Pass 6** | Dramatic moonlit silver-indigo stormy cloud break silhouetting the skyline, 3-bay Romanesque arched campanile loggia belfry with dark bronze church bell & golden cross finial, boosted bridge arch masonry lighting & drifting canal mist, dual-temperature *Ferro* sheen, rainwater drips & ground-floor shutter/door guard | Zoomed crops showed the 9 central keystone rain drips reading too evenly spaced like a tiny comb; tuned belfry uplight, *Ferro* specular gradient, walnut door panel relief, and water reflection balance. |
+| **Pass 7** | Asymmetric organic bridge rain trickles, dual-temperature cool/warm metallic *Ferro* rim lights, lifted Romanesque belfry & bridge glow, crisp walnut moldings & 4K side-by-side comparison board (`venice_procedural_vs_assets.png`) | Verified all 3 zoomed audit crops + 4K comparison board (`0` console errors, `0` layout overflows). |
+
+![Venice Procedural vs. External CC0 Assets + WebGL2 Ceiling Comparison](renders/venice_procedural_vs_assets.png)

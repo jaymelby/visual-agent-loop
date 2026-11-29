@@ -11,3 +11,6 @@ desk-2028/renders/screen_*_t*.png
 !desk-2028/renders/desk_turn_09.png
 !desk-2028/renders/desk_turn_16_crop_*.png
 !desk-2028/renders/desk_turn_22_crop_desk_props.png
+scene-stress-test/assets/
+scene-stress-test/renders/venice_p[0-9]*.png
+scene-stress-test/renders/venice_t*.png

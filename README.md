@@ -92,8 +92,15 @@ To push the visual render-inspect-correct loop far beyond 2D UIs, [`scene-stress
 
 ![Venice Rainy Night Canal — Turn 16 Final](scene-stress-test/renders/scene_turn_16.png)
 
-- **Every major leap came from inspecting the PNG**—catching blown-out water shaders (Turn 1), a Bézier bridge-arch cutout bug (Turn 3), hard spotlight cones (Turn 7), unclamped HDR color inversion (Turn 11), and a grazing reflection artifact next to the gondola stern (Turn 14).
-- **Full 16-turn visual gallery & notes:** Read [scene-stress-test/TURN_LOG.md](scene-stress-test/TURN_LOG.md).
+### Procedural Code vs. External CC0 Assets + 7-Pass WebGL2 Ceiling Polish
+
+Applying **11 CC0 Poly Haven assets** (`vignaioli_night` 360° Italian night HDRI, 4× 2K scanned Venetian plaster/brick/stone/cobblestone PBR sets, and 6× photogrammetry glTF European lanterns, terracotta urns, oak wine barrels & wet bistro cafés) followed by **4 additional WebGL2 lookdev passes** (soft PCF shadows, FX-masked `GTAOPass` crevice AO, world-space cobblestone mirror rain puddles, ajar louvered Venetian shutters, carved walnut water-gate doors, a beveled hammered stainless steel *Ferro da Prua*, a 3-bay Romanesque arched campanile belfry with bronze bell, and a moonlit stormy cloud break) pushes single-file Three.js WebGL2 to its visual ceiling:
+
+![Venice Procedural vs. External CC0 3D Assets Comparison](scene-stress-test/renders/venice_procedural_vs_assets.png)
+
+- **Upgraded 2560×1440 render:** [scene_assets_final.png](scene-stress-test/renders/scene_assets_final.png) ([`scene_assets.html`](scene-stress-test/scene_assets.html) · [`download_venice_assets.py`](scene-stress-test/download_venice_assets.py))
+- **Every major leap came from inspecting the PNG**—catching blown-out water shaders (Turn 1), a Bézier bridge-arch cutout bug (Turn 3), unclamped HDR S-curve color inversion (Turn 11), grazing stern reflection glare (Turn 14), HDRI overexposure & cobblestone glare strips (Asset Passes 1–3), and `GTAOPass` depth-stamping transparent halo/splash sprites as black boxes (Asset Pass 4).
+- **Full visual gallery & lookdev notes:** Read [scene-stress-test/TURN_LOG.md](scene-stress-test/TURN_LOG.md).
 
 ---
 

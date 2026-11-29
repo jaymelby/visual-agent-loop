@@ -63,7 +63,7 @@ Expected result: `PROTOTYPE_TESTS_PASSED: 9 interactive journeys verified, 0 lay
 | `templates/executive_slide.html` | Reusable `1920×1080` (16:9 PowerPoint-native 4K) Executive Impact & Roadmap slide template |
 | `UI_TURN_LOG.md` | Turn-by-turn UI visual critique history |
 | `desk-2028/` | Two-stage 4K HTML-on-3D-WebGL showcase (`render_desk.py`, `screen_left.html`, `screen_right.html`, `desk_scene.html`, `TURN_LOG.md`) |
-| `scene-stress-test/` | Isolated 3D WebGL stress test (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`) |
+| `scene-stress-test/` | Isolated 3D WebGL Venice canal stress test (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`, `scene_assets.html`, `download_venice_assets.py`, `comparison.html`) |
 
 ---
 
@@ -123,7 +123,12 @@ Outputs verification screenshots to `renders/proto_checks/` (git-ignored) and fa
 
 ### 3D WebGL Stress Test (`scene-stress-test/render_scene.py`)
 ```powershell
+# 100% procedural Venice Turn 16 baseline
 .\.venv\Scripts\python.exe scene-stress-test\render_scene.py <N> scene.html
+
+# Download 11 CC0 Poly Haven assets (night HDRI + 4x 2K PBR scans + 6x glTF models) and render WebGL2 ceiling showcase
+.\.venv\Scripts\python.exe scene-stress-test\download_venice_assets.py
+.\.venv\Scripts\python.exe scene-stress-test\render_scene.py 24 scene_assets.html --width 1280 --height 720 --dpr 2 --out-name scene_assets_final.png --crops
 ```
 
 ---
@@ -160,4 +165,7 @@ Keep these lessons from previous runs in mind:
 - **KPI baseline alignment:** Keep KPI card headers `white-space: nowrap;` so multi-word titles never wrap onto 2 lines and misalign numerical baselines.
 - **Hidden `<img>` tags:** Never leave `<img src="">` in hidden modals/lightboxes—Playwright's `LAYOUT_DIAGNOSTICS` will flag it as a broken image. Use a 1×1 transparent SVG data URI placeholder until populated.
 - **Case-insensitive `inner_text` tests:** CSS `text-transform: uppercase` affects Playwright's `inner_text()`. Compare `.lower()` in assertions.
-- **3D HDR Post-Processing (if using Three.js):** Always clamp/rolloff HDR values to `[0..1]` *before* applying cubic S-curves (`x*x*(3 - 2*x)`), or values `> 1.5` invert color channels; suppress harsh directional moonlight during planar water reflection passes to prevent grazing `DoubleSide` hull specular glare.
+- **3D HDR Post-Processing & GTAO (Three.js r170+):**
+  - Always clamp/rolloff HDR values to `[0..1]` *before* applying cubic S-curves (`x*x*(3 - 2*x)`), or values `> 1.5` invert color channels; suppress harsh directional moonlight during planar water reflection passes to prevent grazing `DoubleSide` hull specular glare.
+  - When using `GTAOPass`, always hide transparent `THREE.Sprite` quads, additive light cones, rain lines, splash rings, and sky domes during `gtaoPass.render` (wrap `gtaoPass.render` to toggle visibility), otherwise `GTAOPass`'s depth/normal override material stamps solid black AO boxes over every transparent FX quad.
+  - In `MeshPhysicalMaterial.onBeforeCompile` (r170), the unperturbed surface normal inside `#include <normal_fragment_maps>` is `nonPerturbedNormal` (not `geometryNormal`), and clearcoat overrides (`material.clearcoat`, `material.clearcoatRoughness`) belong inside `#include <lights_physical_fragment>`.
