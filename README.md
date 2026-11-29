@@ -154,6 +154,11 @@ Forking the exact **11 CC0 Poly Haven Venetian assets** from [`scene-stress-test
 
 ![Venice Rainy-Night Canal — WebGL2 Ceiling vs. Blender 5.3 Cycles Path Tracing](photo-to-blender/renders/venice_webgl2_vs_blender.png)
 
+### D. Early-2028 Dual-Monitor HNW Workstation — WebGL2 Ceiling vs. Blender 5.3 Cycles Upgrade (`4K 3840×2160 @ 160 spp`, 5 Turns)
+Upgrading the [`desk-2028/`](desk-2028/) flagship workstation natively in Blender 5.3 Cycles pairs both **live 4K HTML-rendered screens (`screen_left.png`, `screen_right.png`)** and all **9 CC0 Poly Haven studio assets** with a **dual-path `LightPath` display shader** (keeping 9pt UI typography 100% tack-sharp to camera rays while casting real colored GI bounce onto the oil-rubbed black walnut desk), real **3D perimeter saddle-stitching** on the obsidian calfskin mat, a 32-flute knurled brass AI dial, smoked-sapphire biometric Touch-ID puck with glowing emerald aura, `2400K` tungsten dome lamp reflections, subsurface-scattered sunlit plant foliage, translucent Belgian linen drapes, and zero-halo `f/2.8` Leica bokeh over the 42nd-floor Manhattan skyline ([`desk2028_scene.py`](photo-to-blender/desk2028_scene.py) · [Final 4K `3840×2160` PNG](photo-to-blender/renders/desk2028_blender_final.png)):
+
+![Early-2028 Dual-Monitor Workstation — WebGL2 Ceiling vs. Blender 5.3 Cycles Path Tracing](photo-to-blender/renders/desk2028_webgl2_vs_blender.png)
+
 - **Full turn-by-turn Blender Cycles critique & bug catches:** Read [photo-to-blender/TURN_LOG.md](photo-to-blender/TURN_LOG.md).
 
 ---

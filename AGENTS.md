@@ -68,7 +68,7 @@ Expected result: `PROTOTYPE_TESTS_PASSED: 12 interactive journeys verified, 0 la
 | `UI_TURN_LOG.md` | Turn-by-turn UI visual critique history |
 | `desk-2028/` | Two-stage 4K HTML-on-3D-WebGL showcase (`render_desk.py`, `screen_left.html`, `screen_right.html`, `desk_scene.html`, `TURN_LOG.md`) |
 | `scene-stress-test/` | Isolated 3D WebGL Venice canal stress test (`render_scene.py`, `SCENE_SPEC.md`, `TURN_LOG.md`, `scene.html`, `scene_assets.html`, `download_venice_assets.py`, `comparison.html`) |
-| `photo-to-blender/` | Headless Blender 5.3 Cycles Photo Reconstruction & Venice Path-Tracing Fork (`render_blender.py`, `download_assets.py`, `desk1_scene.py`, `desk1_generate_art.py`, `desk3_scene.py`, `desk3_generate_art.py`, `venice_blender_scene.py`, `TURN_LOG.md`) |
+| `photo-to-blender/` | Headless Blender 5.3 Cycles Photo Reconstructions & WebGL-to-Cycles Upgrades (`render_blender.py`, `download_assets.py`, `desk1_scene.py`, `desk3_scene.py`, `venice_blender_scene.py`, `desk2028_scene.py`, `desk2028_generate_art.py`, `TURN_LOG.md`) |
 
 ---
 
@@ -162,6 +162,10 @@ Outputs verification screenshots to `renders/proto_checks/` (git-ignored) and fa
 
 # Venice Rainy-Night Canal Cycles Fork (reuses scene-stress-test/assets/): render 2560x1440 QHD + WebGL2-vs-Cycles board
 .\.venv\Scripts\python.exe photo-to-blender\render_blender.py 5 --scene photo-to-blender\venice_blender_scene.py --ref scene-stress-test\renders\scene_assets_final.png --width 2560 --height 1440 --samples 112 --out-name venice_blender_final.png --compare-name venice_webgl2_vs_blender.png --save-blend --left-badge "THREE.JS WEBGL2 (7-PASS CEILING)" --right-badge "BLENDER 5.3 CYCLES PATH TRACING"
+
+# Early-2028 Dual-Monitor HNW Workstation Cycles Upgrade (reuses desk-2028/assets/ & live 4K screens; supports --left-ui / --right-ui):
+.\.venv\Scripts\python.exe photo-to-blender\desk2028_generate_art.py
+.\.venv\Scripts\python.exe photo-to-blender\render_blender.py 5 --scene photo-to-blender\desk2028_scene.py --ref desk-2028\renders\desk_assets_final.png --width 3840 --height 2160 --samples 160 --out-name desk2028_blender_final.png --compare-name desk2028_webgl2_vs_blender.png --save-blend --left-badge "THREE.JS WEBGL2 (6-PASS CEILING)" --right-badge "BLENDER 5.3 CYCLES PATH TRACING"
 ```
 
 ---

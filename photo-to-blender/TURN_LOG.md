@@ -51,3 +51,18 @@
 - **Turn 5 Verification & Final QHD Master Hero (`2560×1440 @ 112 spp`):** Added procedural horizontal louver-slat bump (`ShaderNodeTexWave` sawtooth) to all Venetian wooden shutters, shifted Hero Gondola `+0.22m` further right for 100% clean silhouette on all 6 hammered-steel *Ferro da Prua* prongs with an 18-point sagging hemp mooring rope, deepened fiery amber-orange lantern cores, added subtle backlit rain streaks, and rendered the final QHD `2560×1440` Cycles masterpiece + WebGL2-vs-Cycles comparison board:
   - `photo-to-blender/renders/venice_blender_final.png` (`2560×1440 @ 112 spp`)
   - `photo-to-blender/renders/venice_webgl2_vs_blender.png` (`2400×821`)
+
+---
+
+## Showcase 4 — Early-2028 Dual-Monitor HNW Workstation Cycles Upgrade (`4K 3840×2160 @ 160 spp`, 5 Turns)
+
+**Reference Benchmark:** `desk-2028/renders/desk_assets_final.png` (`3840×2160`, 6-pass Three.js WebGL2 ceiling). Reused both live 4K HTML-rendered displays (`desk-2028/renders/screen_left.png` & `screen_right.png`) plus all **9 CC0 Poly Haven assets** directly from `desk-2028/assets/`.
+
+### Turn-by-Turn Visual Critique & Refinements
+- **Turn 1 (`1280×720 @ 64 spp`, 15.9s, 160 objects):** Exact `29.8°` vertical FOV camera match (`38.05mm`), live 4K screens, fluted oak slats, backlit translucent Belgian linen drapes, real 3D perimeter saddle-stitching on the calfskin desk mat, 32-flute knurled brass AI dial, biometric Touch-ID puck, synced Wealth Pass smartphone, and auto-grounded Poly Haven terracotta plant, stoneware succulent & luxury fountain pen; caught muted grey alabaster screens under AgX (`cam_emit=1.08`), grazing front-fill specular washing the leather mat & walnut desk, and mint glare across the sapphire puck face.
+- **Turn 2 (`1280×720 @ 64 spp`, 15.1s, 161 objects):** Lifted camera-ray UI emission (`cam_emit=2.45`) with `Light Path -> Is Camera Ray` dual-path GI bounce (`gi_emit=3.20`), deepened oil-rubbed walnut & obsidian calfskin (`Specular=0.08`), boosted tungsten dome lamp to `115W @ 2500K`, raised high steel transom bar (`Z=0.855`), and opened lens to `f/2.4`; caught focal plane (`1.98m`) sitting `10.5cm` in front of the `2.085m` monitor planes and `PuckEmeraldGlow` placed above the puck lip tinting the sapphire face.
+- **Turn 3 (`1280×720 @ 64 spp`, 15.2s, 165 objects):** Locked `focus_distance = 2.085m` dead-center on the dual 32" OLED displays (`cam_emit=3.15`, `gamma=1.22`), deepened hand-rubbed American black walnut (`tint 0.18/0.084/0.040`), bumped tungsten dome pool to `175W`, and slimmed monitor frames to brushed-titanium chamfers; caught lingering mint-green tint on the puck center from emissive inner rings & glossy bezel chin reflections.
+- **Turn 4 (`1280×720 @ 64 spp`, 15.1s, 165 objects):** Pushed sunlit Manhattan skyline back to `Y=+9.2m` with `f/2.8` for creamy Leica optical bokeh while preserving tack-sharp monitors (`2.085m`), switched monitor glass bezels to crisp matte obsidian (`coat=0.12`), lowered `PuckEmeraldGlow` below the rim lip (`Z=0.009`), and sharpened UI typography contrast (`gamma=1.30`).
+- **Turn 5 Check & Final Full 4K Master Hero (`3840×2160 @ 160 spp`):** Switched biometric puck center to pure deep matte-obsidian smoked sapphire with non-emissive laser-etched grooves framed cleanly by the glowing emerald outer ring, enriched the warm tungsten lamp pool (`265W @ 2400K`), and rendered the full **4K (`3840×2160`)** Cycles hero + WebGL2-vs-Cycles comparison board + zoomed 4K UI audit crops:
+  - `photo-to-blender/renders/desk2028_blender_final.png` (`3840×2160 @ 160 spp`)
+  - `photo-to-blender/renders/desk2028_webgl2_vs_blender.png` (`2400×821`)
