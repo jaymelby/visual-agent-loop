@@ -53,9 +53,15 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class ThreadedServer(http.server.ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+    request_queue_size = 64
+
+
 def start_local_server(directory: Path):
     handler = functools.partial(QuietHandler, directory=str(directory))
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    httpd = ThreadedServer(("127.0.0.1", 0), handler)
     port = httpd.server_address[1]
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()

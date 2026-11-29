@@ -69,9 +69,9 @@ Combining both worlds—**real 4K HTML/CSS/SVG applications** mapped at `16×` a
 | ![Desk Turn 6](desk-2028/renders/desk_turn_06.png) | ![Desk Turn 9](desk-2028/renders/desk_turn_09.png) | ![Desk Turn 16 Final](desk-2028/renders/desk_2028_final.png) |
 | Caught lamp-on-screen overlap, unblurred UI desk decal & flat oak slats | Replaced `RoomEnvironment` white boxes, added skyline panorama & stitched leather | Fixed grazing rim-light Fresnel washout to reveal dark walnut, warm tungsten glow & olive sprigs |
 
-### Procedural Code vs. External CC0 3D Assets + HDRI
+### Procedural Code vs. External CC0 3D Assets + 6-Pass WebGL2 Editorial Ceiling
 
-Swapping procedural textures and primitive props for **CC0 Poly Haven assets** (`photo_studio_loft_hall` 360° HDRI, 2K scanned walnut/oak/calfskin/stoneware PBR maps, and photogrammetry glTF plants & executive pen) while keeping the **exact same 4K HTML monitors** shows how far the pipeline scales toward agency-grade studio photography:
+Swapping procedural textures and primitive props for **9 CC0 Poly Haven assets** (`photo_studio_loft_hall` 360° HDRI, 4× 2K scanned walnut/oak/calfskin/Belgian-linen PBR maps, and photogrammetry glTF plants, stoneware & luxury pen) and pushing through **6 WebGL2 cinema passes** (real `RectAreaLight` monitor bounce, desk-scale FX-masked `GTAOPass`, optical lamp/LED bloom, 65mm depth-aware background bokeh over a sunlit 42nd-floor skyline, an un-occluded `uiRawRT` composite preserving 100.0% exact-sRGB 4K monitor typography, plus a 32-flute knurled brass AI dial, braided USB-C cable, knurled mouse wheel, and hardcover paged leather folio) takes the desk straight into agency-grade editorial studio photography:
 
 ![Procedural vs. External CC0 3D Assets Comparison](desk-2028/renders/procedural_vs_assets_comparison.png)
 

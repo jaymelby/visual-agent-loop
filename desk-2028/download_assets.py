@@ -64,6 +64,7 @@ def main():
     download_pbr_texture("smoked_walnut_veneer", "2k")
     download_pbr_texture("oak_veneer_01", "2k")
     download_pbr_texture("leather_white", "2k")
+    download_pbr_texture("rough_linen", "2k")
     download_gltf_model("potted_plant_04", "1k")
     download_gltf_model("ceramic_vase_02", "1k")
     download_gltf_model("potted_plant_02", "1k")

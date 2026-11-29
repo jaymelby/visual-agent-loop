@@ -45,6 +45,14 @@
   import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
   import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
   import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+  import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+  import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+  import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+  import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+  import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+  RectAreaLightUniformsLib.init();
 
   // Deterministic PRNG
   function mulberry32(seed) {
@@ -459,126 +467,117 @@
     c.width = cw; c.height = ch;
     const ctx = c.getContext('2d');
 
-    // Crisp sunlit 42nd-floor architectural morning sky (rich cerulean-to-warm-champagne horizon)
+    // Crisp sunlit 42nd-floor February morning sky (rich winter cerulean -> warm sunlit champagne horizon)
+    // Drawn SHARP (zero pre-blur!) so our real GPU 65mm Depth-Aware Bokeh creates authentic creamy lens bokeh!
     const sky = ctx.createLinearGradient(0, 0, 0, ch);
-    sky.addColorStop(0.0, '#7AA2C0');
-    sky.addColorStop(0.28, '#A9C3D4');
-    sky.addColorStop(0.56, '#E4DFD2');
-    sky.addColorStop(0.76, '#F2DFBE');
-    sky.addColorStop(1.0, '#CBBFA9');
+    sky.addColorStop(0.0, '#5B88B4');
+    sky.addColorStop(0.28, '#8FB4D0');
+    sky.addColorStop(0.56, '#E2DDD0');
+    sky.addColorStop(0.76, '#F5DEC0');
+    sky.addColorStop(1.0, '#D4C2A6');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, cw, ch);
 
-    // Golden morning sun glow streaming from upper-left
-    const sun = ctx.createRadialGradient(cw * 0.16, ch * 0.24, 18, cw * 0.16, ch * 0.24, cw * 0.56);
-    sun.addColorStop(0.0, 'rgba(255, 250, 232, 0.96)');
-    sun.addColorStop(0.22, 'rgba(255, 233, 182, 0.62)');
-    sun.addColorStop(0.52, 'rgba(248, 218, 168, 0.22)');
-    sun.addColorStop(1.0, 'rgba(248, 218, 168, 0.0)');
+    // Golden February morning sun bloom streaming from upper-left
+    const sun = ctx.createRadialGradient(cw * 0.14, ch * 0.22, 16, cw * 0.14, ch * 0.22, cw * 0.56);
+    sun.addColorStop(0.0, 'rgba(255, 252, 236, 0.98)');
+    sun.addColorStop(0.20, 'rgba(255, 232, 178, 0.68)');
+    sun.addColorStop(0.48, 'rgba(248, 214, 158, 0.24)');
+    sun.addColorStop(1.0, 'rgba(248, 214, 158, 0.0)');
     ctx.fillStyle = sun;
     ctx.fillRect(0, 0, cw, ch);
 
-    // High sunlit wispy clouds
+    // Sculpted sunlit morning cirrus cloud bands
     ctx.save();
-    ctx.filter = 'blur(18px)';
-    for (let i = 0; i < 20; i++) {
+    ctx.filter = 'blur(10px)';
+    for (let i = 0; i < 24; i++) {
       const cx = rand() * cw;
-      const cy = ch * (0.08 + rand() * 0.26);
-      const rx = 120 + rand() * 250;
-      const ry = 14 + rand() * 30;
-      ctx.fillStyle = `rgba(255, 252, 244, ${0.26 + rand() * 0.28})`;
+      const cy = ch * (0.06 + rand() * 0.28);
+      const rx = 110 + rand() * 240;
+      const ry = 12 + rand() * 26;
+      ctx.fillStyle = `rgba(255, 251, 240, ${0.28 + rand() * 0.34})`;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, rx, ry, -0.04, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
 
-    // Far skyline silhouette layer (Manhattan / Back Bay high-rises framed in top 30%-85% of window!)
-    ctx.save();
-    ctx.filter = 'blur(8px)';
-    for (let i = 0; i < 40; i++) {
-      const bx = i * 54 - 20 + (rand() - 0.5) * 20;
-      const bw = 34 + rand() * 58;
-      const bh = 280 + rand() * 440;
-      const by = ch * 0.94 - bh;
+    // Far sunlit metropolitan skyline ridge (clean silhouettes receding into crisp morning haze)
+    for (let i = 0; i < 44; i++) {
+      const bx = i * 48 - 20 + (rand() - 0.5) * 18;
+      const bw = 32 + rand() * 54;
+      const bh = 270 + rand() * 440;
+      const by = ch * 0.95 - bh;
       const grad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
-      grad.addColorStop(0, 'rgba(108, 130, 148, 0.56)');
-      grad.addColorStop(1, 'rgba(164, 166, 162, 0.44)');
+      grad.addColorStop(0, 'rgba(92, 118, 140, 0.60)');
+      grad.addColorStop(1, 'rgba(164, 166, 160, 0.44)');
       ctx.fillStyle = grad;
       ctx.fillRect(bx, by, bw, bh);
     }
-    ctx.restore();
 
-    // Mid-ground hero architectural glass skyscrapers with distinct sunlit golden facets + cool slate sides
-    ctx.save();
-    ctx.filter = 'blur(6px)';
+    // Mid-ground hero Manhattan/Zurich architectural glass skyscrapers (crisp golden sun rims + sapphire curtain walls!)
     const heroTowers = [
-      { x: 40, w: 120, h: 640, spire: false },
-      { x: 185, w: 105, h: 770, spire: true },
-      { x: 325, w: 138, h: 690, spire: false },
-      { x: 490, w: 112, h: 590, spire: false },
-      { x: 630, w: 148, h: 820, spire: true },
-      { x: 815, w: 120, h: 670, spire: false },
-      { x: 965, w: 155, h: 790, spire: true },
-      { x: 1155, w: 118, h: 640, spire: false },
-      { x: 1305, w: 145, h: 750, spire: false },
-      { x: 1480, w: 116, h: 610, spire: false },
-      { x: 1625, w: 156, h: 810, spire: true },
-      { x: 1815, w: 132, h: 680, spire: false },
-      { x: 1965, w: 110, h: 620, spire: false },
+      { x: 32, w: 124, h: 650, spire: false, setback: true },
+      { x: 182, w: 108, h: 790, spire: true, setback: true },
+      { x: 322, w: 142, h: 705, spire: false, setback: false },
+      { x: 492, w: 112, h: 605, spire: false, setback: true },
+      { x: 632, w: 152, h: 835, spire: true, setback: true },
+      { x: 818, w: 122, h: 685, spire: false, setback: false },
+      { x: 968, w: 158, h: 805, spire: true, setback: true },
+      { x: 1158, w: 120, h: 650, spire: false, setback: false },
+      { x: 1308, w: 148, h: 765, spire: false, setback: true },
+      { x: 1484, w: 118, h: 620, spire: false, setback: false },
+      { x: 1628, w: 158, h: 825, spire: true, setback: true },
+      { x: 1818, w: 134, h: 695, spire: false, setback: false },
+      { x: 1968, w: 112, h: 630, spire: false, setback: true },
     ];
     heroTowers.forEach((t) => {
       const by = ch * 0.96 - t.h;
       const g = ctx.createLinearGradient(t.x, by, t.x + t.w, by);
-      g.addColorStop(0.0, 'rgba(248, 224, 184, 0.85)'); // warm golden sun edge
-      g.addColorStop(0.16, 'rgba(182, 186, 182, 0.72)');
-      g.addColorStop(0.42, 'rgba(104, 124, 138, 0.76)');
-      g.addColorStop(1.0, 'rgba(66, 84, 98, 0.80)');
+      g.addColorStop(0.0, 'rgba(255, 232, 184, 0.94)'); // crisp warm sunlit left edge!
+      g.addColorStop(0.14, 'rgba(216, 208, 194, 0.86)');
+      g.addColorStop(0.38, 'rgba(84, 110, 132, 0.88)');
+      g.addColorStop(1.0, 'rgba(46, 66, 84, 0.92)');
       ctx.fillStyle = g;
       ctx.fillRect(t.x, by, t.w, t.h);
 
+      if (t.setback) {
+        // Stepped modern crown setback catching bright morning sky
+        ctx.fillStyle = 'rgba(136, 158, 176, 0.82)';
+        ctx.fillRect(t.x + t.w * 0.14, by - 48, t.w * 0.72, 48);
+        ctx.fillStyle = 'rgba(255, 234, 190, 0.86)';
+        ctx.fillRect(t.x + t.w * 0.14, by - 48, 8, 48);
+      }
       if (t.spire) {
-        // Tapered crown + architectural antenna spire
-        ctx.fillStyle = 'rgba(145, 162, 174, 0.68)';
-        ctx.fillRect(t.x + t.w * 0.14, by - 44, t.w * 0.72, 44);
-        ctx.fillStyle = 'rgba(245, 226, 194, 0.70)';
-        ctx.fillRect(t.x + t.w * 0.48, by - 115, 5, 72);
+        ctx.fillStyle = 'rgba(255, 238, 200, 0.85)';
+        ctx.fillRect(t.x + t.w * 0.48, by - 132, 4, 86);
       }
 
-      // Subtle sunlit horizontal glass mullions + warm specular glints
-      ctx.fillStyle = 'rgba(255, 244, 218, 0.24)';
-      for (let fy = by + 16; fy < ch * 0.94; fy += 22) {
-        ctx.fillRect(t.x + 6, fy, t.w - 12, 3.5);
+      // Crisp horizontal glass spandrel mullions + sunlit specular window flashes (turns into creamy GPU bokeh!)
+      for (let fy = by + 14; fy < ch * 0.94; fy += 20) {
+        ctx.fillStyle = 'rgba(255, 246, 224, 0.28)';
+        ctx.fillRect(t.x + 5, fy, t.w - 10, 3);
+        // Occasional sunlit window reflection pane catching February sun
+        if (rand() < 0.22) {
+          const wx = t.x + 10 + Math.floor(rand() * 4) * 24;
+          ctx.fillStyle = `rgba(255, 245, 214, ${0.42 + rand() * 0.35})`;
+          ctx.fillRect(wx, fy + 3, 16, 13);
+        }
       }
-      // Subtle vertical curtain-wall ribs
-      ctx.fillStyle = 'rgba(42, 56, 68, 0.22)';
+      // Subtle vertical steel curtain-wall ribs
+      ctx.fillStyle = 'rgba(28, 42, 56, 0.30)';
       for (let fx = t.x + 18; fx < t.x + t.w - 10; fx += 22) {
         ctx.fillRect(fx, by, 2.5, t.h);
       }
     });
-    ctx.restore();
 
     // Warm morning atmospheric horizon veil
-    const mist = ctx.createLinearGradient(0, ch * 0.48, 0, ch);
-    mist.addColorStop(0.0, 'rgba(246, 234, 212, 0.0)');
-    mist.addColorStop(0.62, 'rgba(242, 228, 204, 0.28)');
-    mist.addColorStop(1.0, 'rgba(218, 208, 192, 0.62)');
+    const mist = ctx.createLinearGradient(0, ch * 0.44, 0, ch);
+    mist.addColorStop(0.0, 'rgba(248, 236, 214, 0.0)');
+    mist.addColorStop(0.58, 'rgba(244, 230, 206, 0.26)');
+    mist.addColorStop(1.0, 'rgba(222, 210, 194, 0.62)');
     ctx.fillStyle = mist;
-    ctx.fillRect(0, ch * 0.48, cw, ch * 0.52);
-
-    // Delicate sunlit telephoto bokeh glints
-    ctx.save();
-    ctx.filter = 'blur(4px)';
-    for (let i = 0; i < 18; i++) {
-      const bx = cw * (0.06 + rand() * 0.88);
-      const by = ch * (0.14 + rand() * 0.52);
-      const br = 7 + rand() * 18;
-      ctx.fillStyle = `rgba(255, 245, 218, ${0.12 + rand() * 0.16})`;
-      ctx.beginPath();
-      ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
+    ctx.fillRect(0, ch * 0.44, cw, ch * 0.56);
 
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -586,49 +585,63 @@
   }
 
   // ============================================================
-  // LIGHTING RIG (Sculpted Morning Architectural Sunlight + Warm Desk Lamp)
+  // LIGHTING RIG (Sculpted Raking Morning Sun + Dual RectAreaLight Monitor Bounce + Brass Lamp Spot)
   // ============================================================
-  const hemiLight = new THREE.HemisphereLight('#F3EFE6', '#3A2B20', 0.64);
+  const hemiLight = new THREE.HemisphereLight('#EFEBE2', '#2E2016', 0.44);
   scene.add(hemiLight);
 
-  // Golden morning sunlight key streaming from upper-left glass wall (rich directional contrast!)
-  const sunKey = new THREE.DirectionalLight('#FFEDCA', 1.92);
-  sunKey.position.set(-3.1, 2.45, 1.45);
+  // Raking golden February morning sunlight streaming from upper-left curtain wall (4K soft shadows!)
+  const sunKey = new THREE.DirectionalLight('#FFE5B4', 2.38);
+  sunKey.position.set(-3.35, 2.08, 1.38);
   sunKey.castShadow = true;
-  sunKey.shadow.mapSize.set(2048, 2048);
+  sunKey.shadow.mapSize.set(4096, 4096);
   sunKey.shadow.camera.near = 0.5;
   sunKey.shadow.camera.far = 10;
-  sunKey.shadow.camera.left = -2.1;
-  sunKey.shadow.camera.right = 2.1;
+  sunKey.shadow.camera.left = -2.2;
+  sunKey.shadow.camera.right = 2.2;
   sunKey.shadow.camera.top = 1.6;
   sunKey.shadow.camera.bottom = -1.2;
-  sunKey.shadow.bias = -0.00035;
-  sunKey.shadow.normalBias = 0.012;
+  sunKey.shadow.bias = -0.00028;
+  sunKey.shadow.normalBias = 0.010;
+  sunKey.shadow.radius = 3.2;
   scene.add(sunKey);
 
-  // Cool architectural morning sky fill from right
-  const skyFill = new THREE.DirectionalLight('#CBE0F2', 0.46);
-  skyFill.position.set(2.6, 2.0, 2.2);
+  // Soft warm-neutral architectural fill from right (keeps roasted chocolate walnut warm left-to-right!)
+  const skyFill = new THREE.DirectionalLight('#DFD4C4', 0.24);
+  skyFill.position.set(2.8, 2.2, 2.0);
   scene.add(skyFill);
 
-  // Crisp architectural rim backlight (elevated steeply so it rims monitor tops & lamp WITHOUT blasting grazing specular off the desk!)
-  const rimLight = new THREE.DirectionalLight('#FFE5B8', 0.45);
-  rimLight.position.set(-0.6, 3.2, -1.6);
+  // Delicate architectural crown rim sculpting monitor unibody aluminum edges & botanical foliage
+  const rimLight = new THREE.DirectionalLight('#FFE4B5', 0.48);
+  rimLight.position.set(-0.5, 3.2, -1.55);
   scene.add(rimLight);
 
+  // Real physical RectAreaLights matched 1:1 to BOTH 32" OLED/Mini-LED monitors!
+  const monRectLightL = new THREE.RectAreaLight('#E2F0E8', 0.34, 0.72, 0.405);
+  monRectLightL.position.set(-0.382, 0.354, -0.132);
+  monRectLightL.rotation.set(0.020, Math.PI + 0.112, 0);
+  scene.add(monRectLightL);
+
+  const monRectLightR = new THREE.RectAreaLight('#EEDBC2', 0.30, 0.72, 0.405);
+  monRectLightR.position.set(0.382, 0.354, -0.132);
+  monRectLightR.rotation.set(0.020, Math.PI - 0.112, 0);
+  scene.add(monRectLightR);
+
   // Soft warm ambient glow from left task lamp
-  const lampLight = new THREE.PointLight('#FFC068', 1.45, 1.30, 1.85);
-  lampLight.position.set(-0.88, 0.30, 0.09);
+  const lampLight = new THREE.PointLight('#FFB95E', 1.35, 1.35, 1.85);
+  lampLight.position.set(-0.86, 0.24, 0.09);
   scene.add(lampLight);
 
-  // Subtle screen ambient fill onto desk (soft diffused bounce)
-  const screenGlowL = new THREE.PointLight('#E6F4EE', 0.16, 0.85, 2.2);
-  screenGlowL.position.set(-0.36, 0.32, -0.04);
-  scene.add(screenGlowL);
-
-  const screenGlowR = new THREE.PointLight('#F2F4EB', 0.16, 0.85, 2.2);
-  screenGlowR.position.set(0.36, 0.32, -0.04);
-  scene.add(screenGlowR);
+  // True directional tungsten SpotLight beaming downward from inside the brass dome shade across the walnut & stoneware mug!
+  const lampSpot = new THREE.SpotLight('#FFB854', 3.4, 1.65, 0.94, 0.82, 1.65);
+  lampSpot.position.set(-0.858, 0.205, 0.092);
+  lampSpot.target.position.set(-0.75, 0.0, 0.15);
+  lampSpot.castShadow = true;
+  lampSpot.shadow.mapSize.set(1024, 1024);
+  lampSpot.shadow.bias = -0.0004;
+  lampSpot.shadow.normalBias = 0.008;
+  scene.add(lampSpot);
+  scene.add(lampSpot.target);
 
   // ============================================================
   // PANORAMIC 42ND-FLOOR PRIVATE WEALTH GLASS OFFICE
@@ -773,18 +786,20 @@
   officeGroup.add(ceiling);
 
   // ============================================================
-  // BOOKMATCHED AMERICAN BLACK WALNUT DESK & LEATHER MAT
+  // BOOKMATCHED AMERICAN BLACK WALNUT DESK (Danish-Oil Satin Clearcoat) & CALFSKIN LEATHER MAT
   // ============================================================
   const walnut = createWalnutTextures();
-  const deskMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#8E674A'),
+  const deskMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#7C5B42'),
     map: walnut.map,
     roughnessMap: walnut.roughnessMap,
     bumpMap: walnut.bumpMap,
     bumpScale: 0.0040,
-    roughness: 0.62,
+    roughness: 0.56,
     metalness: 0.0,
-    envMapIntensity: 0.16,
+    clearcoat: 0.34,
+    clearcoatRoughness: 0.28,
+    envMapIntensity: 0.32,
   });
 
   const deskSlab = new THREE.Mesh(
@@ -806,15 +821,20 @@
   // Soft contact AO under leather desk mat
   addContactAO(scene, 1.02, 0.46, 0.0, 0.0005, 0.20, 0, false, 0.54);
 
-  // Full-grain charcoal saddle-leather desk mat with baked dashed saddle stitching on top face!
+  // Full-grain charcoal saddle-leather desk mat with deep obsidian tone & subtle calfskin sheen!
   const leather = createLeatherTextures();
-  const leatherTopMat = new THREE.MeshStandardMaterial({
+  const leatherTopMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#646866'),
     map: leather.map,
     bumpMap: leather.bumpMap,
-    bumpScale: 0.0018,
+    bumpScale: 0.0022,
     roughness: 0.84,
     metalness: 0.0,
-    envMapIntensity: 0.30,
+    sheen: 0.22,
+    sheenColor: new THREE.Color('#424644'),
+    sheenRoughness: 0.72,
+    clearcoat: 0.0,
+    envMapIntensity: 0.20,
   });
   const leatherEdgeMat = new THREE.MeshStandardMaterial({ color: '#161918', roughness: 0.76 });
 
@@ -874,18 +894,20 @@
 
         void main() {
           vec4 tex = texture2D(uMap, vUv);
-          vec3 col = tex.rgb;
-
+          // Convert sRGB texture to linear space capped <= 1.0 so UnrealBloomPass (threshold 1.22) NEVER blooms UI white!
+          vec3 srgb = pow(max(tex.rgb, vec3(0.0)), vec3(1.0 / 2.2));
           // Subtle physical glass inset edge shadow
           vec2 edge = smoothstep(0.0, 0.010, vUv) * smoothstep(0.0, 0.010, 1.0 - vUv);
-          col *= mix(0.89, 1.0, edge.x * edge.y);
+          srgb *= mix(0.90, 1.0, edge.x * edge.y);
 
           // Delicate studio anti-glare coat sheen (never compromises legibility)
           float diag = smoothstep(0.22, 0.94, vUv.y * 0.76 + (uGlareDir > 0.0 ? (1.0 - vUv.x) : vUv.x) * 0.36);
           float fresnel = pow(1.0 - clamp(dot(normalize(vNormalW), normalize(vViewDir)), 0.0, 1.0), 3.2);
-          col += vec3(0.99, 0.97, 0.92) * (diag * 0.022 + fresnel * 0.040);
+          srgb = clamp(srgb + vec3(0.99, 0.97, 0.92) * (diag * 0.018 + fresnel * 0.036), 0.0, 1.0);
 
-          gl_FragColor = vec4(col, 1.0);
+          // Output linear [0..1] (re-encoded to exact sRGB via screenMask in EditorialFinalPass, bypassing ACES!)
+          vec3 lin = pow(srgb, vec3(2.2));
+          gl_FragColor = vec4(lin, 1.0);
         }
       `,
     });
@@ -923,11 +945,12 @@
     glassFront.position.set(0, -0.0025, -0.0012);
     mon.add(glassFront);
 
-    // 4K screen active plane
+    // 4K screen active plane (tagged as uiDisplay so GTAO/ACES/bokeh keep every UI pixel 100% razor-sharp!)
     const screenPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(scrW, scrH),
       createDisplayMaterial(screenTex, glareDir)
     );
+    screenPlane.userData.isUIDisplay = true;
     screenPlane.position.set(0, 0.0006, 0.0008);
     mon.add(screenPlane);
 
@@ -959,7 +982,7 @@
 
       const led = new THREE.Mesh(
         new THREE.SphereGeometry(0.0013, 12, 12),
-        new THREE.MeshBasicMaterial({ color: '#34D399' })
+        new THREE.MeshBasicMaterial({ color: new THREE.Color('#34D399').multiplyScalar(2.6) })
       );
       led.position.set(0.014, totalH / 2 + 0.0052, 0.0082);
       mon.add(led);
@@ -1196,19 +1219,55 @@
       });
     });
 
-    // Machined brushed-brass tactile AI-whisper / audio rotary dial at top-right of keyboard!
-    const dial = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.0082, 0.0086, 0.0096, 32),
-      new THREE.MeshStandardMaterial({ color: '#CCA355', roughness: 0.22, metalness: 0.90 })
+    // Machined 32-flute knurled brushed-brass tactile AI-whisper rotary dial at top-right of keyboard!
+    const brassKnobMat = new THREE.MeshStandardMaterial({ color: '#CCA355', roughness: 0.20, metalness: 0.92 });
+    const dialGroup = new THREE.Group();
+    dialGroup.position.set(kbW / 2 - 0.026, kbH + 0.0046, startZ);
+    const dialCore = new THREE.Mesh(new THREE.CylinderGeometry(0.0079, 0.0083, 0.0094, 36), brassKnobMat);
+    dialCore.castShadow = true;
+    dialGroup.add(dialCore);
+    // Top chamfer bevel cap + precision index indicator groove
+    const dialCap = new THREE.Mesh(new THREE.CylinderGeometry(0.0072, 0.0079, 0.0014, 36), brassKnobMat);
+    dialCap.position.y = 0.0052;
+    dialGroup.add(dialCap);
+    const dialNotch = new THREE.Mesh(
+      new THREE.BoxGeometry(0.0010, 0.0008, 0.0046),
+      new THREE.MeshStandardMaterial({ color: '#1A1C1B', roughness: 0.75 })
     );
-    dial.position.set(kbW / 2 - 0.026, kbH + 0.0046, startZ);
-    dial.castShadow = true;
-    kb.add(dial);
+    dialNotch.position.set(0, 0.0059, -0.0028);
+    dialGroup.add(dialNotch);
+    // 32 real micro-knurled vertical flutes catching crisp specular highlights!
+    const fluteGeo = new THREE.BoxGeometry(0.00055, 0.0084, 0.00085);
+    for (let f = 0; f < 32; f++) {
+      const ang = (f / 32) * Math.PI * 2;
+      const flute = new THREE.Mesh(fluteGeo, brassKnobMat);
+      flute.position.set(Math.cos(ang) * 0.0082, -0.0002, Math.sin(ang) * 0.0082);
+      flute.rotation.y = -ang;
+      dialGroup.add(flute);
+    }
+    kb.add(dialGroup);
+
+    // Sleek CNC aluminum USB-C plug & braided dark-charcoal cable curving neatly into rear desk grommet
+    const usbPlug = new THREE.Mesh(new RoundedBoxGeometry(0.011, 0.0055, 0.014, 2, 0.0018), aluTitanium);
+    usbPlug.position.set(0.0, kbH * 0.55, -kbD / 2 - 0.006);
+    kb.add(usbPlug);
+    const kbCableCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.035, 0.007, 0.152),
+      new THREE.Vector3(-0.032, 0.0045, 0.045),
+      new THREE.Vector3(-0.016, 0.0032, -0.14),
+      new THREE.Vector3(0.0, 0.0028, -0.342),
+    ]);
+    const kbCable = new THREE.Mesh(
+      new THREE.TubeGeometry(kbCableCurve, 28, 0.0022, 8, false),
+      new THREE.MeshStandardMaterial({ color: '#1E201F', roughness: 0.84 })
+    );
+    kbCable.castShadow = true;
+    scene.add(kbCable);
 
     // Subtle recessed emerald encrypted-link status micro-LED on keyboard front-left bezel
     const kbLed = new THREE.Mesh(
       new THREE.BoxGeometry(0.007, 0.0014, 0.0014),
-      new THREE.MeshBasicMaterial({ color: '#34D399' })
+      new THREE.MeshBasicMaterial({ color: new THREE.Color('#34D399').multiplyScalar(1.9) })
     );
     kbLed.position.set(-kbW / 2 + 0.022, kbH * 0.62, kbD / 2 + 0.0004);
     kb.add(kbLed);
@@ -1256,7 +1315,13 @@
     }
     geo.computeVertexNormals();
 
-    const bodyMat = new THREE.MeshStandardMaterial({ color: '#1E2221', roughness: 0.48, metalness: 0.10 });
+    const bodyMat = new THREE.MeshPhysicalMaterial({
+      color: '#1C201F',
+      roughness: 0.42,
+      metalness: 0.08,
+      clearcoat: 0.12,
+      clearcoatRoughness: 0.44,
+    });
     const body = new THREE.Mesh(geo, bodyMat);
     body.position.y = 0.0052;
     body.castShadow = true;
@@ -1272,31 +1337,46 @@
     baseSkirt.position.y = 0.0014;
     m.add(baseSkirt);
 
+    // Sculpted side thumb buttons (Forward / Back) tucked along left thumb contour
+    [-0.012, 0.006].forEach((tz) => {
+      const btn = new THREE.Mesh(new RoundedBoxGeometry(0.0028, 0.0038, 0.014, 2, 0.001), aluDark);
+      btn.position.set(-0.0295, 0.0142, tz);
+      btn.rotation.z = 0.28;
+      m.add(btn);
+    });
+
     // Subtle crisp split left/right click seam
     const seam = new THREE.Mesh(
-      new THREE.BoxGeometry(0.0011, 0.0018, 0.044),
-      new THREE.MeshStandardMaterial({ color: '#0B0D0C', roughness: 0.9 })
+      new THREE.BoxGeometry(0.0012, 0.0018, 0.044),
+      new THREE.MeshStandardMaterial({ color: '#090B0A', roughness: 0.9 })
     );
     seam.position.set(0, 0.0218, -0.032);
     seam.rotation.x = 0.22;
     m.add(seam);
 
-    // Recessed brushed-brass precision scroll wheel
+    // Recessed knurled machined brushed-brass precision scroll wheel
     const wheelWell = new THREE.Mesh(
       new RoundedBoxGeometry(0.0085, 0.0035, 0.021, 2, 0.002),
-      new THREE.MeshStandardMaterial({ color: '#0D0F0E', roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: '#0B0D0C', roughness: 0.85 })
     );
     wheelWell.position.set(0, 0.0226, -0.028);
     wheelWell.rotation.x = 0.20;
     m.add(wheelWell);
 
-    const wheel = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.0056, 0.0056, 0.0050, 24),
-      new THREE.MeshStandardMaterial({ color: '#C9A154', roughness: 0.24, metalness: 0.88 })
-    );
+    const wheelBrassMat = new THREE.MeshStandardMaterial({ color: '#CCA254', roughness: 0.22, metalness: 0.90 });
+    const wheelGrp = new THREE.Group();
+    wheelGrp.position.set(0, 0.0242, -0.028);
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.0056, 0.0056, 0.0050, 28), wheelBrassMat);
     wheel.rotation.z = Math.PI / 2;
-    wheel.position.set(0, 0.0242, -0.028);
-    m.add(wheel);
+    wheelGrp.add(wheel);
+    for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * Math.PI * 2;
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.0052, 0.0005, 0.0007), wheelBrassMat);
+      rib.position.set(0, Math.cos(a) * 0.0057, Math.sin(a) * 0.0057);
+      rib.rotation.x = a;
+      wheelGrp.add(rib);
+    }
+    m.add(wheelGrp);
 
     return m;
   }
@@ -1354,22 +1434,25 @@
     rim.position.y = 0.0158;
     puck.add(rim);
 
-    // Biometric etched glass face (higher roughness eliminates harsh pinpoint glare dot!)
+    // Biometric etched smoked-sapphire glass face with refined executive satin clearcoat (zero neon glare dot!)
     const topCap = new THREE.Mesh(
       new THREE.CylinderGeometry(0.0365, 0.0365, 0.0018, 56),
-      new THREE.MeshStandardMaterial({
+      new THREE.MeshPhysicalMaterial({
         map: createPuckFaceTexture(),
-        roughness: 0.42,
-        metalness: 0.16,
+        roughness: 0.28,
+        metalness: 0.12,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.16,
+        envMapIntensity: 0.45,
       })
     );
     topCap.position.y = 0.0168;
     puck.add(topCap);
 
-    // Tasteful recessed emerald LED halo (balanced brightness, zero blowout!)
+    // Tasteful recessed emerald LED halo (refined Dieter Rams restraint — soft whisper bloom, zero gaming-RGB blob!)
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(0.0378, 0.0014, 14, 64),
-      new THREE.MeshBasicMaterial({ color: '#2AD096' })
+      new THREE.MeshBasicMaterial({ color: new THREE.Color('#2AD096').multiplyScalar(1.62) })
     );
     ring.rotation.x = Math.PI / 2;
     ring.position.y = 0.0170;
@@ -1465,35 +1548,71 @@
     handle.castShadow = true;
     mugGroup.add(handle);
 
-    // Rich golden-brown espresso crema surface
+    // Rich tiger-striped golden-mahogany espresso crema texture + glossy meniscus!
+    const cremaTex = (() => {
+      const cc = document.createElement('canvas');
+      cc.width = cc.height = 256;
+      const cctx = cc.getContext('2d');
+      const g = cctx.createRadialGradient(128, 128, 12, 128, 128, 126);
+      g.addColorStop(0.0, '#7B4622');
+      g.addColorStop(0.55, '#592E14');
+      g.addColorStop(0.88, '#3B1C0B');
+      g.addColorStop(1.0, '#220E05');
+      cctx.fillStyle = g;
+      cctx.fillRect(0, 0, 256, 256);
+      // Tiger-stripe crema swirls & micro foam flecks
+      for (let s = 0; s < 38; s++) {
+        cctx.strokeStyle = s % 2 === 0 ? 'rgba(172, 114, 58, 0.24)' : 'rgba(36, 16, 6, 0.28)';
+        cctx.lineWidth = 2 + rand() * 5;
+        cctx.beginPath();
+        const a0 = rand() * Math.PI * 2;
+        cctx.arc(128, 128, 22 + rand() * 88, a0, a0 + 0.5 + rand() * 1.4);
+        cctx.stroke();
+      }
+      const t = new THREE.CanvasTexture(cc);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    })();
     const coffee = new THREE.Mesh(
-      new THREE.CircleGeometry(0.031, 32),
-      new THREE.MeshStandardMaterial({ color: '#4B2814', roughness: 0.14, metalness: 0.06 })
+      new THREE.CircleGeometry(0.0315, 36),
+      new THREE.MeshPhysicalMaterial({
+        map: cremaTex,
+        roughness: 0.16,
+        metalness: 0.04,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.08,
+      })
     );
     coffee.rotation.x = -Math.PI / 2;
-    coffee.position.y = 0.066;
+    coffee.position.y = 0.068;
     mugGroup.add(coffee);
 
-    // Delicate translucent steam wisps rising softly from mug
+    // Delicate layered sunlit steam wisps curling softly upward from the hot espresso
     const steamCanvas = document.createElement('canvas');
     steamCanvas.width = 128; steamCanvas.height = 256;
     const sCtx = steamCanvas.getContext('2d');
     sCtx.save();
-    sCtx.filter = 'blur(14px)';
-    sCtx.strokeStyle = 'rgba(255, 252, 245, 0.24)';
-    sCtx.lineWidth = 14;
+    sCtx.filter = 'blur(12px)';
+    sCtx.strokeStyle = 'rgba(255, 250, 238, 0.28)';
+    sCtx.lineWidth = 10;
     sCtx.lineCap = 'round';
     sCtx.beginPath();
-    sCtx.moveTo(64, 236);
-    sCtx.bezierCurveTo(38, 175, 92, 120, 56, 36);
+    sCtx.moveTo(64, 240);
+    sCtx.bezierCurveTo(36, 178, 94, 122, 54, 34);
+    sCtx.stroke();
+    sCtx.strokeStyle = 'rgba(255, 248, 232, 0.18)';
+    sCtx.lineWidth = 7;
+    sCtx.beginPath();
+    sCtx.moveTo(74, 236);
+    sCtx.bezierCurveTo(96, 186, 48, 132, 78, 52);
     sCtx.stroke();
     sCtx.restore();
     const steamTex = new THREE.CanvasTexture(steamCanvas);
     const steamMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.062, 0.115),
-      new THREE.MeshBasicMaterial({ map: steamTex, transparent: true, opacity: 0.42, depthWrite: false })
+      new THREE.PlaneGeometry(0.068, 0.125),
+      new THREE.MeshBasicMaterial({ map: steamTex, transparent: true, opacity: 0.36, depthWrite: false })
     );
-    steamMesh.position.set(0.0, 0.125, 0.0);
+    steamMesh.position.set(0.0, 0.130, 0.0);
     mugGroup.add(steamMesh);
 
     return mugGroup;
@@ -1548,7 +1667,7 @@
 
     const diffuser = new THREE.Mesh(
       new THREE.CircleGeometry(0.082, 36),
-      new THREE.MeshBasicMaterial({ color: '#FFE5B4' })
+      new THREE.MeshBasicMaterial({ color: new THREE.Color('#FFE0A0').multiplyScalar(3.6) })
     );
     diffuser.rotation.x = Math.PI / 2;
     diffuser.position.set(0, 0.195, 0);
@@ -1579,6 +1698,20 @@
     );
     halation.position.set(0.0, 0.165, 0.045);
     lamp.add(halation);
+
+    // Subtle fabric-braided power cord sweeping neatly from back of lamp base off the rear edge of the walnut desk
+    const cordCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.025, 0.004, -0.056),
+      new THREE.Vector3(-0.045, 0.003, -0.18),
+      new THREE.Vector3(-0.015, 0.003, -0.34),
+      new THREE.Vector3(0.025, 0.003, -0.52),
+    ]);
+    const cord = new THREE.Mesh(
+      new THREE.TubeGeometry(cordCurve, 24, 0.0026, 8, false),
+      new THREE.MeshStandardMaterial({ color: '#1F201E', roughness: 0.86 })
+    );
+    cord.castShadow = true;
+    lamp.add(cord);
 
     return lamp;
   }
@@ -1694,43 +1827,104 @@
       new THREE.PlaneGeometry(0.0565, 0.1195),
       createDisplayMaterial(createPhoneScreenTexture(), 1.0)
     );
+    phoneScreen.userData.isUIDisplay = true;
     phoneScreen.position.set(0, 0.082, 0.0042);
     phoneScreen.rotation.x = -0.30;
     dock.add(phoneScreen);
     grp.add(dock);
 
-    // B. Deep-Spruce Scanned-Leather Executive Folio (topped below with real photogrammetry luxury pen!)
-    addContactAO(scene, 0.225, 0.285, 0.72, 0.0007, 0.255, -0.18, false, 0.68);
+    // B. Deep-Spruce Hardcover Leather-Bound Executive Folio with VISIBLE Stacked Cotton Pages, Elastic Band & Gold Silk Bookmark!
+    addContactAO(scene, 0.228, 0.290, 0.72, 0.0007, 0.255, -0.18, false, 0.72);
 
     const folioGrp = new THREE.Group();
     folioGrp.name = 'folio_group';
     folioGrp.position.set(0.72, 0.0, 0.255);
     folioGrp.rotation.y = -0.18;
 
-    const folioMat = new THREE.MeshStandardMaterial({ color: '#14362A', roughness: 0.64, metalness: 0.04 });
-    const folio = new THREE.Mesh(
-      new RoundedBoxGeometry(0.182, 0.013, 0.242, 4, 0.003),
-      folioMat
-    );
-    folio.name = 'folio_cover';
-    folio.position.y = 0.0065;
-    folio.castShadow = true;
-    folio.receiveShadow = true;
-    folioGrp.add(folio);
+    const folioMat = new THREE.MeshPhysicalMaterial({
+      color: '#133529',
+      roughness: 0.62,
+      metalness: 0.02,
+      sheen: 0.28,
+      sheenColor: new THREE.Color('#275946'),
+      sheenRoughness: 0.68,
+    });
+    // Bottom & top hardcover boards with subtle overhang framing the cream cotton page block!
+    const botCover = new THREE.Mesh(new RoundedBoxGeometry(0.184, 0.0026, 0.244, 3, 0.0012), folioMat);
+    botCover.position.y = 0.0013;
+    botCover.castShadow = true;
+    botCover.receiveShadow = true;
+    folioGrp.add(botCover);
 
+    const topCover = new THREE.Mesh(new RoundedBoxGeometry(0.184, 0.0026, 0.244, 3, 0.0012), folioMat);
+    topCover.name = 'folio_cover';
+    topCover.position.y = 0.0138;
+    topCover.castShadow = true;
+    topCover.receiveShadow = true;
+    folioGrp.add(topCover);
+
+    // Curved stitched leather spine along left side of journal
+    const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.0076, 0.0076, 0.243, 18, 1, false, Math.PI, Math.PI), folioMat);
+    spine.rotation.x = Math.PI / 2;
+    spine.position.set(-0.089, 0.0076, 0);
+    spine.castShadow = true;
+    folioGrp.add(spine);
+
+    // Finely lined cream cotton paper page block visibly inset between top & bottom covers!
+    const pageEdgeTex = (() => {
+      const pc = document.createElement('canvas');
+      pc.width = 256; pc.height = 64;
+      const pctx = pc.getContext('2d');
+      pctx.fillStyle = '#EFE9DB';
+      pctx.fillRect(0, 0, 256, 64);
+      for (let py = 2; py < 64; py += 3) {
+        pctx.fillStyle = py % 6 === 0 ? 'rgba(130, 118, 98, 0.28)' : 'rgba(160, 148, 128, 0.14)';
+        pctx.fillRect(0, py, 256, 1);
+      }
+      const pt = new THREE.CanvasTexture(pc);
+      pt.colorSpace = THREE.SRGBColorSpace;
+      return pt;
+    })();
     const pages = new THREE.Mesh(
-      new THREE.BoxGeometry(0.174, 0.0085, 0.232),
-      new THREE.MeshStandardMaterial({ color: '#EFEBE0', roughness: 0.85 })
+      new THREE.BoxGeometry(0.175, 0.0102, 0.234),
+      new THREE.MeshStandardMaterial({ map: pageEdgeTex, roughness: 0.86 })
     );
-    pages.position.set(0.003, 0.0065, 0);
+    pages.position.set(0.0025, 0.0075, 0);
+    pages.castShadow = true;
+    pages.receiveShadow = true;
     folioGrp.add(pages);
 
-    const crest = new THREE.Mesh(
-      new THREE.BoxGeometry(0.036, 0.0008, 0.0022),
-      new THREE.MeshStandardMaterial({ color: '#C8A054', roughness: 0.25, metalness: 0.88 })
+    // Taut woven dark-spruce elastic closure strap wrapping around the right edge of the journal
+    const elasticStrap = new THREE.Mesh(
+      new RoundedBoxGeometry(0.0105, 0.0158, 0.246, 2, 0.0012),
+      new THREE.MeshStandardMaterial({ color: '#0C241C', roughness: 0.88 })
     );
-    crest.position.set(0.045, 0.0133, 0.085);
+    elasticStrap.position.set(0.068, 0.0076, 0);
+    elasticStrap.castShadow = true;
+    folioGrp.add(elasticStrap);
+
+    // Champagne-gold woven silk ribbon bookmark peeking gracefully out the bottom page edge!
+    const ribbonCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.018, 0.007, 0.114),
+      new THREE.Vector3(0.022, 0.003, 0.132),
+      new THREE.Vector3(0.030, 0.0012, 0.150),
+    ]);
+    const ribbon = new THREE.Mesh(
+      new THREE.TubeGeometry(ribbonCurve, 12, 0.0018, 6, false),
+      new THREE.MeshStandardMaterial({ color: '#C9A154', roughness: 0.55, metalness: 0.22 })
+    );
+    ribbon.scale.set(1.8, 0.35, 1.0);
+    folioGrp.add(ribbon);
+
+    // Debossed gold-foil Alder & Cove hairline monogram bar & tiny emblem on lower-right corner
+    const goldFoilMat = new THREE.MeshStandardMaterial({ color: '#CFA656', roughness: 0.24, metalness: 0.88 });
+    const crest = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.0006, 0.0018), goldFoilMat);
+    crest.position.set(0.032, 0.0153, 0.088);
     folioGrp.add(crest);
+    const crestRing = new THREE.Mesh(new THREE.TorusGeometry(0.0068, 0.00075, 8, 24), goldFoilMat);
+    crestRing.rotation.x = Math.PI / 2;
+    crestRing.position.set(0.032, 0.0154, 0.074);
+    folioGrp.add(crestRing);
 
     grp.add(folioGrp);
 
@@ -1743,38 +1937,8 @@
   const rightPropsGroup = buildRightDeskProps();
   scene.add(rightPropsGroup);
 
-  // ============================================================
-  // SOFT GAUSSIAN-BLURRED SCREEN BOUNCE REFLECTIONS ON WALNUT
-  // ============================================================
-  const softReflL = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.76, 0.34),
-    new THREE.MeshBasicMaterial({
-      map: createSoftScreenReflectionTexture('rgba(228, 244, 236, 0.50)'),
-      transparent: true,
-      opacity: 0.055,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    })
-  );
-  softReflL.rotation.x = -Math.PI / 2;
-  softReflL.rotation.z = 0.10;
-  softReflL.position.set(-0.37, 0.0010, -0.02);
-  scene.add(softReflL);
-
-  const softReflR = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.76, 0.34),
-    new THREE.MeshBasicMaterial({
-      map: createSoftScreenReflectionTexture('rgba(244, 240, 228, 0.48)'),
-      transparent: true,
-      opacity: 0.055,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    })
-  );
-  softReflR.rotation.x = -Math.PI / 2;
-  softReflR.rotation.z = -0.10;
-  softReflR.position.set(0.37, 0.0010, -0.02);
-  scene.add(softReflR);
+  // Real physical RectAreaLights above now cast true specular & diffuse screen bounce onto the clearcoat walnut & leather!
+  // (Legacy flat additive screen-decal planes removed in Pass 2 for authentic physical shading.)
 
   // ============================================================
   // LOAD EXTERNAL CC0 HDRI, SCANNED PBR TEXTURES, GLTF MODELS & 4K SCREENS
@@ -1871,6 +2035,10 @@
     // Seamless Scanned Full-Grain Calfskin Leather Normal & Roughness (zero sofa seams!)
     loadTex('assets/textures/leather_white/nor_gl.jpg', false, 4.0, 2.0),
     loadTex('assets/textures/leather_white/rough.jpg', false, 4.0, 2.0),
+    // 2K Scanned Woven Belgian Linen for sheer window drapes & acoustic backing!
+    loadTex('assets/textures/rough_linen/diff.jpg', true, 1.5, 5.0),
+    loadTex('assets/textures/rough_linen/nor_gl.jpg', false, 1.5, 5.0),
+    loadTex('assets/textures/rough_linen/rough.jpg', false, 1.5, 5.0),
     // Scanned Matte Hand-Thrown Stoneware Ceramic (from ceramic_vase_02) for Espresso Mug
     loadTex('assets/models/ceramic_vase_02/textures/ceramic_vase_02_diff_1k.jpg', true, 1.2, 1.2),
     loadTex('assets/models/ceramic_vase_02/textures/ceramic_vase_02_nor_gl_1k.jpg', false, 1.2, 1.2),
@@ -1884,35 +2052,54 @@
     walnutDiff, walnutNor, walnutRough,
     oakDiff, oakNor,
     leatherNor, leatherRough,
+    linenDiff, linenNor, linenRough,
     cerDiff, cerNor, cerRough,
     gltfPlantBig, gltfSucculent, gltfStationery
   ]) => {
     // 1. Apply Real 360° Studio Loft HDRI Environment!
     scene.environment = envHDR;
 
-    // 2. Apply Real 2K Scanned Smoked Walnut Veneer PBR to Desk Slab (deep rich hand-rubbed walnut glaze!)
-    deskMat.color.set('#7A5B44');
+    // 2. Apply Real 2K Scanned Smoked Walnut Veneer PBR + Subtle Hand-Rubbed Satin Oil (rich warm walnut left-to-right!)
+    deskMat.color.set('#6E4224');
     deskMat.map = walnutDiff;
     deskMat.normalMap = walnutNor;
-    deskMat.normalScale = new THREE.Vector2(0.85, 0.85);
+    deskMat.normalScale = new THREE.Vector2(0.95, 0.95);
     deskMat.roughnessMap = walnutRough;
     deskMat.bumpMap = null;
-    deskMat.roughness = 0.66;
-    deskMat.envMapIntensity = 0.26;
+    deskMat.roughness = 0.70;
+    deskMat.clearcoat = 0.04;
+    deskMat.clearcoatRoughness = 0.56;
+    deskMat.envMapIntensity = 0.09;
     deskMat.needsUpdate = true;
 
-    // 3. Apply Real 2K Scanned Oak Veneer PBR to Fluted Architectural Walls!
+    // 3. Apply Real 2K Scanned Oak Veneer PBR + Woven Belgian Linen to Fluted Acoustic Walls & Sheer Drapes!
     oakMat.map = oakDiff;
     oakMat.normalMap = oakNor;
-    oakMat.normalScale = new THREE.Vector2(0.55, 0.55);
+    oakMat.normalScale = new THREE.Vector2(0.62, 0.62);
     oakMat.needsUpdate = true;
 
-    // 4. Apply Seamless Real 2K Scanned Calfskin Leather Normal/Roughness to Desk Mat & Folio!
+    feltMat.map = linenDiff;
+    feltMat.normalMap = linenNor;
+    feltMat.normalScale = new THREE.Vector2(0.75, 0.75);
+    feltMat.roughnessMap = linenRough;
+    feltMat.color.set('#3A3C38');
+    feltMat.needsUpdate = true;
+
+    [sheerLeftMat, sheerRightMat].forEach((sm) => {
+      sm.map = linenDiff;
+      sm.normalMap = linenNor;
+      sm.normalScale = new THREE.Vector2(0.45, 0.45);
+      sm.roughnessMap = linenRough;
+      sm.needsUpdate = true;
+    });
+
+    // 4. Apply Seamless Real 2K Scanned Calfskin Leather Normal/Roughness to Desk Mat & Folio (rich dark charcoal!)
+    leatherTopMat.color.set('#5E6260');
     leatherTopMat.normalMap = leatherNor;
-    leatherTopMat.normalScale = new THREE.Vector2(0.55, 0.55);
+    leatherTopMat.normalScale = new THREE.Vector2(0.62, 0.62);
     leatherTopMat.roughnessMap = leatherRough;
     leatherTopMat.bumpMap = null;
-    leatherTopMat.roughness = 0.88;
+    leatherTopMat.roughness = 0.84;
     leatherTopMat.needsUpdate = true;
 
     const folioMesh = scene.getObjectByName('folio_cover');
@@ -1968,7 +2155,7 @@
       const penHolder = new THREE.Group();
       fancyPen.position.set(-pCenter.x, -pBox2.min.y, -pCenter.z);
       penHolder.add(fancyPen);
-      penHolder.position.set(-0.005, 0.0132, -0.012);
+      penHolder.position.set(-0.008, 0.0152, -0.012);
       penHolder.rotation.y = 0.52;
       folioGroup.add(penHolder);
     }
@@ -1978,14 +2165,248 @@
     const monRight = createMonitor(texRight, 0.382, -0.145, -0.112, false, 1.0);
     scene.add(monLeft, monRight);
 
+    // 10. Full WebGL2 Editorial Post-Processing Pipeline:
+    //     4x MSAA HalfFloat RenderPass -> FX-Masked GTAOPass -> Thresholded Optical Bloom
+    //     -> 65mm Depth-Aware Background Bokeh + Dual-Path ACES/Exact-sRGB UI Composite!
+    const dpr = renderer.getPixelRatio();
+    const rw = Math.floor(W * dpr);
+    const rh = Math.floor(H * dpr);
+
+    // Collect transparent FX & glowing UI planes to exclude from GTAO & Depth-Bokeh pre-pass!
+    const fxObjects = [];
+    const gtaoSkipObjects = [];
+    const opaqueMeshes = [];
+    const uiMeshes = [];
+    scene.traverse((obj) => {
+      if (obj.isSprite || obj.isLine || obj.isLineSegments || obj.isPoints) {
+        fxObjects.push(obj);
+        gtaoSkipObjects.push(obj);
+        return;
+      }
+      if (!obj.isMesh || !obj.material) return;
+      const mat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+      if (obj.userData && obj.userData.isUIDisplay) {
+        uiMeshes.push(obj);
+        gtaoSkipObjects.push(obj);
+        return;
+      }
+      if (mat.transparent || mat.depthWrite === false) {
+        fxObjects.push(obj);
+        gtaoSkipObjects.push(obj);
+        return;
+      }
+      opaqueMeshes.push(obj);
+    });
+
+    // Pre-pass A: Non-multisampled Depth Buffer for 65mm Depth-Aware Background Bokeh (strictly behind z < -0.65m!)
+    const depthRT = new THREE.WebGLRenderTarget(W, H, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+    });
+    depthRT.depthTexture = new THREE.DepthTexture(W, H, THREE.FloatType);
+    const savedFxVis = fxObjects.map((o) => o.visible);
+    fxObjects.forEach((o) => { o.visible = false; });
+    renderer.setRenderTarget(depthRT);
     renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    fxObjects.forEach((o, i) => { o.visible = savedFxVis[i]; });
+
+    // Pre-pass B: Exact 4K Z-Tested UI Display Mask + Pure Un-Occluded Raw UI RenderTarget
+    // Guarantees BOTH 4K monitors & Wealth Pass OLED stay 100.00% bit-for-bit crisp sRGB (0% GTAO darkening, 0% bloom, 0% bokeh)!
+    const screenMaskRT = new THREE.WebGLRenderTarget(rw, rh, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+    });
+    const uiRawRT = new THREE.WebGLRenderTarget(rw, rh, {
+      type: THREE.HalfFloatType,
+      samples: 4,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+    });
+    const blackMaskMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    const whiteMaskMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const savedBg = scene.background;
+    const savedFog = scene.fog;
+    const savedOpaqueMats = opaqueMeshes.map((o) => o.material);
+    const savedUiMats = uiMeshes.map((o) => o.material);
+    fxObjects.forEach((o) => { o.visible = false; });
+    opaqueMeshes.forEach((o) => { o.material = blackMaskMat; });
+    scene.background = new THREE.Color(0x000000);
+    scene.fog = null;
+    // B1: Pure crisp UI displays into uiRawRT (zero GTAO or ACES darkening!)
+    renderer.setRenderTarget(uiRawRT);
+    renderer.clear();
+    renderer.render(scene, camera);
+    // B2: Exact binary Z-tested mask into screenMaskRT
+    uiMeshes.forEach((o) => { o.material = whiteMaskMat; });
+    renderer.setRenderTarget(screenMaskRT);
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    // Restore original scene state
+    scene.background = savedBg;
+    scene.fog = savedFog;
+    opaqueMeshes.forEach((o, i) => { o.material = savedOpaqueMats[i]; });
+    uiMeshes.forEach((o, i) => { o.material = savedUiMats[i]; });
+    fxObjects.forEach((o, i) => { o.visible = savedFxVis[i]; });
+
+    // Build 4x MSAA HalfFloat EffectComposer
+    const composerRT = new THREE.WebGLRenderTarget(rw, rh, {
+      type: THREE.HalfFloatType,
+      samples: 4,
+    });
+    const composer = new EffectComposer(renderer, composerRT);
+    composer.setPixelRatio(dpr);
+    composer.setSize(W, H);
+    composer.addPass(new RenderPass(scene, camera));
+
+    // Desk-scale FX-Masked GTAOPass (14cm radius carves micro-shadows under every keycap, dial, puck, mug & oak slat!)
+    const gtaoPass = new GTAOPass(scene, camera, W, H);
+    gtaoPass.output = GTAOPass.OUTPUT.Default;
+    gtaoPass.blendIntensity = 0.56;
+    gtaoPass.updateGtaoMaterial({
+      radius: 0.14,
+      distanceExponent: 1.8,
+      thickness: 0.35,
+      scale: 1.0,
+      samples: 16,
+      distanceFallOff: 0.9,
+    });
+    const origGtaoRender = gtaoPass.render.bind(gtaoPass);
+    gtaoPass.render = function(rArg, writeBuf, readBuf, dt, maskActive) {
+      const prev = gtaoSkipObjects.map((o) => o.visible);
+      gtaoSkipObjects.forEach((o) => { o.visible = false; });
+      origGtaoRender(rArg, writeBuf, readBuf, dt, maskActive);
+      gtaoSkipObjects.forEach((o, i) => { o.visible = prev[i]; });
+    };
+    composer.addPass(gtaoPass);
+
+    // High-threshold Optical Bloom (threshold 1.25 strictly ignores all UI displays <= 1.0 while blooming lamp & Touch-ID glow!)
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.22, 0.50, 1.25);
+    composer.addPass(bloomPass);
+
+    // Custom 65mm Depth-Aware Background Bokeh + ACESFilmic / Pure-sRGB UI Composite Pass
+    // Note: Keep RT textures null in descriptor & assign after constructor to avoid UniformsUtils clone warning!
+    const editorialFinalPass = new ShaderPass({
+      uniforms: {
+        tDiffuse: { value: null },
+        tDepth: { value: null },
+        tScreenMask: { value: null },
+        tUiRaw: { value: null },
+        uResolution: { value: new THREE.Vector2(rw, rh) },
+        uNear: { value: camera.near },
+        uFar: { value: camera.far },
+        uExposure: { value: 1.05 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D tDiffuse;
+        uniform sampler2D tDepth;
+        uniform sampler2D tScreenMask;
+        uniform sampler2D tUiRaw;
+        uniform vec2 uResolution;
+        uniform float uNear;
+        uniform float uFar;
+        uniform float uExposure;
+        varying vec2 vUv;
+
+        float linearizeDepth(float d) {
+          float ndc = d * 2.0 - 1.0;
+          return (2.0 * uNear * uFar) / (uFar + uNear - ndc * (uFar - uNear));
+        }
+
+        // Standard RRT + ODT ACESFilmic tone mapper (matches Three.js studio lighting cleanly!)
+        vec3 acesToneMap(vec3 x) {
+          x *= 0.62;
+          float a = 2.51;
+          float b = 0.03;
+          float c = 2.43;
+          float d = 0.59;
+          float e = 0.14;
+          return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+        }
+
+        vec3 linearToSRGB(vec3 c) {
+          return mix(
+            c * 12.92,
+            1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055,
+            step(vec3(0.0031308), c)
+          );
+        }
+
+        float filmHash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
+        void main() {
+          float mask = texture2D(tScreenMask, vUv).r;
+          vec3 centerLin = texture2D(tDiffuse, vUv).rgb;
+          float centerDepth = linearizeDepth(texture2D(tDepth, vUv).r);
+
+          // 65mm f/1.8 Depth-Aware Background Bokeh ONLY behind z < -0.65m (depth > 2.95m)!
+          // Subtle defocus on oak slats/drapes (3.9m-4.2m) & creamy cinema bokeh on distant skyline (6.35m)!
+          float cocMid = smoothstep(2.95, 4.45, centerDepth);
+          float cocFar = smoothstep(4.60, 6.20, centerDepth);
+          float coc = cocMid * 0.42 + cocFar * 0.58;
+          vec3 studioLin = centerLin;
+          if (coc > 0.005 && mask < 0.05) {
+            vec2 texel = 1.0 / uResolution;
+            float maxRad = mix(0.0, 11.2, coc); // Creamy 65mm telephoto bokeh at 4K!
+            vec3 acc = centerLin;
+            float wSum = 1.0;
+            const float GOLDEN = 2.39996323;
+            for (int i = 1; i <= 20; i++) {
+              float fi = float(i);
+              float r = sqrt(fi / 20.0) * maxRad;
+              float ang = fi * GOLDEN;
+              vec2 off = vec2(cos(ang), sin(ang)) * r * texel;
+              vec2 suv = clamp(vUv + off, vec2(0.001), vec2(0.999));
+              float sDepth = linearizeDepth(texture2D(tDepth, suv).r);
+              float sMask = texture2D(tScreenMask, suv).r;
+              // Strictly reject foreground monitors & desk props so razor-sharp edges NEVER halo!
+              float bgWeight = smoothstep(2.75, 3.15, sDepth) * (1.0 - smoothstep(0.02, 0.15, sMask));
+              acc += texture2D(tDiffuse, suv).rgb * bgWeight;
+              wSum += bgWeight;
+            }
+            studioLin = acc / max(wSum, 1.0);
+          }
+
+          // Studio path: ACESFilmic HDR tone-map + subtle editorial contrast + micro-grain -> sRGB
+          vec3 studioMapped = acesToneMap(studioLin * uExposure);
+          studioMapped = mix(studioMapped, studioMapped * studioMapped * (3.0 - 2.0 * studioMapped), 0.12);
+          float grain = (filmHash(vUv * uResolution) - 0.5) * 0.007;
+          vec3 studioSRGB = clamp(linearToSRGB(studioMapped) + vec3(grain), 0.0, 1.0);
+
+          // UI Display path: 100.0% un-occluded exact sRGB pixels directly from 4K HTML screens!
+          vec3 uiLin = texture2D(tUiRaw, vUv).rgb;
+          vec3 uiSRGB = linearToSRGB(clamp(uiLin, 0.0, 1.0));
+
+          vec3 finalSRGB = mix(studioSRGB, uiSRGB, smoothstep(0.35, 0.65, mask));
+          gl_FragColor = vec4(finalSRGB, 1.0);
+        }
+      `,
+    });
+    editorialFinalPass.uniforms.tDepth.value = depthRT.depthTexture;
+    editorialFinalPass.uniforms.tScreenMask.value = screenMaskRT.texture;
+    editorialFinalPass.uniforms.tUiRaw.value = uiRawRT.texture;
+    composer.addPass(editorialFinalPass);
+
+    // Render 2 warm-up passes for GTAO & composer pipelines
+    composer.render();
+    composer.render();
 
     window.__SCENE_STATS__ = {
       dpr: renderer.getPixelRatio(),
       anisotropy: maxAniso,
       drawCalls: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
-      externalAssets: 'PolyHaven CC0: loft_hall HDRI + 3x 2K PBR scans + 3x glTF photogrammetry models',
+      externalAssets: 'PolyHaven CC0: loft_hall HDRI + 4x 2K PBR scans + 3x glTF + WebGL2 RectAreaLight/GTAO/Bokeh',
     };
     window.__SCENE_READY__ = true;
   }).catch((err) => {

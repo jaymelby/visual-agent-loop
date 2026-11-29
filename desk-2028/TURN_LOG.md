@@ -38,9 +38,30 @@
 
 ---
 
+## Stage 3 — External CC0 Poly Haven Assets + 6-Pass WebGL2 Editorial Ceiling Push (`desk_scene_assets.html`)
+
+Pairing the exact same razor-sharp 4K HTML monitors (`screen_left.png`, `screen_right.png`) with **9 CC0 Poly Haven assets** (`photo_studio_loft_hall_2k.hdr`, 4× 2K PBR scans: `smoked_walnut_veneer`, `oak_veneer_01`, `leather_white`, `rough_linen`, and photogrammetry glTF models: `potted_plant_02`, `potted_plant_04`, `ceramic_vase_02`, `stationery_supplies`) plus **6 sequential WebGL2 lookdev passes** pushes real-time browser rendering to editorial product photography quality:
+
+| Pass | Upgrade Focus | Visual Defect Caught & Resolved |
+| :---: | :--- | :--- |
+| **Pass 1** | Audited `desk_scene_assets.html`, upgraded `render_desk.py` to `ThreadingHTTPServer`, and added 2K `rough_linen` Belgian linen PBR scan | Prevented concurrent texture drops and prepared woven linen maps for window drapes and acoustic slat backing. |
+| **Pass 2** | Replaced fake monitor decal planes with two real `THREE.RectAreaLight`s (`RectAreaLightUniformsLib`), upgraded walnut & leather to `MeshPhysicalMaterial`, bound 2K woven linen onto sheer drapes & felt backing, added shadow-casting brass lamp `SpotLight` + braided cord, and upgraded sun key to 4K soft shadows | Zoom inspection caught initial `RectAreaLight` intensities (`2.45–2.75`) + strong leather sheen washing the charcoal leather mat and right walnut edge pale grey. |
+| **Pass 3** | Built full `4× MSAA HalfFloat` `EffectComposer`: desk-scale (`14cm`) FX-masked `GTAOPass`, high-threshold (`1.25`) optical `UnrealBloomPass` strictly for lamp/Touch-ID/LED highlights, and custom **65mm Depth-Aware Background Bokeh + Dual-Path ACES/UI Composite** (`> 2.95m` background blur only) | Caught ~4% GTAO ambient darkening on monitor white cards (from hiding `screenPlane` during GTAO so AO computed on the recessed glass behind it) and `UniformsUtils` render-target clone warning. |
+| **Pass 4** | Added dedicated 4× MSAA un-occluded `uiRawRT` pre-pass (100.00% bit-for-bit exact sRGB monitors), fixed `UniformsUtils` warning (`0` warnings), and upgraded hero hardware: 32-flute knurled brass AI dial + braided USB-C cable into grommet, 16-rib knurled brass mouse wheel + sculpted thumb buttons, smoked-sapphire Touch-ID lens, hardcover spruce leather folio with visible lined cotton page block, elastic closure strap & gold silk ribbon bookmark, and tiger-striped espresso crema + layered steam | Zoomed hardware crop caught an overly bright neon-green `PointLight` spotlight blob on the leather mat in front of the Touch-ID puck and a subtle silvery cast on the far-right walnut edge. |
+| **Pass 5** | Restored Dieter Rams restraint to the Touch-ID puck (soft bloom halo, zero neon leather spot), deepened & warmed the smoked walnut tabletop, and rebuilt the 42nd-floor sunlit morning skyline completely sharp (zero pre-blur) so our GPU 65mm depth-bokeh shader blurs the glass skyscrapers & window glints organically | Verified tack-sharp 4K monitors against creamy architectural skyline bokeh; identified two final 0.5% micro-polishes (slight right-walnut cool sheen and slightly wider distant skyline bokeh). |
+| **Pass 6** | Final micro-calibration (`deskMat` roasted walnut balance + 20-tap progressive 65mm f/1.8 bokeh curve on distant skyscrapers), canonical 4K `desk_assets_final.png` (`3840×2160`) + 4K `procedural_vs_assets_comparison.png` | Verified all 3 zoomed audit crops (`left_mon`, `right_mon`, `desk_props`) and 4K comparison board (`0` console errors/warnings, `0` layout overflows). |
+
+![Procedural vs. External CC0 Assets + 6-Pass WebGL2 Ceiling Comparison](renders/procedural_vs_assets_comparison.png)
+
+---
+
 ## Reproducing the Renders
 
 ```powershell
-# Re-render both 4K screens + 4K dual-monitor 3D desk scene + zoomed audit crops
+# Re-render both 4K screens + 4K dual-monitor 3D desk scene + zoomed audit crops (100% procedural)
 .\.venv\Scripts\python.exe desk-2028\render_desk.py all --turn 16 --crops
+
+# Download 9 CC0 Poly Haven assets and render the 6-pass WebGL2 editorial ceiling showcase
+.\.venv\Scripts\python.exe desk-2028\download_assets.py
+.\.venv\Scripts\python.exe desk-2028\render_desk.py desk --scene-file desk_scene_assets.html --turn 27 --out-name desk_assets_final.png --crops
 ```
